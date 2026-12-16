@@ -155,6 +155,11 @@ impl Kept {
         let data = r.to_json().get("data").cloned().unwrap_or(Value::Null);
         self.store
             .put(COLLECTION, &r.id, data, now)
+            .map_err(|e| format!("{e:?}"))?;
+        // everyone in the household sees everything by default; the server applies each person's `visibility`
+        // record before sending anything on (handover §8.3)
+        self.store
+            .set_share(COLLECTION, &r.id, "household")
             .map_err(|e| format!("{e:?}"))
     }
 
