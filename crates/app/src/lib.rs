@@ -752,10 +752,12 @@ fn words(win: &FindWindow) {
     win.set_w_map_style(w("fd_map_style").into());
     win.set_w_more(w("fd_more").into());
     win.set_w_locate(w("fd_centre_on_me").into());
-    win.set_bin_explain(w("plenty_bin_explain").into());
-    win.set_bin_nothing(w("plenty_bin_nothing").into());
-    win.set_bin_empty_label(w("plenty_bin_empty").into());
-    win.set_bin_restore(w("plenty_bin_restore").into());
+    // Plenty Core's own words for the bin, with its days filled in
+    let bin = plenty_ui::bin::words();
+    win.set_bin_explain(bin.explain.into());
+    win.set_bin_nothing(bin.nothing.into());
+    win.set_bin_empty_label(bin.empty.into());
+    win.set_bin_restore(bin.restore.into());
     win.set_w_cancel(w("cancel").into());
     win.set_w_close(w("plenty_core_back").into());
 }
