@@ -1,0 +1,14 @@
+[package]
+name = "find"
+description = "Plenty Find's engine: the fix filter and Kalman smoother, the tracking modes, sending and the offline queue, places with arrive, leave and not-here-by, place suggestions, drives and drive reports, crash detection, who sees what, Show only my area, history and its keeping, live mode, Find's health checks, the people panel, the find collection's records, settings, the file formats and the words"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[dependencies]
+jiff = { version = "0.2", default-features = false, features = ["std", "tzdb-bundle-always"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = { version = "1", features = ["preserve_order"] }
+
+[lints]
+workspace = true
