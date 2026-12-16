@@ -306,7 +306,10 @@ export component FindWindow inherits PlentyWindow {
     in-out property <string> link-text;
     in property <string> link-hint;
     in property <string> link-problem;
+    // the dialog asks for a password (a locked backup): the letters are hidden
+    in property <bool> link-secret;
     callback link-done(string);
+    callback link-cancelled();
     // the colour picker (plenty_ui::colour_glue!)
     in property <string> colour-title;
     in property <[color]> colour-palette;
@@ -631,9 +634,9 @@ export component FindWindow inherits PlentyWindow {
         title: root.link-title;
         main-label: root.w-use;
         cancel-label: root.w-cancel;
-        TextBox { label: root.link-hint; text <=> root.link-text; problem: root.link-problem; }
+        TextBox { label: root.link-hint; text <=> root.link-text; problem: root.link-problem; input-type: root.link-secret ? InputType.password : InputType.text; }
         main => { root.link-done(root.link-text); }
-        cancel => { root.dialog = 0; }
+        cancel => { root.dialog = 0; root.link-cancelled(); }
     }
     if root.dialog == 9: Dialog {
         title: root.ask-title;
