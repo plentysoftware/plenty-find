@@ -53,6 +53,20 @@
   49853030477: check, native, shell-java); Find's submodule points at it. Plenty Connect `find-connect` at
   `38f68fd`, draft PR #10, **green** (run 49852923164: the Rust server and the image with go-pmtiles).
 
+## Settings fixes (17 Dec 2026, from the Settings audit)
+- **`rust` at `0acc732`, Build green (run 49863862504);** the first push (248b62a) failed only on Android clippy (an unused import, an auto-deref).
+- Settings › **Plenty Connect, Other ways to sync, Backups and Permissions** open their pages (they only reopened the
+  main page): `crates/app/src/more_pages.rs`, as Bookmarks and Little Joey. Plenty Connect: Core's page from the
+  client, Sync every (kept in `find-app.json`, used for the sync job), Leave and Leave every device, What this app
+  sends. Other ways to sync: pair by QR code (the code shows on a page, closed by Back) or by scanning, Check the
+  code, Sync now, Unpair; the `find` collection goes between paired phones through Core's runner
+  (`find_logic::devices`), only while this phone isn't joined to Plenty Connect; the `other_sync` background job.
+  Backups (`find_logic::data`): Core's Export everything zip of every record and the settings, a backup a day in
+  the background (the newest 7 in the app's `backups` folder), Back up now, a second copy in a folder the person
+  picks. Permissions: location on, all the time, precise, battery, notifications, each asked for from its row.
+- Help's **Plenty Software** row opens plentysoftware.org (Core's `housekeeping-core` does it without the case).
+- Part B checks these on the Pixel (pairing needs two phones on one Wi-Fi). Bringing a backup back in isn't built.
+
 ## Next (exactly where to start)
 1. Part B on the Pixel (below). Nothing of part A is left except what's held.
 2. Plenty Connect: the main session merges PR #10 for the release; Refuel can use `maps-tiles` as it is (the
