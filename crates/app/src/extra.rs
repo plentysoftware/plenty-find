@@ -16,8 +16,10 @@ use crate::{model, say, screen, strings, AppPhone, FindWindow, FormField, Ui};
 pub(crate) static CRASH: Mutex<Option<(i64, i64)>> = Mutex::new(None);
 /// A share-for-a-while link made in the background: the address and when it ends, or the problem.
 pub(crate) static SHARE: Mutex<Option<Result<(String, i64), String>>> = Mutex::new(None);
-/// The server's countries heard in the background: (code, name, bytes, ready).
-pub(crate) static COUNTRIES: Mutex<Option<Vec<(String, String, u64, bool)>>> = Mutex::new(None);
+/// One of the server's countries: (code, name, bytes, ready).
+pub(crate) type Country = (String, String, u64, bool);
+/// The server's countries heard in the background.
+pub(crate) static COUNTRIES: Mutex<Option<Vec<Country>>> = Mutex::new(None);
 /// What the server said to asking for a country: (code, the words to show).
 pub(crate) static ASKED: Mutex<Option<(String, String)>> = Mutex::new(None);
 
@@ -424,7 +426,7 @@ pub(crate) fn maybe_offer(win: &FindWindow, st: &mut Ui, phone: &dyn AppPhone) {
         return;
     }
     let has = st.k.state.countries.iter().any(|c| c.0 == code);
-    if has || st.k.state.asked.iter().any(|c| *c == code) {
+    if has || st.k.state.asked.contains(&code) {
         return;
     }
     if st.k.state.country.offer(phone.now(), &code) {
