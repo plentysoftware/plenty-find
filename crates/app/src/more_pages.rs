@@ -1,7 +1,9 @@
 //! Settings › Plenty Connect, Backups, Permissions and Other ways to sync: Plenty Core's pages filled with what Find
 //! has (the audit of 17 Dec 2026 found these rows only reopened the main page). Plenty Connect syncs the `find`
 //! collection; Other ways to sync sends the same records to a paired phone on the same Wi-Fi when this phone isn't
-//! joined; Backups keep a backup a day (the newest 7) and a second copy in a folder the person picks.
+//! joined; Backups keep a backup a day (the newest 7) and a second copy in a folder the person picks, and bring one
+//! back in (Settings › Backups, Your data's Choose what to import and Move from a file, and first open's Bring in a
+//! backup, which opens Your data): Android's document picker, opened only when the person taps.
 
 use find_logic::phone::jobs;
 use find_logic::{fill, w};
@@ -92,6 +94,17 @@ pub(crate) fn backups_page(st: &Ui, phone: &dyn AppPhone) -> Page {
         s.rows.retain(|r| matches!(r, Row::Action { .. }));
     }
     p.sections.retain(|s| !s.rows.is_empty());
+    p.sections.push(Section {
+        label: None,
+        rows: vec![Row::Action {
+            title: w("fd_bring_back"),
+            info: Some(w("fd_bring_back_info")),
+            id: "bring_back",
+            value: None,
+            danger: false,
+            icon: Some("import"),
+        }],
+    });
     p
 }
 
@@ -152,6 +165,8 @@ pub(crate) fn action(win: &FindWindow, st: &mut Ui, phone: &dyn AppPhone, id: &s
         "leave" | "leave_all" => leave_ask(win, st, id == "leave_all"),
         "backup_now" => back_up_now(win, st, phone),
         "backup_folder" | "choose_folder" => pick_backup_folder(phone),
+        "bring_back" | "choose_import" | "move_from_file" => pick_backup(phone),
+        "choose_export" | "move_share" => share_backup(win, st, phone),
         _ => return false,
     }
     true
@@ -248,6 +263,85 @@ fn back_up_now(win: &FindWindow, st: &mut Ui, phone: &dyn AppPhone) {
         false,
     );
     show_settings(win, st, phone);
+}
+
+/// Your data's Choose what to export: a backup through Android's share sheet.
+fn share_backup(win: &FindWindow, st: &Ui, phone: &dyn AppPhone) {
+    let r = find_logic::data::backup(&st.k, phone).and_then(|zip| {
+        phone.share_file(
+            &find_logic::data::backup_name(phone),
+            "application/zip",
+            &zip,
+        )
+    });
+    if let Err(e) = r {
+        say(win, &e, false);
+    }
+}
+
+/// Bring a backup back in: the person picks the file (Android's document picker).
+fn pick_backup(phone: &dyn AppPhone) {
+    phone.pick_file(
+        "application/*",
+        Box::new(|got| {
+            let Some(file) = got else { return };
+            later(move |win, st, phone| bring_back(win, st, phone, &file));
+        }),
+    );
+}
+
+/// Brings a picked backup back in; a locked one asks for its password first.
+fn bring_back(win: &FindWindow, st: &mut Ui, phone: &dyn AppPhone, file: &[u8]) {
+    use find_logic::data::{restore, Problem};
+    match restore(&mut st.k, phone, file, None) {
+        Err(Problem::NeedsPassword) => {
+            st.locked_backup = Some(file.to_vec());
+            win.set_link_title(w("fd_backup_password_title").into());
+            win.set_link_hint(w("fd_backup_password_hint").into());
+            win.set_link_text(slint::SharedString::new());
+            win.set_link_problem(w("fd_backup_locked").into());
+            win.set_link_secret(true);
+            win.set_dialog(8);
+        }
+        Err(p) => say(win, &p.words(), false),
+        Ok(b) => {
+            say(win, &b.words(), false);
+            show_settings(win, st, phone);
+        }
+    }
+}
+
+/// The password typed for the waiting locked backup: opened away from the screen (it's slow on purpose), then
+/// brought in; a wrong one says so and the dialog stays.
+pub(crate) fn backup_password(win: &FindWindow, st: &mut Ui, password: &str) {
+    let Some(file) = st.locked_backup.clone() else {
+        return;
+    };
+    if password.is_empty() {
+        win.set_link_problem(w("fd_backup_locked").into());
+        return;
+    }
+    win.set_link_problem(w("fd_bringing_back").into());
+    let password = password.to_string();
+    std::thread::spawn(move || {
+        let r = find_logic::data::unlock(&file, &password);
+        later(move |win, st, phone| {
+            // cancelled meanwhile
+            if st.locked_backup.is_none() {
+                return;
+            }
+            match r {
+                Ok(zip) => {
+                    st.locked_backup = None;
+                    win.set_link_secret(false);
+                    win.set_dialog(0);
+                    // the opened backup isn't locked, so it goes straight in
+                    bring_back(win, st, phone, &zip);
+                }
+                Err(p) => win.set_link_problem(p.words().into()),
+            }
+        });
+    });
 }
 
 fn pick_backup_folder(phone: &dyn AppPhone) {

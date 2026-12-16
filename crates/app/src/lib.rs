@@ -220,6 +220,10 @@ pub trait AppPhone: Phone {
     fn backup_to_folder(&self, _k: &Kept, _tree: &str) -> Result<(), String> {
         Ok(())
     }
+    /// Android's document picker, opened only when the person taps: the picked file's bytes.
+    fn pick_file(&self, _mime: &str, then: Box<dyn FnOnce(Option<Vec<u8>>) + Send>) {
+        then(None);
+    }
     /// The map's style for the source order (phone copy, server, OpenFreeMap); "" when nothing may be used.
     fn map_style(&self, dark: bool) -> String {
         plenty_ui::pins::style(&plenty_ui::pins::Tiles::OpenFreeMap, dark)
@@ -269,6 +273,8 @@ pub struct Ui {
     pub(crate) share: Option<(String, i64)>,
     /// The server's countries have been heard this session.
     pub(crate) countries_heard: bool,
+    /// A locked backup waiting for its password (the password dialog is open).
+    pub(crate) locked_backup: Option<Vec<u8>>,
 }
 
 impl Ui {
@@ -528,6 +534,9 @@ fn settings_action(win: &FindWindow, st: &mut Ui, phone: &dyn AppPhone, id: &str
             phone.run_job(jobs::SYNC, true);
         }
         "paste" => {
+            st.locked_backup = None;
+            win.set_link_secret(false);
+            win.set_link_hint(SharedString::new());
             win.set_link_title(w("fd_join_connect").into());
             win.set_link_text(SharedString::new());
             win.set_link_problem(SharedString::new());
@@ -589,6 +598,7 @@ pub fn run(win: &FindWindow, phone: Rc<dyn AppPhone>) {
         pin: None,
         share: None,
         countries_heard: false,
+        locked_backup: None,
     }));
     words(win);
     win.set_tabs(tabs());
@@ -859,7 +869,16 @@ fn wire(win: &FindWindow, st: &St, phone: &Rc<dyn AppPhone>) {
     on!(on_s_item, |win, st, phone, id: SharedString| {
         screens::step_item(&win, st, phone, &id);
     });
+    on!(on_link_cancelled, |win, st, phone| {
+        let _ = phone;
+        st.locked_backup = None;
+        win.set_link_secret(false);
+    });
     on!(on_link_done, |win, st, phone, text: SharedString| {
+        if st.locked_backup.is_some() {
+            more_pages::backup_password(&win, st, &text);
+            return;
+        }
         match phone.join(&text) {
             Ok(()) => {
                 win.set_dialog(0);

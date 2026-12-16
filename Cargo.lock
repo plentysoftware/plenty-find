@@ -337,6 +337,7 @@ dependencies = [
  "find",
  "jiff",
  "plenty-backup",
+ "plenty-crypto",
  "plenty-model",
  "plenty-store",
  "plenty-sync",

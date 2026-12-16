@@ -548,6 +548,19 @@ impl crate::AppPhone for Android<'static> {
     fn backup_to_folder(&self, k: &Kept, tree: &str) -> Result<(), String> {
         backup_to_tree(self.0, k, tree)
     }
+    fn pick_file(&self, mime: &str, then: Box<dyn FnOnce(Option<Vec<u8>>) + Send>) {
+        let p: &'static ShellPhone = self.0;
+        let _ = plenty_shell::files::pick(
+            p,
+            &plenty_shell::files::Pick::Open(mime.into()),
+            move |got| {
+                then(
+                    got.and_then(|address| plenty_shell::files::read(p, &address).ok())
+                        .filter(|b| b.len() < 256 * 1024 * 1024),
+                );
+            },
+        );
+    }
     fn map_style(&self, dark: bool) -> String {
         // the household's server first, when it has a country ready and the map token still works
         let base = client(self.0)
