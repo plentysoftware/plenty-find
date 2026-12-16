@@ -4,6 +4,8 @@
 //! - [`keep`]: the store (the `find` collection), settings, this phone's own state.
 //! - [`act`]: the changes people make (places, groups, pause, area, check-ins, visibility, history).
 //! - [`share`]: the sharing round: the shell's fixes through the engine into `location`, `history` and `drive`.
+//! - [`data`]: backups (Plenty Core's Export everything zip, a backup a day, the newest 7 kept).
+//! - [`devices`]: sync with another device (Other ways to sync), through Plenty Core's runner.
 //! - [`views`]: what each screen shows (the panel, People, Places, a person, a day, drives).
 //! - [`pages`]: Find's own Settings pages (§7) as data.
 //! - [`words`]: Find's words.
@@ -19,6 +21,8 @@
 )]
 
 pub mod act;
+pub mod data;
+pub mod devices;
 pub mod keep;
 pub mod more;
 pub mod pages;
