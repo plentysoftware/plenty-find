@@ -24,14 +24,48 @@
 - **Plenty Connect** `find-connect` at `d1feebe` (main merged in), draft PR #10, **Rust server green** (run 49845944455, the whole black-box suite with `test/find.test.mjs`): the `find` collection filtered per reader, watching through the
   live channel, share-for-a-while links, black-box tests `test/find.test.mjs`.
 
+## Second session (17 Dec 2026, part A finished on the laptop)
+- **Plenty Connect** `find-connect` (draft PR #10): **`maps-tiles`**: countries cut from Protomaps' newest daily
+  build by `pmtiles extract` (go-pmtiles 1.31.2, BSD-3, built from source in `Dockerfile.rust` on GitHub, with the
+  Noto Sans label fonts from Protomaps' basemaps-assets at a pinned commit), the region being the country's own 1°
+  cells (a MultiPolygon from `country-boundaries`, so Fiji and the US with Alaska are tight), kept in
+  `DATA_DIR/maps/countries/<CC>.pmtiles`, swapped in only once checked, updated weekly (on the admin's day), served
+  with range requests under the day-long map token; any joined person asks (`POST /api/v1/maps/country`), an admin
+  adds and removes on the web page (Find › Country maps, with the total, the free space and the update day); they
+  don't count to anyone's storage; a new country is refused below 10 GB free. **Person photos** (`people-photos`),
+  **Home Assistant** (home or away per ticked person as `device_tracker.plenty_find_<id>`, and the four events),
+  the **nightly clean-up** by each person's Keep. Black-box tests in `test/find.test.mjs`; docs/api.md, README,
+  SECURITY.md say the server (never a phone) reaches `build.protomaps.com`.
+- **Core** `find-core`: Core 0.29.0 (main) merged in; the map files under `/api/v1/maps/t/<token>/` (Plenty Connect
+  routes only `/api`); `tel:` opens Android's dial screen and `smsto:` its messages app (never calling or sending).
+- **App**: Export my history (GPX, KML or CSV through the share sheet), the typed Keep (and the Keep riding in the
+  visibility record for the server's clean-up), the check-in messages editor, medical notes, Your number; Are you
+  OK? (Core's ring: the plain screen before the first unlock, Find's own countdown page after; I'm OK, Tell my
+  family now, Call 000; the family is told when the wait runs out, by whichever of the app and the service gets
+  there first); Add a place's map with the pin (the pin is the map's middle); Share for a while (1 h, 4 h, a day)
+  with the link, its QR code and Share; the travelling panel and the `find_maps` notification (the country worked
+  out on the phone, offered once a day, not again once asked); the server's countries on Settings › Maps and the
+  map from the server when it has the country; Call and Message; arrive and leave carry their place. The window is
+  see-through where the map shows (it wasn't: the map would have been hidden on the Pixel).
+
 ## Next (exactly where to start)
-1. Plenty Connect PR #10: `maps-tiles` (below), person photos, Home
-   Assistant presence, the nightly clean-up by Keep.
-2. App gaps: Export my history (GPX/KML/CSV through Your data), the typed keep, check-in messages editor, medical
-   notes, the Are you OK? screen with Core's ring (the round already finds the crash and notifies), Add a place's
-   map with the pin, Share for a while's link (the server's `POST /api/v1/find/share`) and QR, the travelling panel
-   and the country offer, Plenty Connect's countries on Settings › Maps, Call and Message.
-3. Merge the newest Core `main` into `find-core` before part B.
+1. Part B on the Pixel (below). Nothing of part A is left except what's held.
+2. Plenty Connect: the main session merges PR #10 for the release; Refuel can use `maps-tiles` as it is (the
+   same `plenty_sync::maptiles`).
+
+## Part B's needs (the Pixel)
+- Every screen, including the new ones: Export my history (a GPX opened in Plenty Maps), the typed Keep, check-in
+  messages, medical notes, Your number, Share for a while (the link, the QR code scanned by another phone, the page
+  in a browser, the link ending), the travelling panel (a made-up position for the debug build only, to add in part B), Settings › Maps with a server country, Call and Message (the dial and messages
+  screens open with the number and nothing is called or sent).
+- **Are you OK?** with a played crash trace (a debug-only way to start it is still to add, in part B): the ring through Do Not Disturb, the
+  plain screen before the first unlock, the countdown page after, I'm OK, Tell my family now, the family told at 0.
+- **The map:** the see-through window on the Map tab and the place form (the pin, drags and pinches), OpenFreeMap,
+  and the server's country map with the map token (a test server with `AU` cut; check `http://` at home works with
+  MapLibre or needs the network security config).
+- The server's cut on a real server: Australia's size (for Pic 07, 15, 43), how long it takes, the percent shown.
+- The background service and its notification, the screen signals while driving, "press power 5 times", the
+  battery day (under 5% in 24 hours), screenshots, STATUS, the card and the log.
 
 ## Decisions made for Declan
 - 17 Dec: the map test (handover §13.2) isn't run: Q59 and Refuel's build chose MapLibre Android in the shell.
@@ -53,16 +87,44 @@
   scripts; a live map in the browser is held (it needs MapLibre GL JS served by the server).
 - From the card: country maps on the server don't count to storage; no-server mode uses OpenFreeMap only; person
   photos on Plenty Connect; "press power 5 times" only if the Pixel test shows it works.
+- 17 Dec (second session): the country from a position is worked out on the phone with `country-boundaries`
+  1.2.0 (Apache-2.0; its data ODbL, © OpenStreetMap contributors, credited in About): its 360 × 180 raster is
+  0.98 MB, under the outline's 2 MB, so nobody's position goes to the server to name a country.
+- 17 Dec: `maps-tiles` as suggested, with these details: any joined person asks for the country they're in (the
+  handover), and an admin also adds and removes countries on the web page (Find › Country maps); the files and fonts
+  are under `/api/v1/maps/t/<token>/` (Plenty Connect routes only `/api`); kept in `DATA_DIR/maps/countries/`; the
+  cut is the country's 1° cells, not its bounding box; the label fonts are served by the server (Core's style asks
+  for them there); weekly updates on any day unless an admin picks one; one cut at a time, a failed one tried again
+  after an hour; a new country refused below 10 GB free; the percent comes from the tool's own progress.
+- 17 Dec: go-pmtiles is built from source in a Docker stage (`go install …@v1.31.2`, checked by Go's checksum
+  database) for each platform, rather than a downloaded binary; basemaps-assets is pinned by commit.
+- 17 Dec: person photos are kept in the server's database (`meta`, at most 64 KB, JPEG, PNG or WebP), so they go
+  into the nightly backup and count to no one's storage; phones fetch only changed ones (`GET /api/v1/people/photos`).
+- 17 Dec: Home Assistant gets only home or away (`home` when at a place whose kind is Home) as
+  `device_tracker.plenty_find_<person id>` through its states API, sent on change and every 30 minutes, never a
+  position; events carry the person's name and the place's name.
+- 17 Dec: the nightly clean-up on the server reads the Keep setting from the person's own visibility record
+  (`keep_days`, `drives_keep_days`), which reaches only its owner; without it the server clears nothing (the phone
+  clears its own).
+- 17 Dec: Call and Message need a number: each person adds theirs in Settings › Check-ins and help › Your number
+  (a `<person>.card` record, the new kind `card`); without it the buttons say so. They open Android's dial and
+  messages screens only.
+- 17 Dec: Are you OK? rings through Core's `PlentyRing` (declared with `mediaPlayback` only); its Stop is I'm OK and
+  its Snooze is Tell my family now.
+- 17 Dec: Share for a while offers 1 hour, 4 hours or a day, showing the person's spot; the link needs the server's
+  away address.
+- 17 Dec: Add a place's pin is the map's middle (move the map under it); without a map it's where you are.
 
 ## Held (each with the suggestion being built)
 - Street names (`maps-where`): place names and "Near Home" meanwhile.
-- `maps-tiles` on the server: suggested: the server runs Protomaps' own `pmtiles extract` (BSD-3, go-pmtiles) on the
-  daily build with the country's box, keeps `<CC>.pmtiles` under `DATA_DIR/maps/find/`, and serves it with ranges
-  under the map token; until then the map comes from OpenFreeMap.
+- Phone copies of a country (`maps.copies`, download and resume on Wi-Fi): the setting is there; suggested for
+  0.1.1 (Core's long-job download of `GET /api/v1/maps/t/<token>/<CC>.pmtiles`).
+- The first person's screen (Pic 07) waiting for the server's map: suggested as is (the map from OpenFreeMap until
+  ready; Settings › Maps says "Getting it…").
+- Person photos on the web page and setting your own photo in Find: the server's side is built; suggested for
+  part B (Core's photo picker, 256 × 256 JPEG).
 - No GPS strip: needs the service to say Find wants a fix; built: the offline and health strips.
 - Records written before joining stay under `me.…`; suggested: re-key them to the person's id on joining.
 
 ## Open questions
-1. Country from a position: `country-boundaries` if under 2 MB, else the server answers.
-2. The server reaches Protomaps' build server (a new outside address for the server) and would need go-pmtiles in
-   its image.
+None new. (The two from the first session are decided above.)
