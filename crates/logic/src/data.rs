@@ -380,7 +380,7 @@ mod tests {
         assert_eq!(here.name, "Our house");
         assert_eq!(
             got.words(),
-            "Brought back 1 thing from the backup. 1 was already here and stayed as it is."
+            "Brought back 1 thing from the backup. 1 was already here and stayed as it is. 1 setting you hadn't set came with it."
         );
     }
 
