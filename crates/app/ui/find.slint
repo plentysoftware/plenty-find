@@ -1,0 +1,662 @@
+// Plenty Find (design handover 2.0.0, outline 1.0.0): Map with the people panel, People, Places, a person, a day,
+// drives, a drive, Check in, Show only my area, Switch to, Invite, Share for a while, Get help, Are you OK?, Fix
+// Find, first open and its steps, the forms (a place, a group), Settings and the bin. Made of plenty-ui pieces only
+// (the shared map's PinMap); the app's own layouts are its person cards and the panel.
+import { PlentyTheme, PlentyWindow, SettingsRowData, SettingsSectionData, SettingsPage, SettingsList, FirstOpen, RecycleBin, BinItem, Dialog, Choice, Message, BottomBar, Tab, Button, IconButton, Chip, TopBar, Card, MainAction, TextBox, Segmented, Row, SectionTitle, ColourPicker, LockScreen, SwitchRow, PinMap } from "@plenty/plenty.slint";
+import { ScrollView } from "std-widgets.slint";
+export { PlentyTheme, SettingsSectionData, SettingsRowData, BinItem, Tab }
+
+// One person: on the panel (short) and on People (with detail).
+export struct PersonData { id: string, initials: string, colour: color, name: string, where: string, updated: string, battery: string, dim: bool, me: bool }
+// Two people side by side on the panel.
+export struct PanelRow { a: PersonData, b: PersonData, has-b: bool }
+// A row of a page: 0 label, 1 row, 2 note, 3 number card, 4 main button, 5 tonal button, 6 warning card, 7 hold button.
+export struct PageItem { kind: int, id: string, title: string, line: string, value: string }
+// A form field: 0 text, 1 number, 2 chips, 3 switch, 4 note.
+export struct FormField { kind: int, key: string, label: string, value: string, hint: string, options: [string], chosen: int }
+
+// A person's round picture: initials on their colour, with a white ring.
+component Face inherits Rectangle {
+    in property <PersonData> p;
+    in property <length> size: 44px;
+    width: root.size;
+    height: root.size;
+    border-radius: root.size / 2;
+    background: root.p.colour;
+    border-width: 2px;
+    border-color: white;
+    opacity: root.p.dim ? 0.5 : 1.0;
+    Text { text: root.p.initials; color: white; font-size: root.size * 0.38; font-weight: 700; horizontal-alignment: center; vertical-alignment: center; }
+}
+
+// A person's card on the panel: picture, name and where, nothing else (§5.2).
+component PanelCard inherits Rectangle {
+    in property <PersonData> p;
+    callback clicked();
+    min-height: max(64px, PlentyTheme.touch);
+    horizontal-stretch: 1;
+    border-radius: 14px * PlentyTheme.corner;
+    background: PlentyTheme.card;
+    opacity: root.p.dim ? 0.6 : 1.0;
+    accessible-role: button;
+    accessible-label: root.p.name + ", " + root.p.where;
+    accessible-action-default => { root.clicked(); }
+    TouchArea { clicked => { root.clicked(); } }
+    HorizontalLayout {
+        padding: 10px;
+        spacing: 10px;
+        Face { p: root.p; size: 40px; }
+        VerticalLayout {
+            alignment: center;
+            Text { text: root.p.name; color: PlentyTheme.text; font-size: 1rem; font-weight: 600; overflow: elide; }
+            Text { text: root.p.where; color: PlentyTheme.quiet; font-size: 0.857rem; overflow: elide; }
+        }
+    }
+}
+
+// A person's card on People: with when it updated and the battery.
+component PersonRow inherits Rectangle {
+    in property <PersonData> p;
+    callback clicked();
+    min-height: max(72px, PlentyTheme.touch);
+    border-radius: 14px * PlentyTheme.corner;
+    background: PlentyTheme.card;
+    accessible-role: button;
+    accessible-label: root.p.name + ", " + root.p.where + ", " + root.p.updated + (root.p.battery != "" ? ", battery " + root.p.battery : "");
+    accessible-action-default => { root.clicked(); }
+    TouchArea { clicked => { root.clicked(); } }
+    HorizontalLayout {
+        padding: 12px;
+        spacing: 12px;
+        Face { p: root.p; size: 48px; }
+        VerticalLayout {
+            alignment: center;
+            horizontal-stretch: 1;
+            Text { text: root.p.name; color: PlentyTheme.text; font-size: 1.071rem; font-weight: 600; overflow: elide; }
+            Text { text: root.p.where; color: PlentyTheme.text; font-size: 0.929rem; overflow: elide; }
+            if root.p.updated != "": Text { text: root.p.updated; color: PlentyTheme.quiet; font-size: 0.857rem; overflow: elide; }
+        }
+        if root.p.battery != "": Text { text: root.p.battery; color: PlentyTheme.quiet; font-size: 0.929rem; vertical-alignment: center; }
+    }
+}
+
+// The strip across the top of every main screen (§5.6): worst first, one at a time.
+component Strip inherits Rectangle {
+    in property <string> title;
+    in property <string> line;
+    in property <string> button;
+    in property <bool> bad;
+    callback pressed();
+    background: PlentyTheme.card;
+    border-width: 2px;
+    border-color: root.bad ? PlentyTheme.danger : PlentyTheme.quiet;
+    border-radius: 12px * PlentyTheme.corner;
+    HorizontalLayout {
+        padding: 10px;
+        spacing: 10px;
+        VerticalLayout {
+            horizontal-stretch: 1;
+            alignment: center;
+            Text { text: root.title; color: root.bad ? PlentyTheme.danger : PlentyTheme.text; font-size: 1rem; font-weight: 700; wrap: word-wrap; accessible-role: text; }
+            Text { text: root.line; color: PlentyTheme.text; font-size: 0.857rem; wrap: word-wrap; }
+        }
+        if root.button != "": Button { label: root.button; tonal: true; clicked => { root.pressed(); } }
+    }
+}
+
+// A page's rows.
+component PageItems inherits VerticalLayout {
+    in property <[PageItem]> items;
+    in property <int> hold-ms: 3000;
+    callback tapped(string);
+    spacing: 10px;
+    for it in root.items: VerticalLayout {
+        if it.kind == 0: SectionTitle { text: it.title; }
+        if it.kind == 1: Row { label: it.title; line: it.line; value: it.value; opens: it.id != ""; clicked => { root.tapped(it.id); } }
+        if it.kind == 2: Text { text: it.title; color: PlentyTheme.quiet; font-size: 0.929rem; wrap: word-wrap; }
+        if it.kind == 3: Card {
+            VerticalLayout {
+                padding: 14px;
+                spacing: 2px;
+                Text { text: it.title; color: PlentyTheme.quiet; font-size: 0.929rem; wrap: word-wrap; }
+                if it.value != "": Text { text: it.value; color: PlentyTheme.text; font-size: 1.571rem; font-weight: 700; wrap: word-wrap; }
+                if it.line != "": Text { text: it.line; color: PlentyTheme.quiet; font-size: 0.929rem; wrap: word-wrap; }
+            }
+        }
+        if it.kind == 4: Button { label: it.title; main: true; clicked => { root.tapped(it.id); } }
+        if it.kind == 5: Button { label: it.title; tonal: true; clicked => { root.tapped(it.id); } }
+        if it.kind == 6: Strip { title: it.title; line: it.line; button: it.value; bad: true; pressed => { root.tapped(it.id); } }
+        if it.kind == 7: HorizontalLayout {
+            alignment: center;
+            hold := Rectangle {
+                property <bool> done;
+                width: 180px;
+                height: 180px;
+                border-radius: 90px;
+                background: ta.pressed ? PlentyTheme.danger.darker(0.2) : PlentyTheme.danger;
+                accessible-role: button;
+                accessible-label: it.title;
+                accessible-action-default => { root.tapped(it.id); }
+                ta := TouchArea {
+                    pointer-event(e) => {
+                        if (e.kind == PointerEventKind.down) { hold.done = false; }
+                    }
+                }
+                Timer {
+                    interval: root.hold-ms * 1ms;
+                    running: ta.pressed && !hold.done;
+                    triggered => { hold.done = true; root.tapped(it.id); }
+                }
+                Text { text: it.title; color: white; font-size: 1.286rem; font-weight: 700; horizontal-alignment: center; vertical-alignment: center; wrap: word-wrap; width: parent.width - 24px; }
+            }
+        }
+    }
+}
+
+export component FindWindow inherits PlentyWindow {
+    title: "Find";
+    in-out property <int> screen: 2;
+    in-out property <int> dialog;
+    in-out property <string> message;
+    in property <bool> message-undo;
+    in property <bool> long-messages;
+    callback undo();
+    in property <string> w-use: "Use";
+    in property <string> w-cancel: "Cancel";
+    in property <string> w-close: "Close";
+    in property <string> w-settings: "Settings";
+    in property <string> w-save: "Save";
+    in property <string> w-back: "Back";
+    // ---------------------------------------------------------------- the tabs
+    in property <[Tab]> tabs;
+    in-out property <int> tab;
+    callback tab-chosen(int);
+    callback settings-opened();
+    in property <string> tab-title;
+    in property <string> tab-status;
+    in property <bool> status-dot;
+    in property <bool> status-dot-good;
+    callback title-tapped();
+    in property <string> w-check-in: "Check in";
+    in property <string> w-map-style: "Map style";
+    in property <string> w-more: "More";
+    callback check-in();
+    callback map-style();
+    callback more();
+    // the strip
+    in property <bool> strip-shown;
+    in property <string> strip-title;
+    in property <string> strip-line;
+    in property <string> strip-button;
+    in property <bool> strip-bad;
+    callback strip-pressed();
+    // the map and the panel
+    in property <string> map-credit;
+    in property <string> w-locate: "Centre on me";
+    callback map-moved(length, length);
+    callback map-zoomed(float, length, length);
+    callback map-tapped(length, length);
+    callback map-locate();
+    in-out property <int> panel-stop;
+    in property <string> panel-handle;
+    in property <string> panel-label;
+    in property <[PanelRow]> panel;
+    in property <[PageItem]> panel-items;
+    callback handle-tapped();
+    callback panel-swiped(bool);
+    callback person-tapped(string);
+    // People and Places
+    in property <string> search-hint;
+    in-out property <string> search;
+    callback searched(string);
+    in property <[string]> pills;
+    in property <int> pill-chosen: -1;
+    callback pill-tapped(int);
+    in property <[PageItem]> tab-items;
+    in property <[PersonData]> people;
+    in property <string> people-label;
+    in property <[PersonData]> paused-people;
+    in property <string> paused-label;
+    in property <string> main-action;
+    callback main-tapped();
+    callback item-tapped(string);
+    // ---------------------------------------------------------------- first open and its steps
+    in property <string> fo-title;
+    in property <string> fo-body;
+    in property <string> fo-main;
+    in property <string> fo-second;
+    in property <string> fo-third;
+    in property <string> fo-link;
+    callback fo-start();
+    callback fo-backup();
+    callback fo-join();
+    callback fo-privacy();
+    in property <string> s-step;
+    in property <string> s-title;
+    in property <string> s-line;
+    in property <[PageItem]> s-items;
+    in property <string> s-main;
+    in property <string> s-second;
+    callback s-main-tapped();
+    callback s-second-tapped();
+    callback s-item(string);
+    // ---------------------------------------------------------------- a page
+    in property <string> pg-title;
+    in property <string> pg-subtitle;
+    in property <[PageItem]> pg-items;
+    in property <string> pg-main;
+    in property <int> pg-hold-ms: 3000;
+    in property <bool> pg-alarm;
+    callback pg-tapped(string);
+    callback pg-main-tapped();
+    callback page-back();
+    // ---------------------------------------------------------------- a form
+    in property <string> fm-title;
+    in property <[FormField]> fm-fields;
+    in property <string> fm-problem;
+    callback fm-text(int, string);
+    callback fm-chip(int, int);
+    callback fm-switch(int, bool);
+    callback fm-save();
+    callback form-back();
+    // ---------------------------------------------------------------- Settings
+    in property <string> settings-title;
+    in property <string> settings-header;
+    in property <string> settings-line;
+    in property <image> settings-header-icon;
+    in property <bool> settings-has-header-icon;
+    in property <bool> settings-header-is-app;
+    in property <[SettingsSectionData]> settings-sections;
+    callback settings-back();
+    callback settings-searched(string);
+    callback settings-tapped(int, int);
+    callback settings-toggled(int, int, bool);
+    in property <string> choice-title;
+    in property <[string]> choice-options;
+    in-out property <int> choice-index;
+    callback chose(int);
+    in property <string> bin-title;
+    in property <string> bin-explain;
+    in property <string> bin-nothing;
+    in property <string> bin-empty-label;
+    in property <string> bin-restore;
+    in property <[BinItem]> bin-items;
+    callback bin-restored(int);
+    callback bin-empty();
+        // a question (Save your changes?, delete)
+    in property <string> ask-title;
+    in property <string> ask-text;
+    in property <string> ask-yes;
+    in property <string> ask-no;
+    in property <bool> ask-danger;
+    callback asked(bool);
+        // pasting a Plenty Connect link
+    in property <string> link-title;
+    in-out property <string> link-text;
+    in property <string> link-hint;
+    in property <string> link-problem;
+    callback link-done(string);
+    // the colour picker (plenty_ui::colour_glue!)
+    in property <string> colour-title;
+    in property <[color]> colour-palette;
+    in property <color> colour-chosen;
+    in property <image> colour-wheel;
+    in-out property <float> colour-brightness: 1.0;
+    in-out property <string> colour-code;
+    in property <string> colour-swatch;
+    in property <string> colour-brightness-label;
+    in property <string> colour-code-label;
+    in property <string> colour-hint;
+    callback colour-swatch-chosen(int);
+    callback colour-picked(length, length, length);
+    callback colour-brightness-moved(float);
+    callback colour-code-typed(string);
+    callback colour-use();
+    // App lock (plenty_ui::lock_glue!)
+    in-out property <bool> lock-shown;
+    in property <string> lock-title;
+    in property <bool> lock-wrong;
+    in property <int> lock-kind: 1;
+    in property <bool> lock-can-switch;
+    in property <bool> lock-can-cancel;
+    in property <string> lock-pin-shown;
+    in property <[bool]> lock-dots;
+    in property <string> lock-path;
+    in property <string> lock-pattern-label;
+    in property <string> lock-pin-label;
+    in property <string> lock-fingerprint-label;
+    in property <string> lock-cancel-label;
+    in property <string> lock-delete-label;
+    in property <string> lock-ok-label;
+    callback lock-key(string);
+    callback lock-switch(int);
+    callback lock-dot-touch(length, length, length, bool);
+    callback lock-fingerprint();
+    callback lock-cancel();
+
+    // ================================================================ the tabs: Map, People, Places
+    if root.screen == 0: VerticalLayout {
+        TopBar {
+            title: root.tab-title;
+            subtitle: root.tab-status;
+            if root.tab == 0: IconButton { icon: @image-url("icons/checkin.svg"); label: root.w-check-in; clicked => { root.check-in(); } }
+            if root.tab == 0: IconButton { icon: @image-url("icons/layers.svg"); label: root.w-map-style; clicked => { root.map-style(); } }
+            IconButton { icon: @image-url("../../../plenty-core/crates/plenty-ui/ui/icons/more.svg"); label: root.w-more; clicked => { root.more(); } }
+            IconButton { icon: @image-url("../../../plenty-core/crates/plenty-ui/ui/icons/gear.svg"); label: root.w-settings; clicked => { root.settings-opened(); } }
+        }
+        if root.strip-shown: HorizontalLayout {
+            padding-left: 12px;
+            padding-right: 12px;
+            padding-top: 6px;
+            Strip { title: root.strip-title; line: root.strip-line; button: root.strip-button; bad: root.strip-bad; pressed => { root.strip-pressed(); } }
+        }
+        if root.tab == 0: PinMap {
+            vertical-stretch: 1;
+            credit: root.map-credit;
+            locate-word: root.w-locate;
+            moved(dx, dy) => { root.map-moved(dx, dy); }
+            zoomed(f, x, y) => { root.map-zoomed(f, x + self.absolute-position.x, y + self.absolute-position.y); }
+            tapped(x, y) => { root.map-tapped(x + self.absolute-position.x, y + self.absolute-position.y); }
+            locate => { root.map-locate(); }
+            MainAction {
+                x: parent.width - self.width - 16px;
+                y: parent.height - self.height - 16px;
+                label: root.w-check-in;
+                clicked => { root.check-in(); }
+            }
+        }
+        // the people panel: three stops (0 opening, 1 up, 2 down)
+        if root.tab == 0 && root.panel-stop != 2: Rectangle {
+            background: PlentyTheme.page;
+            vertical-stretch: root.panel-stop == 1 ? 3 : 0;
+            VerticalLayout {
+                padding-left: 12px;
+                padding-right: 12px;
+                padding-bottom: 8px;
+                spacing: 8px;
+                handle := Rectangle {
+                    min-height: 48px;
+                    accessible-role: button;
+                    accessible-label: root.panel-handle;
+                    accessible-action-default => { root.handle-tapped(); }
+                    property <length> start-y;
+                    TouchArea {
+                        pointer-event(e) => {
+                            if (e.kind == PointerEventKind.down) { handle.start-y = self.mouse-y; }
+                            if (e.kind == PointerEventKind.up) {
+                                if (self.mouse-y - handle.start-y < -24px) { root.panel-swiped(true); }
+                                else if (self.mouse-y - handle.start-y > 24px) { root.panel-swiped(false); }
+                                else { root.handle-tapped(); }
+                            }
+                        }
+                    }
+                    Text { text: root.panel-handle; color: PlentyTheme.text-accent; font-size: 1rem; font-weight: 600; horizontal-alignment: center; vertical-alignment: center; }
+                }
+                if root.panel-label != "": Text { text: root.panel-label; color: PlentyTheme.quiet; font-size: 0.929rem; }
+                ScrollView {
+                    vertical-stretch: 1;
+                    VerticalLayout {
+                        spacing: 8px;
+                        for r in root.panel: HorizontalLayout {
+                            spacing: 8px;
+                            PanelCard { p: r.a; clicked => { root.person-tapped(r.a.id); } }
+                            if r.has-b: PanelCard { p: r.b; clicked => { root.person-tapped(r.b.id); } }
+                            if !r.has-b: Rectangle { horizontal-stretch: 1; }
+                        }
+                        PageItems { items: root.panel-items; tapped(id) => { root.item-tapped(id); } }
+                    }
+                }
+            }
+        }
+        if root.tab == 0 && root.panel-stop == 2: Rectangle {
+            height: 56px;
+            HorizontalLayout {
+                padding: 8px;
+                alignment: center;
+                Button { label: root.panel-handle; tonal: true; clicked => { root.handle-tapped(); } }
+            }
+        }
+        if root.tab != 0: Rectangle {
+            vertical-stretch: 1;
+            ScrollView {
+                VerticalLayout {
+                    padding: 12px;
+                    spacing: 8px;
+                    TextBox { label: root.search-hint; text <=> root.search; edited(t) => { root.searched(t); } }
+                    if root.pills.length > 0: HorizontalLayout {
+                        spacing: 8px;
+                        alignment: start;
+                        for p[i] in root.pills: Chip { label: p; chosen: root.pill-chosen == i; clicked => { root.pill-tapped(i); } }
+                    }
+                    if root.people-label != "": SectionTitle { text: root.people-label; }
+                    for p in root.people: PersonRow { p: p; clicked => { root.person-tapped(p.id); } }
+                    if root.paused-label != "": SectionTitle { text: root.paused-label; }
+                    for p in root.paused-people: PersonRow { p: p; clicked => { root.person-tapped(p.id); } }
+                    PageItems { items: root.tab-items; tapped(id) => { root.item-tapped(id); } }
+                    Rectangle { height: 72px; }
+                }
+            }
+            if root.main-action != "": MainAction {
+                x: parent.width - self.width - 16px;
+                y: parent.height - self.height - 16px;
+                label: root.main-action;
+                clicked => { root.main-tapped(); }
+            }
+        }
+        BottomBar {
+            tabs: root.tabs;
+            current <=> root.tab;
+            chosen(i) => { root.tab-chosen(i); }
+        }
+    }
+
+    // ================================================================ first open and its steps
+    if root.screen == 2: FirstOpen {
+        icon: @image-url("logo.svg");
+        show-icon: true;
+        whole-icon: true;
+        title: root.fo-title;
+        body: root.fo-body;
+        main: root.fo-main;
+        second: root.fo-second;
+        third: root.fo-third;
+        link: root.fo-link;
+        steps: 3;
+        main-pressed => { root.fo-start(); }
+        second-pressed => { root.fo-backup(); }
+        third-pressed => { root.fo-join(); }
+        link-pressed => { root.fo-privacy(); }
+    }
+    if root.screen == 3: VerticalLayout {
+        ScrollView {
+            vertical-stretch: 1;
+            VerticalLayout {
+                padding: 24px;
+                padding-top: PlentyTheme.inset-top + 24px;
+                spacing: 12px;
+                Text { text: root.s-step; color: PlentyTheme.quiet; font-size: 0.929rem; }
+                Text { text: root.s-title; color: PlentyTheme.text; font-size: 1.714rem; font-weight: 700; wrap: word-wrap; accessible-role: text; }
+                Text { text: root.s-line; color: PlentyTheme.quiet; font-size: 1rem; wrap: word-wrap; }
+                PageItems { items: root.s-items; tapped(id) => { root.s-item(id); } }
+            }
+        }
+        VerticalLayout {
+            padding: 16px;
+            spacing: 8px;
+            Button { label: root.s-main; main: true; clicked => { root.s-main-tapped(); } }
+            if root.s-second != "": Button { label: root.s-second; tonal: true; clicked => { root.s-second-tapped(); } }
+        }
+        Rectangle { height: PlentyTheme.inset-bottom; }
+    }
+
+    // ================================================================ a page
+    if root.screen == 7: Rectangle {
+        background: root.pg-alarm ? #5a1010 : transparent;
+        VerticalLayout {
+            TopBar {
+                title: root.pg-title;
+                subtitle: root.pg-subtitle;
+                back: true;
+                go-back => { root.page-back(); }
+            }
+            ScrollView {
+                vertical-stretch: 1;
+                VerticalLayout {
+                    padding: 16px;
+                    spacing: 10px;
+                    PageItems { items: root.pg-items; hold-ms: root.pg-hold-ms; tapped(id) => { root.pg-tapped(id); } }
+                }
+            }
+            if root.pg-main != "": VerticalLayout {
+                padding: 16px;
+                Button { label: root.pg-main; main: true; clicked => { root.pg-main-tapped(); } }
+            }
+            Rectangle { height: PlentyTheme.inset-bottom; }
+        }
+    }
+
+    // ================================================================ a form
+    if root.screen == 8: VerticalLayout {
+        TopBar { title: root.fm-title; back: true; go-back => { root.form-back(); } }
+        ScrollView {
+            vertical-stretch: 1;
+            VerticalLayout {
+                padding: 16px;
+                spacing: 12px;
+                for f[i] in root.fm-fields: VerticalLayout {
+                    spacing: 6px;
+                    if f.kind == 0 || f.kind == 1: TextBox {
+                        label: f.label;
+                        hint: f.hint;
+                        text: f.value;
+                        input-type: f.kind == 1 ? InputType.decimal : InputType.text;
+                        edited(t) => { root.fm-text(i, t); }
+                    }
+                    if f.kind == 2: Text { text: f.label; color: PlentyTheme.text; font-size: 1.071rem; font-weight: 600; }
+                    if f.kind == 2: VerticalLayout {
+                        spacing: 6px;
+                        for o[j] in f.options: Chip { label: o; chosen: f.chosen == j; clicked => { root.fm-chip(i, j); } }
+                    }
+                    if f.kind == 3: SwitchRow { label: f.label; on: f.value == "on"; toggled(on) => { root.fm-switch(i, on); } }
+                    if f.kind == 4: Text { text: f.label; color: PlentyTheme.quiet; font-size: 0.929rem; wrap: word-wrap; }
+                }
+                if root.fm-problem != "": Text { text: root.fm-problem; color: PlentyTheme.danger; font-size: 0.929rem; wrap: word-wrap; }
+            }
+        }
+        VerticalLayout {
+            padding: 16px;
+            Button { label: root.w-save; main: true; clicked => { root.fm-save(); } }
+        }
+        Rectangle { height: PlentyTheme.inset-bottom; }
+    }
+
+    // ================================================================ Settings and the bin
+    if root.screen == 1: SettingsPage {
+        title: root.settings-title;
+        header: root.settings-header;
+        header-line: root.settings-line;
+        header-icon: root.settings-header-icon;
+        has-header-icon: root.settings-has-header-icon;
+        header-is-app: root.settings-header-is-app;
+        message <=> root.message;
+        stays: root.long-messages ? 10s : 4s;
+        go-back => { root.settings-back(); }
+        searched(text) => { root.settings-searched(text); }
+        SettingsList {
+            sections: root.settings-sections;
+            tapped(s, r) => { root.settings-tapped(s, r); }
+            toggled(s, r, on) => { root.settings-toggled(s, r, on); }
+        }
+    }
+    if root.screen == 6: RecycleBin {
+        title: root.bin-title;
+        explain: root.bin-explain;
+        nothing: root.bin-nothing;
+        empty-label: root.bin-empty-label;
+        restore-label: root.bin-restore;
+        items: root.bin-items;
+        go-back => { root.screen = 1; }
+        restored(i) => { root.bin-restored(i); }
+        empty => { root.bin-empty(); }
+    }
+
+    // ================================================================ dialogs and the message
+    if root.dialog == 1: Dialog {
+        title: root.choice-title;
+        main-label: root.w-use;
+        cancel-label: root.w-cancel;
+        for name[i] in root.choice-options: Choice { label: name; chosen: root.choice-index == i; clicked => { root.choice-index = i; } }
+        main => { root.dialog = 0; root.chose(root.choice-index); }
+        cancel => { root.dialog = 0; root.chose(-1); }
+    }
+    if root.dialog == 8: Dialog {
+        title: root.link-title;
+        main-label: root.w-use;
+        cancel-label: root.w-cancel;
+        TextBox { label: root.link-hint; text <=> root.link-text; problem: root.link-problem; }
+        main => { root.link-done(root.link-text); }
+        cancel => { root.dialog = 0; }
+    }
+    if root.dialog == 9: Dialog {
+        title: root.ask-title;
+        main-label: root.ask-yes;
+        main-danger: root.ask-danger;
+        cancel-label: root.ask-no;
+        Text { text: root.ask-text; color: PlentyTheme.text; font-size: 1.071rem; wrap: word-wrap; }
+        main => { root.dialog = 0; root.asked(true); }
+        cancel => { root.dialog = 0; root.asked(false); }
+    }
+    if root.dialog == 11: Dialog {
+        title: root.colour-title;
+        main-label: root.w-use;
+        cancel-label: root.w-cancel;
+        ColourPicker {
+            palette: root.colour-palette;
+            chosen: root.colour-chosen;
+            wheel: root.colour-wheel;
+            brightness <=> root.colour-brightness;
+            code <=> root.colour-code;
+            swatch-label: root.colour-swatch;
+            brightness-label: root.colour-brightness-label;
+            code-label: root.colour-code-label;
+            wheel-hint: root.colour-hint;
+            swatch(i) => { root.colour-swatch-chosen(i); }
+            picked(x, y, s) => { root.colour-picked(x, y, s); }
+            brightness-moved(v) => { root.colour-brightness-moved(v); }
+            code-typed(t) => { root.colour-code-typed(t); }
+        }
+        main => { root.colour-use(); root.dialog = 0; }
+        cancel => { root.dialog = 0; }
+    }
+    if root.message != "" && root.screen != 1: Message {
+        y: parent.height - self.height - 120px;
+        text: root.message;
+        can-undo: root.message-undo;
+        stays: root.long-messages ? 10s : 8s;
+        undo => { root.undo(); }
+        gone => { root.message = ""; }
+    }
+    if root.lock-shown: LockScreen {
+        width: parent.width;
+        height: parent.height;
+        title: root.lock-title;
+        wrong: root.lock-wrong;
+        kind: root.lock-kind;
+        can-switch: root.lock-can-switch;
+        can-cancel: root.lock-can-cancel;
+        pin-shown: root.lock-pin-shown;
+        dots: root.lock-dots;
+        path: root.lock-path;
+        pattern-label: root.lock-pattern-label;
+        pin-label: root.lock-pin-label;
+        fingerprint-label: root.lock-fingerprint-label;
+        cancel-label: root.lock-cancel-label;
+        delete-label: root.lock-delete-label;
+        ok-label: root.lock-ok-label;
+        key(k) => { root.lock-key(k); }
+        switch(k) => { root.lock-switch(k); }
+        dot-touch(x, y, s, up) => { root.lock-dot-touch(x, y, s, up); }
+        fingerprint => { root.lock-fingerprint(); }
+        cancel => { root.lock-cancel(); }
+    }
+}

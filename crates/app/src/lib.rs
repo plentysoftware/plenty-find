@@ -1,0 +1,927 @@
+//! Plenty Find in Rust (design handover 2.0.0, outline 1.0.0): the screens wired to the app logic (`find-logic`),
+//! the engine (`find`) and Plenty Core's pieces. The phone is reached only through [`AppPhone`] (the shell on
+//! Android).
+
+use std::cell::RefCell;
+use std::rc::Rc;
+
+use find_logic::keep::Kept;
+use find_logic::phone::{jobs, Phone};
+use find_logic::views::{self, Item, PersonCard};
+use find_logic::{fill, pages, w, ACCENT, BAR};
+use plenty_ui::settings::{ids, Page, Value};
+use plenty_ui::shared::{Ctx, Nav, Shared, Tapped};
+use slint::{ComponentHandle, ModelRc, SharedString, VecModel};
+
+// Slint's generated code isn't held to the app's lints
+#[allow(
+    clippy::all,
+    clippy::unwrap_used,
+    clippy::expect_used,
+    clippy::indexing_slicing,
+    clippy::panic,
+    missing_docs
+)]
+mod ui {
+    slint::include_modules!();
+}
+pub use ui::*;
+
+plenty_ui::slint_glue!(FindWindow, app_icon);
+plenty_ui::colour_glue!(FindWindow, 11);
+plenty_ui::lock_glue!(FindWindow);
+
+#[cfg(target_os = "android")]
+mod android;
+mod screens;
+
+/// Find's own icons (`ui/icons`, from the design handover).
+fn app_icon(name: &str) -> Option<&'static [u8]> {
+    match name {
+        "car" => Some(include_bytes!("../ui/icons/car.svg")),
+        "checkin" => Some(include_bytes!("../ui/icons/checkin.svg")),
+        "eye" => Some(include_bytes!("../ui/icons/eye.svg")),
+        "map" | "layers" => Some(include_bytes!("../ui/icons/layers.svg")),
+        "crash" => Some(include_bytes!("../ui/icons/crash.svg")),
+        "sos" => Some(include_bytes!("../ui/icons/sos.svg")),
+        "speed" => Some(include_bytes!("../ui/icons/speed.svg")),
+        "group" => Some(include_bytes!("../ui/icons/group.svg")),
+        "target" => Some(include_bytes!("../ui/icons/target.svg")),
+        "directions" => Some(include_bytes!("../ui/icons/directions.svg")),
+        "motion" => Some(include_bytes!("../ui/icons/motion.svg")),
+        "cloudoff" => Some(include_bytes!("../ui/icons/cloudoff.svg")),
+        "qr" => Some(include_bytes!("../ui/icons/qr.svg")),
+        "ping-mark" => Some(include_bytes!("../ui/icons/ping-mark.svg")),
+        _ => None,
+    }
+}
+
+/// The app's own icon, for the Settings header card.
+const APP_ICON: &[u8] = include_bytes!("../ui/logo.svg");
+
+/// The tabs.
+pub mod tab {
+    /// Map.
+    pub const MAP: i32 = 0;
+    /// People.
+    pub const PEOPLE: i32 = 1;
+    /// Places.
+    pub const PLACES: i32 = 2;
+}
+
+/// The screens.
+pub mod screen {
+    /// The tabs.
+    pub const TABS: i32 = 0;
+    /// Settings.
+    pub const SETTINGS: i32 = 1;
+    /// First open.
+    pub const FIRST_OPEN: i32 = 2;
+    /// A setup step (and Not connected).
+    pub const STEP: i32 = 3;
+    /// The bin.
+    pub const BIN: i32 = 6;
+    /// A page.
+    pub const PAGE: i32 = 7;
+    /// A form.
+    pub const FORM: i32 = 8;
+}
+
+/// What the screens need from the phone besides what the logic needs (the shell on Android).
+pub trait AppPhone: Phone {
+    /// Opens a link.
+    fn open_link(&self, _url: &str) {}
+    /// One of Android's own settings pages (`notifications`, `app`, `location`).
+    fn open_system(&self, _page: &str) {}
+    /// Hide from screenshots.
+    fn secure_screen(&self, _on: bool) {}
+    /// Asks for a permission (`notifications`, `location`, `background`, `battery`).
+    fn ask(&self, _permission: &str) {}
+    /// What Find needs that's missing, worst first.
+    fn missing(&self) -> Vec<find::health::Need> {
+        Vec::new()
+    }
+    /// The phone's own dark mode is on.
+    fn phone_dark(&self) -> bool {
+        true
+    }
+    /// The phone's region.
+    fn country(&self) -> String {
+        "AU".into()
+    }
+    /// Android's fingerprint prompt for App lock.
+    fn ask_fingerprint(&self, then: Box<dyn FnOnce(bool) + Send>) {
+        then(false);
+    }
+    /// Where the app was opened (a shortcut, a widget, the tile), once.
+    fn opened_at(&self) -> Option<String> {
+        None
+    }
+    /// Sets the icon's shortcuts (Check in, Get help, Pause sharing).
+    fn set_shortcuts(&self) {}
+    /// Opens the shared map under the screen.
+    fn map_open(&self, _style: &str, _at: (f64, f64), _zoom: f64) {}
+    /// Takes the map away.
+    fn map_close(&self) {}
+    /// People on the map (GeoJSON).
+    fn map_people(&self, _geojson: &str) {}
+    /// Circles on the map (GeoJSON).
+    fn map_circles(&self, _geojson: &str) {}
+    /// Moves the map.
+    fn map_go(&self, _at: (f64, f64), _zoom: f64) {}
+    /// A drag, a pinch and a tap handed on.
+    fn map_gesture(&self, _kind: &str, _a: f32, _b: f32, _c: f32) {}
+    /// The map's next event line.
+    fn map_event(&self) -> Option<String> {
+        None
+    }
+    /// The household's people (id, name), when joined.
+    fn household(&self) -> Vec<(String, String)> {
+        Vec::new()
+    }
+    /// The household's name, when joined.
+    fn household_name(&self) -> Option<String> {
+        None
+    }
+    /// Joined to Plenty Connect.
+    fn joined(&self) -> bool {
+        false
+    }
+    /// Joins with a pasted link; the problem in words if it didn't work.
+    fn join(&self, _link: &str) -> Result<(), String> {
+        Err(w("plenty_connect_bad_link"))
+    }
+    /// Starts (or updates) location sharing's service with its notification words.
+    fn start_sharing(&self, _title: &str, _text: &str) {}
+    /// Stops it.
+    fn stop_sharing(&self) {}
+    /// Tells the server someone's watching a person (live mode).
+    fn watch(&self, _person: &str) {}
+    /// Opens the phone app ready to call a number (never calls by itself).
+    fn dial(&self, _number: &str) {}
+    /// Android's share sheet with text.
+    fn share_text(&self, _text: &str) {}
+    /// Opens directions to a point (Plenty Maps or Android's chooser).
+    fn directions(&self, _at: (f64, f64)) {}
+    /// The map's style for the source order (phone copy, server, OpenFreeMap); "" when nothing may be used.
+    fn map_style(&self, dark: bool) -> String {
+        plenty_ui::pins::style(&plenty_ui::pins::Tiles::OpenFreeMap, dark)
+    }
+}
+
+thread_local! {
+    static WINDOW: RefCell<Option<slint::Weak<FindWindow>>> = const { RefCell::new(None) };
+    static STATE: RefCell<Option<(St, Rc<dyn AppPhone>)>> = const { RefCell::new(None) };
+}
+
+/// The window, while the app is open.
+pub(crate) fn window() -> Option<FindWindow> {
+    WINDOW.with(|w| w.borrow().as_ref().and_then(|w| w.upgrade()))
+}
+
+/// Everything the screens keep while the app is open.
+pub struct Ui {
+    pub(crate) k: Kept,
+    pub(crate) nav: Nav,
+    pub(crate) shared: Shared,
+    pub(crate) undo: Option<String>,
+    pub(crate) map_open: bool,
+    pub(crate) stop: find::people::Stop,
+    /// The page on screen 7, and where Back goes.
+    pub(crate) page: screens::PageKind,
+    pub(crate) back_to: Vec<screens::PageKind>,
+    pub(crate) form: screens::Form,
+    pub(crate) asking: String,
+    pub(crate) choosing: String,
+    pub(crate) step: i32,
+    pub(crate) pill: i32,
+    pub(crate) people: Vec<PersonCard>,
+}
+
+impl Ui {
+    fn ctx(&self, phone: &dyn AppPhone) -> Ctx {
+        let today = jiff::Timestamp::from_millisecond(phone.now())
+            .map(|t| t.to_zoned(find_logic::phone::tz(phone)).date())
+            .unwrap_or(jiff::civil::date(2026, 1, 1));
+        Ctx {
+            app: pages::app(),
+            bar: BAR,
+            accent: ACCENT,
+            phone_country: phone.country(),
+            phone_first_day: None,
+            today: (
+                i32::from(today.year()),
+                today.month() as u32,
+                today.day() as u32,
+            ),
+            licence: "GPL-3.0".into(),
+            credits: pages::credits(),
+            internet: true,
+            your_data: Vec::new(),
+            lock: {
+                let l = self.lock();
+                (l.on, l.after_ms)
+            },
+            online: Vec::new(),
+        }
+    }
+
+    pub(crate) fn page(&self, phone: &dyn AppPhone) -> Page {
+        let people = phone.household();
+        let joined = phone.joined();
+        self.nav.page(&self.shared, &self.ctx(phone), &|id| {
+            pages::own_page(id, &self.k, &people, joined)
+        })
+    }
+
+    fn lock(&self) -> plenty_ui::lock::Lock {
+        plenty_ui::lock::Lock::from_prefs(&self.k.state.shared)
+    }
+
+    fn keep_prefs(&mut self, lock: Option<&plenty_ui::lock::Lock>) {
+        let l = lock.cloned().unwrap_or_else(|| self.lock());
+        let mut m = self.shared.to_prefs();
+        m.extend(l.to_prefs());
+        self.k.state.shared = m;
+        let _ = self.k.save();
+    }
+}
+
+pub(crate) type St = Rc<RefCell<Ui>>;
+
+pub(crate) fn model<T: Clone + 'static>(v: Vec<T>) -> ModelRc<T> {
+    ModelRc::new(VecModel::from(v))
+}
+
+pub(crate) fn strings(v: Vec<String>) -> ModelRc<SharedString> {
+    model(v.into_iter().map(SharedString::from).collect())
+}
+
+fn icon(n: &str) -> slint::Image {
+    app_icon(n)
+        .or_else(|| plenty_ui::icons::svg(n))
+        .and_then(|b| slint::Image::load_from_svg_data(b).ok())
+        .unwrap_or_default()
+}
+
+fn tabs() -> ModelRc<Tab> {
+    let t = |label: &str, i: &str| Tab {
+        label: w(label).into(),
+        icon: icon(i),
+        action: false,
+    };
+    model(vec![
+        t("fd_tab_map", "map"),
+        t("fd_tab_people", "person"),
+        t("fd_tab_places", "place"),
+    ])
+}
+
+fn apply_look(win: &FindWindow, st: &Ui, phone: &dyn AppPhone) {
+    apply_theme(win, &st.shared.choices, phone.phone_dark(), BAR, ACCENT);
+}
+
+/// A page item for the screens.
+pub(crate) fn item(i: &Item) -> PageItem {
+    PageItem {
+        kind: i.kind,
+        id: i.id.clone().into(),
+        title: i.title.clone().into(),
+        line: i.line.clone().into(),
+        value: i.value.clone().into(),
+    }
+}
+
+pub(crate) fn items(v: &[Item]) -> ModelRc<PageItem> {
+    model(v.iter().map(item).collect())
+}
+
+/// A person for the screens.
+pub(crate) fn person(p: &PersonCard) -> PersonData {
+    PersonData {
+        id: p.id.clone().into(),
+        initials: p.initials.clone().into(),
+        colour: slint::Color::from_rgb_u8(
+            (p.colour >> 16) as u8,
+            (p.colour >> 8) as u8,
+            p.colour as u8,
+        ),
+        name: p.name.clone().into(),
+        r#where: p.where_.clone().into(),
+        updated: p.updated.clone().into(),
+        battery: p.battery.clone().into(),
+        dim: p.dim,
+        me: p.me,
+    }
+}
+
+pub(crate) fn say(win: &FindWindow, text: &str, undo: bool) {
+    win.set_message_undo(undo);
+    win.set_message(text.into());
+}
+
+pub(crate) fn show_settings(win: &FindWindow, st: &Ui, phone: &dyn AppPhone) {
+    let p = st.page(phone);
+    let main = st.nav.depth() == 0;
+    win.set_settings_title(p.title.clone().into());
+    win.set_settings_header(if main {
+        w("app_home_name").into()
+    } else {
+        p.title.clone().into()
+    });
+    win.set_settings_line(p.description.clone().into());
+    let people = phone.household();
+    let joined = phone.joined();
+    let icon = st.nav.header_icon(&st.shared, &st.ctx(phone), &|id| {
+        pages::own_page(id, &st.k, &people, joined)
+    });
+    let (img, has, is_app) = settings_header_icon(&icon, APP_ICON);
+    win.set_settings_header_icon(img);
+    win.set_settings_has_header_icon(has);
+    win.set_settings_header_is_app(is_app);
+    win.set_settings_sections(settings_sections(&p));
+}
+
+/// Settings opened at a page (or the main page with "").
+pub(crate) fn open_settings(win: &FindWindow, st: &mut Ui, phone: &dyn AppPhone, page: &str) {
+    st.nav = Nav::default();
+    if !page.is_empty() {
+        st.nav.open(page);
+    }
+    win.set_screen(screen::SETTINGS);
+    screens::close_map(st, phone);
+    show_settings(win, st, phone);
+}
+
+fn settings_tapped(win: &FindWindow, st: &mut Ui, phone: &dyn AppPhone, s: usize, r: usize) {
+    let page = st.page(phone);
+    let Some(row) = page.sections.get(s).and_then(|x| x.rows.get(r)).cloned() else {
+        return;
+    };
+    // Who can see me's people rows open that person's page
+    if page.id == pages::WHO && s == 1 {
+        let others: Vec<(String, String)> = phone
+            .household()
+            .into_iter()
+            .filter(|(id, _)| *id != st.k.state.me)
+            .collect();
+        if let Some((id, name)) = others.get(r) {
+            screens::open_page(
+                win,
+                st,
+                phone,
+                screens::PageKind::Who(id.clone(), name.clone()),
+            );
+        }
+        return;
+    }
+    match st.nav.tap(&row) {
+        Tapped::Opened => show_settings(win, st, phone),
+        Tapped::Choose {
+            title,
+            options,
+            chosen,
+        } => {
+            st.choosing.clear();
+            win.set_choice_title(title.into());
+            win.set_choice_options(strings(options));
+            win.set_choice_index(chosen as i32);
+            win.set_dialog(1);
+        }
+        Tapped::Set(key, v) => set_value(win, st, phone, &key, &v),
+        Tapped::Action(id) => settings_action(win, st, phone, &id),
+        Tapped::Colour => {
+            if let plenty_ui::settings::Row::Colour {
+                title,
+                key,
+                palette,
+                chosen,
+                ..
+            } = row.base().clone()
+            {
+                open_colour(win, &title, key, &palette, chosen);
+            }
+        }
+        Tapped::Nothing => {}
+    }
+}
+
+fn set_value(win: &FindWindow, st: &mut Ui, phone: &dyn AppPhone, key: &str, v: &Value) {
+    if st.shared.set(key, v) {
+        st.keep_prefs(None);
+        if key == "plenty_secure_screen" {
+            phone.secure_screen(matches!(v, Value::Bool(true)));
+        }
+    } else if pages::set(&mut st.k, key, v) {
+        if key == "sharing.on" {
+            screens::sharing(st, phone);
+        }
+    }
+    let _ = st.k.save();
+    apply_look(win, st, phone);
+    show_settings(win, st, phone);
+}
+
+fn settings_action(win: &FindWindow, st: &mut Ui, phone: &dyn AppPhone, id: &str) {
+    match id {
+        "help" => phone.open_link("https://github.com/plentysoftware/plenty-find#help"),
+        "android_notifications" | "notifications" => phone.open_system("notifications"),
+        "plenty_bin" | "bin" | "recycle_bin" => screens::show_bin(win, st),
+        "app_lock" => {
+            let lock = st.lock();
+            let purpose = if lock.on {
+                plenty_ui::lock::Purpose::TurnOff
+            } else {
+                plenty_ui::lock::Purpose::TurnOn
+            };
+            open_lock(win, purpose, &lock);
+        }
+        "sync_now" => {
+            say(win, &w("plenty_connect_syncing"), false);
+            phone.run_job(jobs::SYNC, true);
+        }
+        "paste" => {
+            win.set_link_title(w("fd_join_connect").into());
+            win.set_link_text(SharedString::new());
+            win.set_link_problem(SharedString::new());
+            win.set_dialog(8);
+        }
+        "android_permissions" | "location" => phone.open_system("app"),
+        "battery_guide" => phone.ask("battery"),
+        "feedback" => phone.open_link("mailto:support@plentysoftware.org?subject=Plenty%20Find"),
+        "privacy_link" => phone.open_link("https://apps.plentysoftware.org/privacy/"),
+        "made_by" | "source" => phone.open_link("https://github.com/plentysoftware/plenty-find"),
+        "reset_settings" => {
+            st.k.settings = serde_json::Map::new();
+            let _ = st.k.save();
+            show_settings(win, st, phone);
+        }
+        "noop" => {}
+        other => screens::own_action(win, st, phone, other),
+    }
+}
+
+/// Undo: a delete comes back.
+fn undo(win: &FindWindow, st: &mut Ui, phone: &dyn AppPhone) {
+    if let Some(id) = st.undo.take() {
+        let _ = st.k.put_back(&id);
+    }
+    win.set_message(SharedString::new());
+    screens::show_tab(win, st, phone);
+}
+
+/// Starts the app on the window.
+pub fn run(win: &FindWindow, phone: Rc<dyn AppPhone>) {
+    let dir = phone
+        .data_dir()
+        .unwrap_or_else(|| std::env::temp_dir().join("find"));
+    let Ok(mut k) = Kept::open(&dir) else {
+        phone.log("start: the store couldn't open");
+        return;
+    };
+    k.state.zone = phone.zone();
+    let shared = Shared::from_prefs(&k.state.shared);
+    let st: St = Rc::new(RefCell::new(Ui {
+        k,
+        nav: Nav::default(),
+        shared,
+        undo: None,
+        map_open: false,
+        stop: find::people::Stop::Opening,
+        page: screens::PageKind::None,
+        back_to: Vec::new(),
+        form: screens::Form::default(),
+        asking: String::new(),
+        choosing: String::new(),
+        step: 0,
+        pill: 0,
+        people: Vec::new(),
+    }));
+    words(win);
+    win.set_tabs(tabs());
+    {
+        let mut s = st.borrow_mut();
+        phone.secure_screen(s.shared.hide_screens);
+        apply_look(win, &s, phone.as_ref());
+        if s.k.state.welcomed {
+            win.set_screen(screen::TABS);
+            win.set_tab(tab::MAP);
+            screens::sharing(&s, phone.as_ref());
+        } else {
+            win.set_screen(screen::FIRST_OPEN);
+        }
+        screens::show_tab(win, &mut s, phone.as_ref());
+    }
+    if phone.joined() {
+        phone.every(jobs::SYNC, 15);
+        phone.run_job(jobs::SYNC, true);
+    }
+    phone.every(jobs::TIDY, 24 * 60);
+    wire(win, &st, &phone);
+    STATE.with(|s| *s.borrow_mut() = Some((st.clone(), phone.clone())));
+    WINDOW.with(|w| *w.borrow_mut() = Some(win.as_weak()));
+    {
+        let weak = win.as_weak();
+        let st2 = st.clone();
+        let p2 = phone.clone();
+        wire_colour(win, move |key, colour| {
+            let (Some(win), Ok(mut s)) = (weak.upgrade(), st2.try_borrow_mut()) else {
+                return;
+            };
+            s.shared.set(key, &Value::Int(i64::from(colour)));
+            s.keep_prefs(None);
+            apply_look(&win, &s, p2.as_ref());
+            show_settings(&win, &s, p2.as_ref());
+        });
+    }
+    {
+        let (st_get, st_put, w2, p2) = (st.clone(), st.clone(), win.as_weak(), phone.clone());
+        wire_lock(
+            win,
+            move || st_get.try_borrow().map(|s| s.lock()).unwrap_or_default(),
+            move |lock, outcome| {
+                let Ok(mut s) = st_put.try_borrow_mut() else {
+                    return;
+                };
+                s.keep_prefs(Some(&lock));
+                if let Some(win) = w2.upgrade() {
+                    if let Some(plenty_ui::lock::Outcome::On(said)) = outcome {
+                        win.set_message(said.as_str().into());
+                    }
+                    if win.get_screen() == screen::SETTINGS {
+                        show_settings(&win, &s, p2.as_ref());
+                    }
+                }
+            },
+            {
+                let p3 = phone.clone();
+                move |then| p3.ask_fingerprint(then)
+            },
+        );
+    }
+    phone.set_shortcuts();
+    {
+        let mut s = st.borrow_mut();
+        let lock = s.lock();
+        if lock.locks(phone.now()) {
+            open_lock(win, plenty_ui::lock::Purpose::Open, &lock);
+        }
+        if let Some(place) = phone.opened_at() {
+            screens::opened(win, &mut s, phone.as_ref(), &place);
+        }
+    }
+    // the map's events each fifth of a second; the tab from what's kept every 5 seconds; watching renewed each minute
+    let timer = slint::Timer::default();
+    {
+        let (weak, st, phone) = (win.as_weak(), st.clone(), phone.clone());
+        let mut ticks: u32 = 0;
+        timer.start(
+            slint::TimerMode::Repeated,
+            std::time::Duration::from_millis(200),
+            move || {
+                let (Some(win), Ok(mut s)) = (weak.upgrade(), st.try_borrow_mut()) else {
+                    return;
+                };
+                ticks = ticks.wrapping_add(1);
+                while let Some(line) = phone.map_event() {
+                    screens::map_event(&win, &mut s, phone.as_ref(), &line);
+                }
+                if let Some(place) = phone.opened_at() {
+                    screens::opened(&win, &mut s, phone.as_ref(), &place);
+                }
+                if ticks.is_multiple_of(25) {
+                    if let Ok(k) = Kept::open(s.k.dir()) {
+                        // the background's records and state, read fresh (another thread writes them)
+                        s.k.state.last_fix = k.state.last_fix;
+                        s.k.state.last_server = k.state.last_server;
+                    }
+                    if win.get_screen() == screen::TABS {
+                        screens::show_tab(&win, &mut s, phone.as_ref());
+                    }
+                }
+                if ticks.is_multiple_of(300) {
+                    if let screens::PageKind::Person(id, _) = &s.page {
+                        if win.get_screen() == screen::PAGE {
+                            phone.watch(id);
+                        }
+                    }
+                }
+            },
+        );
+    }
+    std::mem::forget(timer);
+}
+
+fn words(win: &FindWindow) {
+    let fo = plenty_ui::first_open::one_screen_join(&w("app_name"), &w("fd_promise"));
+    win.set_fo_title(fo.title.into());
+    win.set_fo_body(fo.body.into());
+    win.set_fo_main(w("fd_start_fresh").into());
+    win.set_fo_second(w("fd_bring_in_backup").into());
+    win.set_fo_third(w("fd_join_connect").into());
+    win.set_fo_link(w("fd_privacy_link").into());
+    win.set_w_save(w("fd_save").into());
+    win.set_w_settings(w("plenty_settings").into());
+    win.set_w_check_in(w("fd_check_in").into());
+    win.set_w_map_style(w("fd_map_style").into());
+    win.set_w_more(w("fd_more").into());
+    win.set_w_locate(w("fd_centre_on_me").into());
+    win.set_bin_explain(w("plenty_bin_explain").into());
+    win.set_bin_nothing(w("plenty_bin_nothing").into());
+    win.set_bin_empty_label(w("plenty_bin_empty").into());
+    win.set_bin_restore(w("plenty_bin_restore").into());
+    win.set_w_cancel(w("cancel").into());
+    win.set_w_close(w("plenty_core_back").into());
+}
+
+fn wire(win: &FindWindow, st: &St, phone: &Rc<dyn AppPhone>) {
+    macro_rules! on {
+        ($name:ident, |$w:ident, $s:ident, $p:ident $(, $a:ident : $t:ty)*| $body:block) => {{
+            let (weak, st, phone) = (win.as_weak(), st.clone(), phone.clone());
+            win.$name(move |$($a: $t),*| {
+                let Some($w) = weak.upgrade() else { return Default::default() };
+                let Ok(mut guard) = st.try_borrow_mut() else { return Default::default() };
+                let $s: &mut Ui = &mut guard;
+                let $p: &dyn AppPhone = phone.as_ref();
+                $body
+            });
+        }};
+    }
+    on!(on_undo, |win, st, phone| {
+        undo(&win, st, phone);
+    });
+    on!(on_tab_chosen, |win, st, phone, i: i32| {
+        win.set_tab(i);
+        win.set_search(SharedString::new());
+        st.pill = 0;
+        screens::show_tab(&win, st, phone);
+    });
+    on!(on_settings_opened, |win, st, phone| {
+        open_settings(&win, st, phone, "");
+    });
+    on!(on_searched, |win, st, phone, _t: SharedString| {
+        screens::show_tab(&win, st, phone);
+    });
+    on!(on_pill_tapped, |win, st, phone, i: i32| {
+        st.pill = i.max(0);
+        screens::show_tab(&win, st, phone);
+    });
+    on!(on_title_tapped, |win, st, phone| {
+        screens::open_page(&win, st, phone, screens::PageKind::SwitchTo);
+    });
+    on!(on_check_in, |win, st, phone| {
+        screens::open_page(&win, st, phone, screens::PageKind::CheckIn);
+    });
+    on!(on_map_style, |win, st, phone| {
+        let _ = phone;
+        open_settings(&win, st, phone, pages::MAPS);
+    });
+    on!(on_more, |win, st, phone| {
+        screens::open_page(&win, st, phone, screens::PageKind::More);
+    });
+    on!(on_strip_pressed, |win, st, phone| {
+        screens::strip_pressed(&win, st, phone);
+    });
+    on!(on_map_moved, |win, st, phone, dx: f32, dy: f32| {
+        let _ = (win, st);
+        phone.map_gesture("drag", dx, dy, 0.0);
+    });
+    on!(on_map_zoomed, |win, st, phone, f: f32, x: f32, y: f32| {
+        let _ = (win, st);
+        phone.map_gesture("zoom", f, x, y);
+    });
+    on!(on_map_tapped, |win, st, phone, x: f32, y: f32| {
+        let _ = (win, st);
+        phone.map_gesture("tap", x, y, 0.0);
+    });
+    on!(on_map_locate, |win, st, phone| {
+        let _ = win;
+        if let Some(h) = find_logic::act::here(&st.k) {
+            phone.map_go((h.lat, h.lon), 15.0);
+        }
+    });
+    on!(on_handle_tapped, |win, st, phone| {
+        st.stop = st.stop.up(st.people.len());
+        screens::show_tab(&win, st, phone);
+    });
+    on!(on_panel_swiped, |win, st, phone, up: bool| {
+        st.stop = if up {
+            st.stop.up(st.people.len())
+        } else {
+            st.stop.down()
+        };
+        screens::show_tab(&win, st, phone);
+    });
+    on!(on_person_tapped, |win, st, phone, id: SharedString| {
+        screens::open_person(&win, st, phone, &id);
+    });
+    on!(on_main_tapped, |win, st, phone| {
+        screens::main_tapped(&win, st, phone);
+    });
+    on!(on_item_tapped, |win, st, phone, id: SharedString| {
+        screens::item_tapped(&win, st, phone, &id);
+    });
+    on!(on_fo_start, |win, st, phone| {
+        screens::first_steps(&win, st, phone, false);
+    });
+    on!(on_fo_backup, |win, st, phone| {
+        open_settings(&win, st, phone, ids::YOUR_DATA);
+    });
+    on!(on_fo_join, |win, st, phone| {
+        settings_action(&win, st, phone, "paste");
+    });
+    on!(on_fo_privacy, |win, st, phone| {
+        let _ = (win, st);
+        phone.open_link("https://apps.plentysoftware.org/privacy/");
+    });
+    on!(on_s_main_tapped, |win, st, phone| {
+        screens::step_main(&win, st, phone);
+    });
+    on!(on_s_second_tapped, |win, st, phone| {
+        screens::step_second(&win, st, phone);
+    });
+    on!(on_s_item, |win, st, phone, id: SharedString| {
+        screens::step_item(&win, st, phone, &id);
+    });
+    on!(on_link_done, |win, st, phone, text: SharedString| {
+        match phone.join(&text) {
+            Ok(()) => {
+                win.set_dialog(0);
+                st.k.state.phone_only = false;
+                let _ = st.k.save();
+                phone.every(jobs::SYNC, 15);
+                phone.run_job(jobs::SYNC, true);
+                if st.k.state.welcomed {
+                    screens::show_tab(&win, st, phone);
+                } else {
+                    screens::first_steps(&win, st, phone, true);
+                }
+            }
+            Err(e) => win.set_link_problem(e.into()),
+        }
+    });
+    on!(on_page_back, |win, st, phone| {
+        screens::page_back(&win, st, phone);
+    });
+    on!(on_pg_tapped, |win, st, phone, id: SharedString| {
+        screens::page_tapped(&win, st, phone, &id);
+    });
+    on!(on_pg_main_tapped, |win, st, phone| {
+        screens::page_main(&win, st, phone);
+    });
+    on!(on_fm_text, |win, st, phone, i: i32, t: SharedString| {
+        let _ = phone;
+        screens::form_set(&win, st, i.max(0) as usize, Some(t.to_string()), None);
+    });
+    on!(on_fm_chip, |win, st, phone, i: i32, j: i32| {
+        let _ = phone;
+        screens::form_set(&win, st, i.max(0) as usize, None, Some(j.max(0) as usize));
+    });
+    on!(on_fm_switch, |win, st, phone, i: i32, on: bool| {
+        let _ = phone;
+        let v = if on { "on".to_string() } else { String::new() };
+        screens::form_set(&win, st, i.max(0) as usize, Some(v), None);
+    });
+    on!(on_fm_save, |win, st, phone| {
+        screens::save_form(&win, st, phone);
+    });
+    on!(on_form_back, |win, st, phone| {
+        screens::form_back(&win, st, phone);
+    });
+    on!(on_asked, |win, st, phone, yes: bool| {
+        screens::asked(&win, st, phone, yes);
+    });
+    on!(on_settings_back, |win, st, phone| {
+        if st.nav.back() {
+            show_settings(&win, st, phone);
+        } else {
+            win.set_screen(if st.k.state.welcomed {
+                screen::TABS
+            } else {
+                screen::FIRST_OPEN
+            });
+            screens::show_tab(&win, st, phone);
+        }
+    });
+    on!(
+        on_settings_searched,
+        |win, st, phone, text: SharedString| {
+            st.nav.query = text.to_string();
+            show_settings(&win, st, phone);
+        }
+    );
+    on!(on_settings_tapped, |win, st, phone, s: i32, r: i32| {
+        settings_tapped(&win, st, phone, s.max(0) as usize, r.max(0) as usize);
+    });
+    on!(
+        on_settings_toggled,
+        |win, st, phone, s: i32, r: i32, _on: bool| {
+            settings_tapped(&win, st, phone, s.max(0) as usize, r.max(0) as usize);
+        }
+    );
+    on!(on_chose, |win, st, phone, i: i32| {
+        if !st.choosing.is_empty() {
+            screens::chose(&win, st, phone, i);
+        } else {
+            let pick = (i >= 0).then_some(i as usize);
+            if let Some((key, v)) = st.nav.chose(pick) {
+                set_value(&win, st, phone, &key, &v);
+            }
+        }
+    });
+    on!(on_bin_restored, |win, st, phone, i: i32| {
+        let _ = phone;
+        if let Some((id, _, _)) = st.k.in_bin().get(i.max(0) as usize).cloned() {
+            let _ = st.k.put_back(&id);
+        }
+        screens::show_bin(&win, st);
+    });
+    on!(on_bin_empty, |win, st, phone| {
+        let _ = st.k.store.empty_bin(phone.now(), true);
+        screens::show_bin(&win, st);
+    });
+}
+
+/// Now, ms since 1970.
+pub fn now_ms() -> i64 {
+    std::time::SystemTime::now()
+        .duration_since(std::time::UNIX_EPOCH)
+        .map(|d| d.as_millis() as i64)
+        .unwrap_or(0)
+}
+
+/// What Who can see me's person page shows (used by `screens`).
+pub(crate) fn who_items(st: &Ui, person: &str, name: &str) -> Vec<Item> {
+    use find::visibility::What;
+    let v = find_logic::act::visibility(&st.k);
+    let mut out = vec![Item::label(&format!("What {name} can see of you"))];
+    for wh in What::ALL {
+        let on = v.sees(person, wh);
+        out.push(Item::row(
+            &format!("vis:{}", wh.key()),
+            wh.row(),
+            "",
+            if on { "On" } else { "Off" },
+        ));
+    }
+    out.push(Item::row(
+        "",
+        "Crash and help alerts",
+        "In an emergency, anyone in your family may be the one who can help.",
+        "Always",
+    ));
+    out.push(Item::button(
+        "stop_sharing",
+        &fill("fd_sharing_with", &[name]).replace("Sharing with", "Stop sharing with"),
+    ));
+    out
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    struct Fake(std::path::PathBuf);
+    impl Phone for Fake {
+        fn now(&self) -> i64 {
+            1_797_204_600_000
+        }
+        fn zone(&self) -> String {
+            "Australia/Brisbane".into()
+        }
+        fn seed(&self) -> u64 {
+            1
+        }
+        fn data_dir(&self) -> Option<std::path::PathBuf> {
+            Some(self.0.clone())
+        }
+    }
+    impl AppPhone for Fake {}
+
+    #[test]
+    fn the_app_starts_and_every_tab_and_settings_page_shows() {
+        let dir = std::env::temp_dir().join(format!("find-app-test-{}", std::process::id()));
+        let _ = std::fs::remove_dir_all(&dir);
+        let Ok(win) = FindWindow::new() else {
+            return;
+        };
+        let phone: Rc<dyn AppPhone> = Rc::new(Fake(dir.clone()));
+        run(&win, phone.clone());
+        assert_eq!(win.get_screen(), screen::FIRST_OPEN);
+        win.invoke_fo_start();
+        assert_eq!(win.get_screen(), screen::STEP);
+        for _ in 0..4 {
+            win.invoke_s_main_tapped();
+        }
+        assert_eq!(win.get_screen(), screen::TABS);
+        for t in 0..3 {
+            win.invoke_tab_chosen(t);
+        }
+        win.invoke_main_tapped();
+        assert_eq!(win.get_screen(), screen::FORM);
+        win.invoke_form_back();
+        win.invoke_settings_opened();
+        assert_eq!(win.get_screen(), screen::SETTINGS);
+        let _ = std::fs::remove_dir_all(&dir);
+    }
+}

@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Plenty Find</string>
+    <string name="app_home_name">Find</string>
+    <string name="fd_widget_family">Family</string>
+    <string name="fd_widget_person">Person</string>
+    <string name="fd_widget_checkin">Check in</string>
+    <string name="fd_tile">Pause sharing</string>
+</resources>
