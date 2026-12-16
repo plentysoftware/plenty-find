@@ -317,7 +317,7 @@ pub(crate) fn are_you_ok_tapped(win: &FindWindow, st: &mut Ui, phone: &dyn AppPh
 
 // ---------------------------------------------------------------- share for a while
 
-fn qr_image(text: &str) -> slint::Image {
+pub(crate) fn qr_image(text: &str) -> slint::Image {
     match plenty_ui::qr::rgba(text, 8) {
         Some((wd, ht, bytes)) => {
             slint::Image::from_rgba8(

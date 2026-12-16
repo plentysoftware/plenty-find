@@ -11,6 +11,7 @@ plenty-ui = { path = "../../plenty-core/crates/plenty-ui" }
 plenty-store = { path = "../../plenty-core/crates/plenty-store" }
 plenty-model = { path = "../../plenty-core/crates/plenty-model" }
 plenty-sync = { path = "../../plenty-core/crates/plenty-sync", default-features = false }
+plenty-backup = { path = "../../plenty-core/crates/plenty-backup" }
 jiff = { version = "0.2", default-features = false, features = ["std", "tzdb-bundle-always"] }
 serde = { version = "1", features = ["derive"] }
 serde_json = { version = "1", features = ["preserve_order"] }

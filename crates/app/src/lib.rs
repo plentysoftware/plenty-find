@@ -34,6 +34,7 @@ plenty_ui::lock_glue!(FindWindow);
 #[cfg(target_os = "android")]
 mod android;
 mod extra;
+mod more_pages;
 mod screens;
 
 /// Find's own icons (`ui/icons`, from the design handover).
@@ -178,6 +179,47 @@ pub trait AppPhone: Phone {
     fn ask_country(&self, _code: &str) {}
     /// Stops the Are you OK? ringing.
     fn stop_ring(&self) {}
+    /// Notifications are allowed.
+    fn notifications_allowed(&self) -> bool {
+        true
+    }
+    /// Plenty Connect's client, when the shell has one.
+    fn client(&self) -> Option<std::sync::Arc<plenty_sync::Client>> {
+        None
+    }
+    /// Other ways to sync's state, for its pages.
+    fn other_sync_status(&self) -> Option<plenty_ui::settings::OtherSync> {
+        None
+    }
+    /// Pairs with another phone (as Little Joey's and Bookmarks').
+    fn pair(
+        &self,
+        _scanned: Option<String>,
+        _show: Box<dyn Fn(String) + Send + Sync>,
+        _check: Box<dyn Fn(String, String) -> bool + Send + Sync>,
+        _stop: std::sync::Arc<std::sync::atomic::AtomicBool>,
+        then: Box<dyn FnOnce(Result<String, String>) + Send>,
+    ) {
+        then(Err(w("plenty_sync_no_wifi")));
+    }
+    /// A sync with the paired phones now.
+    fn other_sync(&self, _manual: bool, then: Box<dyn FnOnce(Option<String>) + Send>) {
+        then(None);
+    }
+    /// Scans a QR code with the camera: its text.
+    fn scan_code(&self, _prompt: &str, then: Box<dyn FnOnce(Option<String>) + Send>) {
+        then(None);
+    }
+    /// Unpairs the paired phone at `row`.
+    fn unpair(&self, _row: usize) {}
+    /// Picks a folder (kept across restarts): its address.
+    fn pick_folder(&self, then: Box<dyn FnOnce(Option<String>) + Send>) {
+        then(None);
+    }
+    /// Writes a backup into the folder the person picked.
+    fn backup_to_folder(&self, _k: &Kept, _tree: &str) -> Result<(), String> {
+        Ok(())
+    }
     /// The map's style for the source order (phone copy, server, OpenFreeMap); "" when nothing may be used.
     fn map_style(&self, dark: bool) -> String {
         plenty_ui::pins::style(&plenty_ui::pins::Tiles::OpenFreeMap, dark)
@@ -187,6 +229,16 @@ pub trait AppPhone: Phone {
 thread_local! {
     static WINDOW: RefCell<Option<slint::Weak<FindWindow>>> = const { RefCell::new(None) };
     static STATE: RefCell<Option<(St, Rc<dyn AppPhone>)>> = const { RefCell::new(None) };
+}
+
+/// The state and the phone, for answers that come back later (on the screen's thread).
+pub(crate) fn with_state(f: impl FnOnce(&mut Ui, &dyn AppPhone)) {
+    let got = STATE.with(|s| s.borrow().clone());
+    if let Some((st, phone)) = got {
+        if let Ok(mut g) = st.try_borrow_mut() {
+            f(&mut *g, phone.as_ref());
+        }
+    }
 }
 
 /// The window, while the app is open.
@@ -251,7 +303,8 @@ impl Ui {
         let people = phone.household();
         let joined = phone.joined();
         self.nav.page(&self.shared, &self.ctx(phone), &|id| {
-            pages::own_page(id, &self.k, &people, joined)
+            more_pages::own_page(self, phone, id)
+                .or_else(|| pages::own_page(id, &self.k, &people, joined))
         })
     }
 
@@ -354,7 +407,7 @@ pub(crate) fn show_settings(win: &FindWindow, st: &Ui, phone: &dyn AppPhone) {
     let people = phone.household();
     let joined = phone.joined();
     let icon = st.nav.header_icon(&st.shared, &st.ctx(phone), &|id| {
-        pages::own_page(id, &st.k, &people, joined)
+        more_pages::own_page(st, phone, id).or_else(|| pages::own_page(id, &st.k, &people, joined))
     });
     let (img, has, is_app) = settings_header_icon(&icon, APP_ICON);
     win.set_settings_header_icon(img);
@@ -410,6 +463,7 @@ fn settings_tapped(win: &FindWindow, st: &mut Ui, phone: &dyn AppPhone, s: usize
             win.set_dialog(1);
         }
         Tapped::Set(key, v) => set_value(win, st, phone, &key, &v),
+        Tapped::Action(id) if more_pages::other_sync_action(win, st, phone, &id, r) => {}
         Tapped::Action(id) => settings_action(win, st, phone, &id),
         Tapped::Colour => {
             if let plenty_ui::settings::Row::Colour {
@@ -428,6 +482,17 @@ fn settings_tapped(win: &FindWindow, st: &mut Ui, phone: &dyn AppPhone, s: usize
 }
 
 fn set_value(win: &FindWindow, st: &mut Ui, phone: &dyn AppPhone, key: &str, v: &Value) {
+    if key == "sync_minutes" {
+        if let Value::Int(m) = v {
+            st.k.state.sync_minutes = *m;
+            let _ = st.k.save();
+            if phone.joined() {
+                phone.every(jobs::SYNC, *m);
+            }
+        }
+        show_settings(win, st, phone);
+        return;
+    }
     if st.shared.set(key, v) {
         st.keep_prefs(None);
         if key == "plenty_secure_screen" {
@@ -473,12 +538,15 @@ fn settings_action(win: &FindWindow, st: &mut Ui, phone: &dyn AppPhone, id: &str
         "feedback" => phone.open_link("mailto:support@plentysoftware.org?subject=Plenty%20Find"),
         "privacy_link" => phone.open_link("https://apps.plentysoftware.org/privacy/"),
         "made_by" | "source" => phone.open_link("https://github.com/plentysoftware/plenty-find"),
+        // Help's Plenty Software row (Plenty Core before housekeeping-core passes it here)
+        "plenty_software" => phone.open_link(plenty_ui::actions::WEBSITE),
         "reset_settings" => {
             st.k.settings = serde_json::Map::new();
             let _ = st.k.save();
             show_settings(win, st, phone);
         }
         "noop" => {}
+        other if more_pages::action(win, st, phone, other) => {}
         other => screens::own_action(win, st, phone, other),
     }
 }
@@ -538,7 +606,8 @@ pub fn run(win: &FindWindow, phone: Rc<dyn AppPhone>) {
         screens::show_tab(win, &mut s, phone.as_ref());
     }
     if phone.joined() {
-        phone.every(jobs::SYNC, 15);
+        let m = st.borrow().k.state.sync_minutes;
+        phone.every(jobs::SYNC, if m > 0 { m } else { 15 });
         phone.run_job(jobs::SYNC, true);
         phone.refresh_countries();
     }
@@ -796,7 +865,8 @@ fn wire(win: &FindWindow, st: &St, phone: &Rc<dyn AppPhone>) {
                 win.set_dialog(0);
                 st.k.state.phone_only = false;
                 let _ = st.k.save();
-                phone.every(jobs::SYNC, 15);
+                let m = st.k.state.sync_minutes;
+                phone.every(jobs::SYNC, if m > 0 { m } else { 15 });
                 phone.run_job(jobs::SYNC, true);
                 if st.k.state.welcomed {
                     screens::show_tab(&win, st, phone);

@@ -46,6 +46,10 @@ pub struct State {
     pub countries: Vec<(String, String, u64, bool)>,
     /// This phone's countries asked of the server (code), so the offer isn't made again.
     pub asked: Vec<String>,
+    /// The folder the person picked for a second copy of each backup (Android's address for it), or "".
+    pub backup_tree: String,
+    /// How often Plenty Connect syncs, in minutes (0: every 15).
+    pub sync_minutes: i64,
 }
 
 /// Everything kept.

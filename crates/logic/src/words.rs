@@ -173,6 +173,22 @@ pub fn get(key: &str) -> Option<&'static str> {
         "fd_set_maps_line" => "Maps come from your server at home",
         "fd_set_checkins" => "Check-ins and help",
         "fd_set_checkins_line" => "Check-ins, the help button and what family see in an emergency",
+        // Plenty Connect, Backups, Permissions (Settings)
+        "fd_what_sends" => "What this app sends",
+        "fd_sends_list" => "Where you are now and your location history (only to those you let see it) · Drives · Places and groups · Check-ins and alerts · Who can see what · Pauses and Show only my area · Your number for Call and Message",
+        "fd_stays_here" => "Stays on this phone, never sent: Find's settings, the strips you said OK to, and the country maps already asked for.",
+        "fd_backups_desc" => "A backup a day, the newest 7 kept, with everything Find keeps: places, groups, history, drives, check-ins and settings.",
+        "fd_picked_folder" => "The folder you picked",
+        "fd_backed_up" => "Backed up",
+        "fd_perm_location_on" => "Turn on location",
+        "fd_perm_location_on_why" => "Without it, Find can't tell where you are",
+        "fd_perm_background" => "Location all the time",
+        "fd_perm_background_why" => "So your family sees you with the screen off",
+        "fd_perm_precise" => "Precise location",
+        "fd_perm_precise_why" => "So arriving and leaving is right",
+        "fd_perm_battery" => "Battery optimisation",
+        "fd_perm_battery_why" => "So Android doesn't stop Find",
+        "fd_perm_notifications_why" => "For alerts and the sharing notice Android needs while Find shares your location",
         _ => return None,
     })
 }

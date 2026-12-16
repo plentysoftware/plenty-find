@@ -51,6 +51,8 @@ pub enum PageKind {
     AreYouOk(i64),
     /// Travelling: a country the server hasn't got (its code).
     Travel(String),
+    /// Other ways to sync's pairing code: the link as a QR code for the other phone to scan.
+    PairCode(String),
 }
 
 /// The form on screen 8.
@@ -501,6 +503,18 @@ pub(crate) fn show_page(win: &FindWindow, st: &mut Ui, phone: &dyn AppPhone) {
             (t, v)
         }
         PageKind::None => (String::new(), Vec::new()),
+        PageKind::PairCode(link) => {
+            win.set_pg_qr(crate::extra::qr_image(&link));
+            let v = vec![
+                Item::note(&fill("plenty_sync_qr_hint", &[&w("app_name")])),
+                Item {
+                    kind: 8,
+                    title: w("plenty_sync_pair_title"),
+                    ..Item::default()
+                },
+            ];
+            (w("plenty_sync_pair_title"), v)
+        }
         PageKind::Person(id, name) => {
             let card = st
                 .people
@@ -736,7 +750,11 @@ pub(crate) fn show_page(win: &FindWindow, st: &mut Ui, phone: &dyn AppPhone) {
 
 /// Back from a page.
 pub(crate) fn page_back(win: &FindWindow, st: &mut Ui, phone: &dyn AppPhone) {
-    let was_who = matches!(st.page, PageKind::Who(..));
+    let was_who = matches!(st.page, PageKind::Who(..) | PageKind::PairCode(_));
+    if matches!(st.page, PageKind::PairCode(_)) {
+        // nobody can use the code once it's closed
+        crate::more_pages::code_closed();
+    }
     if let Some(p) = st.back_to.pop() {
         st.page = p;
         show_page(win, st, phone);
@@ -1026,6 +1044,9 @@ pub(crate) fn chose(win: &FindWindow, st: &mut Ui, phone: &dyn AppPhone, i: i32)
 /// A question answered.
 pub(crate) fn asked(win: &FindWindow, st: &mut Ui, phone: &dyn AppPhone, yes: bool) {
     let what = std::mem::take(&mut st.asking);
+    if crate::more_pages::asked(phone, &what, yes) {
+        return;
+    }
     match what.as_str() {
         "stop_sharing" if yes => {
             if let PageKind::Who(id, _) = st.page.clone() {
