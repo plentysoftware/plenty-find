@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- the ping mark (a pin over two rings), one colour, for the status bar -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android" android:width="24dp" android:height="24dp" android:viewportWidth="150" android:viewportHeight="150">
+    <path android:fillColor="#FFFFFFFF" android:pathData="M75,20c-20,0 -35,15 -35,34c0,26 35,64 35,64s35,-38 35,-64c0,-19 -15,-34 -35,-34zM75,41a13,13 0,1 0,0.01 0z" />
+    <path android:strokeColor="#FFFFFFFF" android:strokeWidth="9" android:pathData="M47,118a28,8 0,1 0,56 0a28,8 0,1 0,-56 0z" />
+    <path android:strokeColor="#80FFFFFF" android:strokeWidth="9" android:pathData="M25,118a50,15 0,1 0,100 0a50,15 0,1 0,-100 0z" />
+</vector>

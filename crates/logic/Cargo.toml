@@ -1,0 +1,22 @@
+[package]
+name = "find-logic"
+description = "Plenty Find's app logic without screens: what's kept (the store, settings, this phone's state), the changes people make, Settings pages as data, what each screen shows, and the sharing round that turns the shell's fixes into records, all testable on a computer through the Phone trait"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[dependencies]
+find = { path = "../find" }
+plenty-ui = { path = "../../plenty-core/crates/plenty-ui" }
+plenty-store = { path = "../../plenty-core/crates/plenty-store" }
+plenty-model = { path = "../../plenty-core/crates/plenty-model" }
+plenty-sync = { path = "../../plenty-core/crates/plenty-sync", default-features = false }
+jiff = { version = "0.2", default-features = false, features = ["std", "tzdb-bundle-always"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = { version = "1", features = ["preserve_order"] }
+
+[dev-dependencies]
+tempfile = "3"
+
+[lints]
+workspace = true
