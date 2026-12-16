@@ -304,10 +304,20 @@ pub fn own_page(id: &str, k: &Kept, people: &People, joined: bool) -> Option<Pag
             &w("fd_set_maps"),
             &w("fd_set_maps_line"),
             vec![
-                make::section(
-                    Some("On your server"),
-                    vec![make::note("A country is added when anyone in your household is there, and the server keeps it up to date. Only an admin can remove one, on the Plenty Connect web page.")],
-                ),
+                make::section(Some("On your server"), {
+                    let here = k.state.country.code.as_deref();
+                    let mut rows: Vec<_> = k
+                        .state
+                        .countries
+                        .iter()
+                        .map(|c| make::action(&c.1, Some(&crate::more::countries_line(c, here)), "noop", None, false))
+                        .collect();
+                    if rows.is_empty() && joined {
+                        rows.push(make::note("No countries yet. When you open Find in a country, the server is asked for its map."));
+                    }
+                    rows.push(make::note("A country is added when anyone in your household is there, and the server keeps it up to date. Only an admin can remove one, on the Plenty Connect web page."));
+                    rows
+                }),
                 make::section(
                     Some("This phone"),
                     vec![
@@ -345,6 +355,13 @@ pub fn own_page(id: &str, k: &Kept, people: &People, joined: bool) -> Option<Pag
                     Some("Check-ins"),
                     vec![
                         make::action("Check-in messages", None, "checkin_messages", Some(&checkin_messages(k).join(", ")), false),
+                        make::action(
+                            "Your number",
+                            Some("For your family's Call and Message"),
+                            "my_number",
+                            Some(&crate::more::number_of(k, &k.state.me).unwrap_or_else(|| "Not added".to_string())),
+                            false,
+                        ),
                         needs(make::toggle("Ask someone to check in", None, "checkin.requests", k.on("checkin.requests"), Some("Lets family send you a request"))),
                     ],
                 ),

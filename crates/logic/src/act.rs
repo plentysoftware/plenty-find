@@ -261,7 +261,10 @@ pub fn set_visibility(k: &Kept, phone: &dyn Phone, person: &str, what: Option<Wh
 /// Keeps the visibility record.
 pub fn keep_visibility(k: &Kept, phone: &dyn Phone, v: &Visibility) {
     let id = Kind::Visibility.person_id(&k.state.me).unwrap_or_default();
-    if let Ok(Value::Object(fields)) = serde_json::to_value(v) {
+    if let Ok(Value::Object(mut fields)) = serde_json::to_value(v) {
+        // the Keep settings ride along: the server's nightly clean-up reads them (only the owner gets this record)
+        fields.insert("keep_days".into(), json!(k.num("history.keep_days")));
+        fields.insert("drives_keep_days".into(), json!(k.num("drives.keep")));
         let r = Record {
             id,
             kind: Kind::Visibility,

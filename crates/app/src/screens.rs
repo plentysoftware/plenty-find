@@ -47,6 +47,10 @@ pub enum PageKind {
     Who(String, String),
     /// The Map's ⋮ menu as a page.
     More,
+    /// Are you OK? after a possible crash (when it happened).
+    AreYouOk(i64),
+    /// Travelling: a country the server hasn't got (its code).
+    Travel(String),
 }
 
 /// The form on screen 8.
@@ -177,6 +181,7 @@ pub(crate) fn show_tab(win: &FindWindow, st: &mut Ui, phone: &dyn AppPhone) {
             win.set_status_dot(dot.is_some());
             win.set_status_dot_good(dot == Some(true));
             show_map(win, st, phone);
+            crate::extra::maybe_offer(win, st, phone);
         }
         tab::PEOPLE => {
             close_map(st, phone);
@@ -402,8 +407,14 @@ fn day_of(phone: &dyn AppPhone, back: i64) -> (String, i64) {
 
 /// The Map's map told something.
 pub(crate) fn map_event(win: &FindWindow, st: &mut Ui, phone: &dyn AppPhone, line: &str) {
-    if let Some(plenty_ui::pins::MapEvent::Pin(id)) = plenty_ui::pins::MapEvent::from_line(line) {
-        open_person(win, st, phone, &id);
+    match plenty_ui::pins::MapEvent::from_line(line) {
+        Some(plenty_ui::pins::MapEvent::Pin(id)) if win.get_screen() == screen::TABS => {
+            open_person(win, st, phone, &id);
+        }
+        Some(plenty_ui::pins::MapEvent::Moved(v)) if win.get_screen() == screen::FORM => {
+            st.pin = Some(((v.south + v.north) / 2.0, (v.west + v.east) / 2.0));
+        }
+        _ => {}
     }
 }
 
@@ -428,6 +439,16 @@ pub(crate) fn opened(win: &FindWindow, st: &mut Ui, phone: &dyn AppPhone, place:
         }
         p if p.starts_with("person:") => {
             open_person(win, st, phone, p.trim_start_matches("person:"))
+        }
+        p if p.starts_with("crash:") => {
+            let t = p.trim_start_matches("crash:").parse::<i64>().unwrap_or(0);
+            open_page(win, st, phone, PageKind::AreYouOk(t));
+        }
+        p if p.starts_with("maps:") => {
+            let code = p.trim_start_matches("maps:").to_ascii_uppercase();
+            if code.len() == 2 && code.chars().all(|c| c.is_ascii_uppercase()) {
+                open_page(win, st, phone, PageKind::Travel(code));
+            }
         }
         _ => {}
     }
@@ -462,13 +483,23 @@ pub(crate) fn open_page(win: &FindWindow, st: &mut Ui, phone: &dyn AppPhone, kin
     show_page(win, st, phone);
 }
 
-fn show_page(win: &FindWindow, st: &mut Ui, phone: &dyn AppPhone) {
+pub(crate) fn show_page(win: &FindWindow, st: &mut Ui, phone: &dyn AppPhone) {
     let now = phone.now();
     let is_joined = joined(st, phone);
     let mut sub = String::new();
     let mut main = String::new();
     win.set_pg_alarm(false);
     let (title, v): (String, Vec<Item>) = match st.page.clone() {
+        PageKind::AreYouOk(_) => {
+            let (t, v, m) = crate::extra::are_you_ok(win, st, phone);
+            main = m;
+            (t, v)
+        }
+        PageKind::Travel(code) => {
+            let (t, v, m) = crate::extra::travel(&code);
+            main = m;
+            (t, v)
+        }
         PageKind::None => (String::new(), Vec::new()),
         PageKind::Person(id, name) => {
             let card = st
@@ -625,12 +656,9 @@ fn show_page(win: &FindWindow, st: &mut Ui, phone: &dyn AppPhone) {
             (w("fd_invite"), v)
         }
         PageKind::ShareLink => {
-            let v = vec![
-                Item::note("For someone outside the household. They see your first name and where you are until the link ends."),
-                Item::note(&w("fd_share_needs_public")),
-            ];
-            main = w("fd_share_link");
-            (w("fd_share_for_a_while"), v)
+            let (t, v, m) = crate::extra::share_page(win, st, phone, is_joined);
+            main = m;
+            (t, v)
         }
         PageKind::Help => {
             let hold = st.k.num("help.hold").max(2);
@@ -728,15 +756,29 @@ pub(crate) fn page_back(win: &FindWindow, st: &mut Ui, phone: &dyn AppPhone) {
 pub(crate) fn page_tapped(win: &FindWindow, st: &mut Ui, phone: &dyn AppPhone, id: &str) {
     let now = phone.now();
     match (st.page.clone(), id) {
-        (PageKind::Person(pid, name), "day") => open_page(win, st, phone, PageKind::Day(pid, name, 0)),
-        (PageKind::Person(pid, name), "drives") => open_page(win, st, phone, PageKind::Drives(pid, name)),
+        (PageKind::Person(pid, name), "day") => {
+            open_page(win, st, phone, PageKind::Day(pid, name, 0))
+        }
+        (PageKind::Person(pid, name), "drives") => {
+            open_page(win, st, phone, PageKind::Drives(pid, name))
+        }
         (PageKind::Person(pid, _), "directions") => {
             if let Some(at) = st.people.iter().find(|p| p.id == pid).and_then(|p| p.at) {
                 phone.directions(at);
             }
         }
-        (PageKind::Person(..), "call" | "message") => say(win, "Call and Message open Plenty Talk or your phone app once Plenty Connect shares phone numbers.", false),
-        (PageKind::Person(..), "tell_home" | "tell_battery") => say(win, "Saved: you'll be told.", false),
+        (PageKind::Person(pid, name), "call") => {
+            crate::extra::call_or_message(win, st, phone, &pid, &name, true)
+        }
+        (PageKind::Person(pid, name), "message") => {
+            crate::extra::call_or_message(win, st, phone, &pid, &name, false)
+        }
+        (PageKind::AreYouOk(_), x) => crate::extra::are_you_ok_tapped(win, st, phone, x),
+        (PageKind::ShareLink, x) => crate::extra::share_tapped(win, st, phone, x),
+        (PageKind::Travel(_), "travel_no") => page_back(win, st, phone),
+        (PageKind::Person(..), "tell_home" | "tell_battery") => {
+            say(win, "Saved: you'll be told.", false)
+        }
         (PageKind::Day(pid, name, back), "day:earlier") => {
             st.page = PageKind::Day(pid, name, back + 1);
             show_page(win, st, phone);
@@ -745,7 +787,9 @@ pub(crate) fn page_tapped(win: &FindWindow, st: &mut Ui, phone: &dyn AppPhone, i
             st.page = PageKind::Day(pid, name, (back - 1).max(0));
             show_page(win, st, phone);
         }
-        (PageKind::Day(pid, ..) | PageKind::Drives(pid, _) | PageKind::Person(pid, _), d) if d.starts_with("drive:") => {
+        (PageKind::Day(pid, ..) | PageKind::Drives(pid, _) | PageKind::Person(pid, _), d)
+            if d.starts_with("drive:") =>
+        {
             if let Ok(start) = d.trim_start_matches("drive:").parse::<i64>() {
                 open_page(win, st, phone, PageKind::Drive(pid, start));
             }
@@ -753,12 +797,19 @@ pub(crate) fn page_tapped(win: &FindWindow, st: &mut Ui, phone: &dyn AppPhone, i
         (PageKind::Drive(pid, start), "passenger") => {
             if pid == st.k.state.me {
                 act::passenger(&st.k, phone, &find::model::drive_id(&pid, start), true);
-                say(win, "Taken out of your reports. It's kept as a trip.", false);
+                say(
+                    win,
+                    "Taken out of your reports. It's kept as a trip.",
+                    false,
+                );
             }
         }
         (PageKind::CheckIn, c) if c.starts_with("checkin:") => {
             let i: usize = c.trim_start_matches("checkin:").parse().unwrap_or(0);
-            let msg = find_logic::pages::checkin_messages(&st.k).get(i).cloned().unwrap_or_default();
+            let msg = find_logic::pages::checkin_messages(&st.k)
+                .get(i)
+                .cloned()
+                .unwrap_or_default();
             if act::check_in(&st.k, phone, &msg, "", None).is_ok() {
                 phone.run_job(find_logic::phone::jobs::SYNC, true);
                 say(win, &w("fd_checked_in"), false);
@@ -766,10 +817,20 @@ pub(crate) fn page_tapped(win: &FindWindow, st: &mut Ui, phone: &dyn AppPhone, i
             }
         }
         (PageKind::Area, a) if a.starts_with("area_km:") || a.starts_with("area_h:") => {
-            let km: u32 = a.strip_prefix("area_km:").and_then(|x| x.parse().ok()).unwrap_or(find::area::DEFAULT_KM);
-            let h: i64 = a.strip_prefix("area_h:").and_then(|x| x.parse().ok()).unwrap_or(i64::from(find::area::DEFAULT_HOURS));
+            let km: u32 = a
+                .strip_prefix("area_km:")
+                .and_then(|x| x.parse().ok())
+                .unwrap_or(find::area::DEFAULT_KM);
+            let h: i64 = a
+                .strip_prefix("area_h:")
+                .and_then(|x| x.parse().ok())
+                .unwrap_or(i64::from(find::area::DEFAULT_HOURS));
             match act::show_area(&mut st.k, phone, km, now + h * 3_600_000) {
-                Some(a) => say(win, &find::area::ends_line(&views::clock(a.until, &st.k)), false),
+                Some(a) => say(
+                    win,
+                    &find::area::ends_line(&views::clock(a.until, &st.k)),
+                    false,
+                ),
                 None => say(win, "Find needs to know where you are first.", false),
             }
             page_back(win, st, phone);
@@ -786,7 +847,9 @@ pub(crate) fn page_tapped(win: &FindWindow, st: &mut Ui, phone: &dyn AppPhone, i
         (PageKind::SwitchTo, "new_group") => open_form(win, st, phone, "group"),
         (PageKind::SwitchTo, "group_while") => open_form(win, st, phone, "group_while"),
         (PageKind::Invite, "share_link") => open_page(win, st, phone, PageKind::ShareLink),
-        (PageKind::Invite, "open_connect") => phone.open_link("https://plentysoftware.org/connect/"),
+        (PageKind::Invite, "open_connect") => {
+            phone.open_link("https://plentysoftware.org/connect/")
+        }
         (PageKind::Invite, a) if a.starts_with("ask:") => say(win, &w("fd_waiting"), false),
         (PageKind::Help, "help_send") => {
             let live = st.k.num("help.live").max(30) * 60_000;
@@ -820,7 +883,12 @@ pub(crate) fn page_tapped(win: &FindWindow, st: &mut Ui, phone: &dyn AppPhone, i
         (PageKind::Who(_, name), "stop_sharing") => {
             st.asking = "stop_sharing".into();
             win.set_ask_title(format!("Stop sharing with {name}?").into());
-            win.set_ask_text(format!("{name} won't see anything of yours in Find. You can share again any time.").into());
+            win.set_ask_text(
+                format!(
+                    "{name} won't see anything of yours in Find. You can share again any time."
+                )
+                .into(),
+            );
             win.set_ask_yes("Stop sharing".into());
             win.set_ask_no(w("cancel").into());
             win.set_ask_danger(true);
@@ -846,12 +914,10 @@ pub(crate) fn page_main(win: &FindWindow, st: &mut Ui, phone: &dyn AppPhone) {
             st.back_to.clear();
             page_back(win, st, phone);
         }
-        PageKind::ShareLink => {
-            if joined(st, phone) {
-                say(win, &w("fd_share_needs_public"), false);
-            } else {
-                say(win, &w("fd_needs_server"), false);
-            }
+        PageKind::AreYouOk(_) => crate::extra::im_ok(win, st, phone),
+        PageKind::Travel(ref code) => {
+            let code = code.clone();
+            crate::extra::travel_get(win, st, phone, &code);
         }
         _ => {}
     }
@@ -931,6 +997,7 @@ pub(crate) fn chose(win: &FindWindow, st: &mut Ui, phone: &dyn AppPhone, i: i32)
             act::pause(&mut st.k, phone, phone.now() + hours * 3_600_000);
             show_tab(win, st, phone);
         }
+        "export_history" => crate::extra::export(win, st, phone, i as usize),
         "delete_history" => {
             let today = jiff::Timestamp::from_millisecond(phone.now())
                 .map(|t| t.to_zoned(find_logic::phone::tz(phone)).date())
@@ -977,8 +1044,11 @@ pub(crate) fn asked(win: &FindWindow, st: &mut Ui, phone: &dyn AppPhone, yes: bo
         "leave_form" => {
             if yes {
                 save_form(win, st, phone);
+            } else if crate::extra::is_settings_form(&st.form.kind) {
+                crate::extra::back_to_settings(win, st, phone);
             } else {
                 st.form = Form::default();
+                close_map(st, phone);
                 win.set_screen(screen::TABS);
                 show_tab(win, st, phone);
             }
@@ -1009,10 +1079,11 @@ pub(crate) fn own_action(win: &FindWindow, st: &mut Ui, phone: &dyn AppPhone, id
             win.set_choice_index(1);
             win.set_dialog(1);
         }
-        "export_history" | "keep_typed" | "checkin_messages" | "help_notes" => {
-            say(win, "Coming in this beta's next build.", false);
+        other => {
+            if !crate::extra::own_action(win, st, phone, other) {
+                phone.log(&format!("settings: {id} not here yet"));
+            }
         }
-        _ => phone.log(&format!("settings: {id} not here yet")),
     }
 }
 
@@ -1201,6 +1272,18 @@ pub(crate) fn open_form(win: &FindWindow, st: &mut Ui, phone: &dyn AppPhone, kin
         label: t.into(),
         ..FormField::default()
     };
+    win.set_fm_map(kind == "place");
+    if kind == "place" {
+        let at = act::here(&st.k)
+            .map(|p| (p.lat, p.lon))
+            .unwrap_or((-35.23, 149.22));
+        let style = phone.map_style(phone.phone_dark() || st.k.text("maps.style") == "dark");
+        if !style.is_empty() {
+            phone.map_open(&style, at, 16.0);
+            st.map_open = true;
+        }
+        st.pin = Some(at);
+    }
     let title = match kind {
         "place" => {
             f.push(note(&w("fd_pin_here")));
@@ -1307,6 +1390,10 @@ fn field<'a>(st: &'a Ui, key: &str) -> Option<&'a (String, String, usize)> {
 
 /// Save.
 pub(crate) fn save_form(win: &FindWindow, st: &mut Ui, phone: &dyn AppPhone) {
+    if crate::extra::is_settings_form(&st.form.kind) {
+        crate::extra::save_form(win, st, phone);
+        return;
+    }
     let name = field(st, "name").map(|f| f.1.clone()).unwrap_or_default();
     let members: Vec<String> = st
         .form
@@ -1317,7 +1404,8 @@ pub(crate) fn save_form(win: &FindWindow, st: &mut Ui, phone: &dyn AppPhone) {
         .collect();
     let result = match st.form.kind.as_str() {
         "place" => {
-            let Some(at) = act::here(&st.k) else {
+            let pinned = st.pin.map(|(lat, lon)| find::geo::Point::new(lat, lon));
+            let Some(at) = pinned.or_else(|| act::here(&st.k)) else {
                 win.set_fm_problem(
                     "Find needs to know where you are first: allow location, then try again."
                         .into(),
@@ -1362,6 +1450,8 @@ pub(crate) fn save_form(win: &FindWindow, st: &mut Ui, phone: &dyn AppPhone) {
     match result {
         Ok(()) => {
             st.form = Form::default();
+            st.pin = None;
+            close_map(st, phone);
             phone.run_job(find_logic::phone::jobs::SYNC, true);
             win.set_screen(screen::TABS);
             show_tab(win, st, phone);
@@ -1382,7 +1472,12 @@ pub(crate) fn form_back(win: &FindWindow, st: &mut Ui, phone: &dyn AppPhone) {
         win.set_dialog(9);
         return;
     }
+    if crate::extra::is_settings_form(&st.form.kind) {
+        crate::extra::back_to_settings(win, st, phone);
+        return;
+    }
     st.form = Form::default();
+    close_map(st, phone);
     win.set_screen(screen::TABS);
     show_tab(win, st, phone);
 }

@@ -33,6 +33,7 @@ plenty_ui::lock_glue!(FindWindow);
 
 #[cfg(target_os = "android")]
 mod android;
+mod extra;
 mod screens;
 
 /// Find's own icons (`ui/icons`, from the design handover).
@@ -163,6 +164,20 @@ pub trait AppPhone: Phone {
     fn share_text(&self, _text: &str) {}
     /// Opens directions to a point (Plenty Maps or Android's chooser).
     fn directions(&self, _at: (f64, f64)) {}
+    /// Android's own SMS screen with the number filled in (never sends by itself).
+    fn message(&self, _number: &str) {}
+    /// Android's share sheet with a file made here.
+    fn share_file(&self, _name: &str, _mime: &str, _bytes: &[u8]) -> Result<(), String> {
+        Err("Sharing a file isn't possible here.".into())
+    }
+    /// Asks the server for a share-for-a-while link, in the background (the answer arrives in `extra::SHARE`).
+    fn make_share_link(&self, _label: &str, _minutes: i64, _show: &str) {}
+    /// Asks the server for its countries, in the background (they arrive in `extra::COUNTRIES`).
+    fn refresh_countries(&self) {}
+    /// Asks the server to get a country's map, in the background (the answer arrives in `extra::ASKED`).
+    fn ask_country(&self, _code: &str) {}
+    /// Stops the Are you OK? ringing.
+    fn stop_ring(&self) {}
     /// The map's style for the source order (phone copy, server, OpenFreeMap); "" when nothing may be used.
     fn map_style(&self, dark: bool) -> String {
         plenty_ui::pins::style(&plenty_ui::pins::Tiles::OpenFreeMap, dark)
@@ -196,6 +211,12 @@ pub struct Ui {
     pub(crate) step: i32,
     pub(crate) pill: i32,
     pub(crate) people: Vec<PersonCard>,
+    /// The place form's pin: the map's middle.
+    pub(crate) pin: Option<(f64, f64)>,
+    /// The share-for-a-while link made this session: its address and when it ends.
+    pub(crate) share: Option<(String, i64)>,
+    /// The server's countries have been heard this session.
+    pub(crate) countries_heard: bool,
 }
 
 impl Ui {
@@ -416,6 +437,9 @@ fn set_value(win: &FindWindow, st: &mut Ui, phone: &dyn AppPhone, key: &str, v: 
         screens::sharing(st, phone);
     }
     let _ = st.k.save();
+    if key == "history.keep_days" || key == "drives.keep" {
+        find_logic::more::keep_changed(&st.k, phone);
+    }
     apply_look(win, st, phone);
     show_settings(win, st, phone);
 }
@@ -494,6 +518,9 @@ pub fn run(win: &FindWindow, phone: Rc<dyn AppPhone>) {
         step: 0,
         pill: 0,
         people: Vec::new(),
+        pin: None,
+        share: None,
+        countries_heard: false,
     }));
     words(win);
     win.set_tabs(tabs());
@@ -513,6 +540,7 @@ pub fn run(win: &FindWindow, phone: Rc<dyn AppPhone>) {
     if phone.joined() {
         phone.every(jobs::SYNC, 15);
         phone.run_job(jobs::SYNC, true);
+        phone.refresh_countries();
     }
     phone.every(jobs::TIDY, 24 * 60);
     wire(win, &st, &phone);
@@ -587,11 +615,32 @@ pub fn run(win: &FindWindow, phone: Rc<dyn AppPhone>) {
                 if let Some(place) = phone.opened_at() {
                     screens::opened(&win, &mut s, phone.as_ref(), &place);
                 }
+                extra::drain(&win, &mut s, phone.as_ref());
+                // Are you OK?'s seconds, each second; at nought the family is told (unless the background did)
+                if ticks.is_multiple_of(5)
+                    && win.get_screen() == screen::PAGE
+                    && matches!(s.page, screens::PageKind::AreYouOk(_))
+                {
+                    if extra::take_crash(phone.now(), false).is_some() {
+                        phone.stop_ring();
+                        let live = s.k.num("help.live").max(30) * 60_000;
+                        let _ = find_logic::act::alert(&s.k, phone.as_ref(), "crash", 0.0, live);
+                        phone.run_job(jobs::SYNC, true);
+                        say(&win, "Your family has been told where you are.", false);
+                        screens::page_back(&win, &mut s, phone.as_ref());
+                    } else {
+                        screens::show_page(&win, &mut s, phone.as_ref());
+                    }
+                }
+                if ticks.is_multiple_of(1500) && phone.joined() {
+                    phone.refresh_countries();
+                }
                 if ticks.is_multiple_of(25) {
                     if let Ok(k) = Kept::open(s.k.dir()) {
                         // the background's records and state, read fresh (another thread writes them)
                         s.k.state.last_fix = k.state.last_fix;
                         s.k.state.last_server = k.state.last_server;
+                        s.k.state.country.code = k.state.country.code.clone();
                     }
                     if win.get_screen() == screen::TABS {
                         screens::show_tab(&win, &mut s, phone.as_ref());
