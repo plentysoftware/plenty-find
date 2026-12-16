@@ -101,6 +101,7 @@
   battery day (under 5% in 24 hours), screenshots, STATUS, the card and the log.
 
 ## Decisions made for Declan
+- **Records made before joining Plenty Connect take this phone's ids (17 Dec):** on joining, before the first push, what's on the server comes down first, then every record this phone made before joining moves to its new id: records kept by person (`me.now`, `me.vis`, `me.h.…`, `me.look.…`) become the person's (`per_….now`) and the others (`me-…`) become `<device prefix><old id>`; references between records follow (anywhere in a record, whole values or keys), and the fields that named `me` (a place's owner, a group's maker and members, a check-in's and an alert's person) name the person. It runs once per server (the prefix it ran for is kept in the ledger) and only for records the server has never had (rev 0), so anything already sent keeps its id. A copy a paired phone sent across (Sync with another device) goes onto the record that phone already sent under its own prefix, this phone's fields on top, not beside it. Written in the app's logic (`crates/logic/src/rekey.rs`, the same file in every new app) rather than in Plenty Core for now: each app pins Core on its own branch, so a Core helper would have meant seven Core branches and pins moved before any app could use it; Core's STATUS says it moves into Plenty Core next. Test: `sync::tests::records_made_before_joining_*`.
 - 17 Dec: the map test (handover §13.2) isn't run: Q59 and Refuel's build chose MapLibre Android in the shell.
 - 17 Dec: the Kalman filter, tracking machine and crash and harsh-driving detectors start in Find's engine and move
   to Plenty Core when a second app uses them.
@@ -160,7 +161,6 @@
 - Person photos on the web page and setting your own photo in Find: the server's side is built; suggested for
   part B (Core's photo picker, 256 × 256 JPEG).
 - No GPS strip: needs the service to say Find wants a fix; built: the offline and health strips.
-- Records written before joining stay under `me.…`; suggested: re-key them to the person's id on joining.
 
 ## Open questions
 None new. (The two from the first session are decided above.)
