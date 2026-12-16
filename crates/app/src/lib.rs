@@ -236,7 +236,7 @@ pub(crate) fn with_state(f: impl FnOnce(&mut Ui, &dyn AppPhone)) {
     let got = STATE.with(|s| s.borrow().clone());
     if let Some((st, phone)) = got {
         if let Ok(mut g) = st.try_borrow_mut() {
-            f(&mut *g, phone.as_ref());
+            f(&mut g, phone.as_ref());
         }
     }
 }
