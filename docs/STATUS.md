@@ -65,7 +65,21 @@
   the background (the newest 7 in the app's `backups` folder), Back up now, a second copy in a folder the person
   picks. Permissions: location on, all the time, precise, battery, notifications, each asked for from its row.
 - Help's **Plenty Software** row opens plentysoftware.org (Core's `housekeeping-core` does it without the case).
-- Part B checks these on the Pixel (pairing needs two phones on one Wi-Fi). Bringing a backup back in isn't built.
+- Part B checks these on the Pixel (pairing needs two phones on one Wi-Fi).
+
+## Bringing a backup back in (17 Dec 2026)
+- **`rust` at `7d3eb7b`, Build green (run 49868449010: engine, logic and app tests, Android clippy, the debug APKs).** Settings › Backups' new **Bring a backup back in**, Your data's
+  Choose what to import and Move from a file, and first open's Bring in a backup (it opens Your data, as Little Joey
+  and Bookmarks) all open Android's document picker, only when the person taps.
+- `find_logic::data::restore`: adds only what isn't here (records by id, keeping their share; the bin's stay in the
+  bin; settings only where this phone hasn't set one); nothing here is changed. A locked backup (Plenty Core's
+  `PLNTYLK` file) asks for its password on Find's dialog with the letters hidden, opened away from the screen; a
+  wrong one says so and the dialog stays. It says what it did ("Brought back 12 things from the backup. 3 were
+  already here and stayed as they are."); another app's file, a newer Find's and a damaged one are turned away in
+  words. Your data's Choose what to export shares a backup through the share sheet. Tests: five in `data.rs`.
+- Fixed on the way: a backup left out the bin's records though it said it carried them.
+- Part B: bring a backup in on the Pixel, unlocked and locked (a `PLNTYLK` file made on the laptop with a made-up
+  password), from Settings and from first open, by hand; the picker is never opened in automated checks.
 
 ## Next (exactly where to start)
 1. Part B on the Pixel (below). Nothing of part A is left except what's held.
@@ -99,6 +113,9 @@
 - 17 Dec: the map tiles use a day-long map token in the address (`/maps/t/<token>/…`): MapLibre can't sign each
   tile request.
 - 17 Dec: a place's kind is kept as `kind_of` (every record's `kind` is its record kind).
+- 17 Dec: a restored backup takes in only settings this phone hasn't set (a setting already chosen here wins),
+  and Find's own backups stay unlocked for now (a backup password, Plenty Core's row, isn't on Find's Backups page);
+  locked backups still come in with their password.
 - 17 Dec: alert words use "they" ("Mum says they're OK"), as Find doesn't know anyone's pronouns.
 - 17 Dec: the Pause sharing tile opens Find at `tile:pause`, which pauses for an hour or resumes (Core's
   `PlentyTile` opens the app); a tile that toggles without opening is held.
