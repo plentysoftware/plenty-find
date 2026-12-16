@@ -1,7 +1,7 @@
 # Plenty Find: status
 
 ## Where it's at (17 Dec 2026, part A, first session)
-- Branch `rust` (this repo's only branch). Outline 1.0.0 (`docs/outlines/`), handover 2.0.0 and the 47 pictures.
+- Branch `rust` (this repo's only branch) at `c88f91a`, **Build green** (run 49837388573: engine, logic and app tests, Android clippy, the debug APKs `plenty-find-debug`). Outline 1.0.0 (`docs/outlines/`), handover 2.0.0 and the 47 pictures.
 - **Engine** (`crates/find`, 52 unit tests + 17 doc tests, Build green): the fix filter and Kalman smoother, the
   tracking modes (still, walking, driving, watched, low battery, paused) and what the shell listens to, sending and
   the offline queue, places (arrive, leave, not here by, phone went quiet, low battery once per dip, suggestions),
@@ -19,20 +19,19 @@
   the sharing loop and the live channel's watches; widgets Family, Person and Check in; the Pause sharing tile; the
   shortcuts; proguard rules; Build (debug APKs `plenty-find-debug`) and Release (Plenty Apps, the shared F-Droid
   notify).
-- **Core** `find-core` (from `refuel-core`): shell `tracking` (location all the time) and `presence` (screen
+- **Core** `find-core` at `e0a50b0`, **Check green** (run 49834789213), from `refuel-core`: shell `tracking` (location all the time) and `presence` (screen
   signals), `plenty_sync::maptiles` (countries, map token, source order, our style), people and circles on the map.
 - **Plenty Connect** `find-connect`, draft PR #10: the `find` collection filtered per reader, watching through the
   live channel, share-for-a-while links, black-box tests `test/find.test.mjs`.
 
 ## Next (exactly where to start)
-1. Get Build green on `rust` and Core's Check green on `find-core` (fix what CI says; Maven 429s: re-run).
-2. Plenty Connect PR #10: get the Rust server's tests green; then `maps-tiles` (below), person photos, Home
+1. Plenty Connect PR #10: get the Rust server's tests green; then `maps-tiles` (below), person photos, Home
    Assistant presence, the nightly clean-up by Keep.
-3. App gaps: Export my history (GPX/KML/CSV through Your data), the typed keep, check-in messages editor, medical
+2. App gaps: Export my history (GPX/KML/CSV through Your data), the typed keep, check-in messages editor, medical
    notes, the Are you OK? screen with Core's ring (the round already finds the crash and notifies), Add a place's
    map with the pin, Share for a while's link (the server's `POST /api/v1/find/share`) and QR, the travelling panel
    and the country offer, Plenty Connect's countries on Settings › Maps, Call and Message.
-4. Merge the newest Core `main` into `find-core` before part B.
+3. Merge the newest Core `main` into `find-core` before part B.
 
 ## Decisions made for Declan
 - 17 Dec: the map test (handover §13.2) isn't run: Q59 and Refuel's build chose MapLibre Android in the shell.
