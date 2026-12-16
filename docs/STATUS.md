@@ -21,11 +21,11 @@
   notify).
 - **Core** `find-core` at `e0a50b0`, **Check green** (run 49834789213), from `refuel-core`: shell `tracking` (location all the time) and `presence` (screen
   signals), `plenty_sync::maptiles` (countries, map token, source order, our style), people and circles on the map.
-- **Plenty Connect** `find-connect`, draft PR #10: the `find` collection filtered per reader, watching through the
+- **Plenty Connect** `find-connect` at `d1feebe` (main merged in), draft PR #10, **Rust server green** (run 49845944455, the whole black-box suite with `test/find.test.mjs`): the `find` collection filtered per reader, watching through the
   live channel, share-for-a-while links, black-box tests `test/find.test.mjs`.
 
 ## Next (exactly where to start)
-1. Plenty Connect PR #10: get the Rust server's tests green; then `maps-tiles` (below), person photos, Home
+1. Plenty Connect PR #10: `maps-tiles` (below), person photos, Home
    Assistant presence, the nightly clean-up by Keep.
 2. App gaps: Export my history (GPX/KML/CSV through Your data), the typed keep, check-in messages editor, medical
    notes, the Are you OK? screen with Core's ring (the round already finds the crash and notifies), Add a place's
@@ -49,7 +49,7 @@
 - 17 Dec: alert words use "they" ("Mum says they're OK"), as Find doesn't know anyone's pronouns.
 - 17 Dec: the Pause sharing tile opens Find at `tile:pause`, which pauses for an hour or resumes (Core's
   `PlentyTile` opens the app); a tile that toggles without opening is held.
-- 17 Dec: the share-for-a-while page is plain words (first name, where, updated, ends) refreshing every 15 s, with no
+- 17 Dec: the share-for-a-while page uses the server's own strict CSP (no inline style, no scripts); it is plain words (first name, where, updated, ends) refreshing every 15 s, with no
   scripts; a live map in the browser is held (it needs MapLibre GL JS served by the server).
 - From the card: country maps on the server don't count to storage; no-server mode uses OpenFreeMap only; person
   photos on Plenty Connect; "press power 5 times" only if the Pixel test shows it works.
