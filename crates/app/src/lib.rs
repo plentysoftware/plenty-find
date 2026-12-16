@@ -7,7 +7,7 @@ use std::rc::Rc;
 
 use find_logic::keep::Kept;
 use find_logic::phone::{jobs, Phone};
-use find_logic::views::{self, Item, PersonCard};
+use find_logic::views::{Item, PersonCard};
 use find_logic::{fill, pages, w, ACCENT, BAR};
 use plenty_ui::settings::{ids, Page, Value};
 use plenty_ui::shared::{Ctx, Nav, Shared, Tapped};
@@ -412,10 +412,8 @@ fn set_value(win: &FindWindow, st: &mut Ui, phone: &dyn AppPhone, key: &str, v: 
         if key == "plenty_secure_screen" {
             phone.secure_screen(matches!(v, Value::Bool(true)));
         }
-    } else if pages::set(&mut st.k, key, v) {
-        if key == "sharing.on" {
-            screens::sharing(st, phone);
-        }
+    } else if pages::set(&mut st.k, key, v) && key == "sharing.on" {
+        screens::sharing(st, phone);
     }
     let _ = st.k.save();
     apply_look(win, st, phone);
