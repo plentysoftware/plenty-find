@@ -1,6 +1,6 @@
 # Plenty Find: status
 
-## Where it's at (17 Dec 2026, part A, first session)
+## Where it's at (17 Dec 2026): part A done, all three checks green (see the second session); first session below
 - Branch `rust` (this repo's only branch) at `c88f91a`, **Build green** (run 49837388573: engine, logic and app tests, Android clippy, the debug APKs `plenty-find-debug`). Outline 1.0.0 (`docs/outlines/`), handover 2.0.0 and the 47 pictures.
 - **Engine** (`crates/find`, 52 unit tests + 17 doc tests, Build green): the fix filter and Kalman smoother, the
   tracking modes (still, walking, driving, watched, low battery, paused) and what the shell listens to, sending and
@@ -47,6 +47,11 @@
   out on the phone, offered once a day, not again once asked); the server's countries on Settings › Maps and the
   map from the server when it has the country; Call and Message; arrive and leave carry their place. The window is
   see-through where the map shows (it wasn't: the map would have been hidden on the Pixel).
+- **All three checks green (17 Dec 2026):** Find `rust` at `973a981`, **Build green** (run 49854483251: engine,
+  logic and app tests, licences, Android clippy, the debug APKs; the first time the new app and Android code built:
+  two Android clippy fixes, a `Country` type and `contains`). Core `find-core` at `3182e53`, **Check green** (run
+  49853030477: check, native, shell-java); Find's submodule points at it. Plenty Connect `find-connect` at
+  `38f68fd`, draft PR #10, **green** (run 49852923164: the Rust server and the image with go-pmtiles).
 
 ## Next (exactly where to start)
 1. Part B on the Pixel (below). Nothing of part A is left except what's held.
