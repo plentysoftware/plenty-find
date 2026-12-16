@@ -25,11 +25,13 @@ pub fn backup_name(phone: &dyn Phone) -> String {
 
 /// Find's backup: every record and the settings.
 pub fn backup(k: &Kept, phone: &dyn Phone) -> Result<Vec<u8>, String> {
+    // the bin's records go too (store.list leaves them out), marked as deleted
     let records: Vec<Value> = k
         .store
         .list(find::model::COLLECTION)
         .unwrap_or_default()
         .into_iter()
+        .chain(k.store.bin(find::model::COLLECTION).unwrap_or_default())
         .map(|s| json!({"id": s.id, "share": s.share, "deleted": s.deleted, "data": s.data}))
         .collect();
     let data =
