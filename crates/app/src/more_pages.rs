@@ -3,7 +3,7 @@
 //! collection; Other ways to sync sends the same records to a paired phone on the same Wi-Fi when this phone isn't
 //! joined; Backups keep a backup a day (the newest 7) and a second copy in a folder the person picks.
 
-use find_logic::phone::{jobs, Phone};
+use find_logic::phone::jobs;
 use find_logic::{fill, w};
 use plenty_ui::settings::{ids, Page, Row, Section};
 
