@@ -6,6 +6,7 @@
 //! - [`share`]: the sharing round: the shell's fixes through the engine into `location`, `history` and `drive`.
 //! - [`data`]: backups (Plenty Core's Export everything zip, a backup a day, the newest 7 kept).
 //! - [`devices`]: sync with another device (Other ways to sync), through Plenty Core's runner.
+//! - [`rekey`]: records made before joining Plenty Connect take the person's and this phone's ids when it joins.
 //! - [`views`]: what each screen shows (the panel, People, Places, a person, a day, drives).
 //! - [`pages`]: Find's own Settings pages (§7) as data.
 //! - [`words`]: Find's words.
@@ -27,6 +28,7 @@ pub mod keep;
 pub mod more;
 pub mod pages;
 pub mod phone;
+pub mod rekey;
 pub mod share;
 pub mod sync;
 pub mod views;
