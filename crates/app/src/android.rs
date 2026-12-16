@@ -27,6 +27,9 @@ static LISTENING: AtomicBool = AtomicBool::new(false);
 /// Watches heard from the live channel, for the sharing loop: until (ms).
 static WATCHED: Mutex<i64> = Mutex::new(0);
 
+/// The household server's country maps and the map token, as last heard (for the map's style).
+static MAPS: Mutex<Option<plenty_sync::maptiles::Maps>> = Mutex::new(None);
+
 /// Plenty Connect's client, made once.
 static CLIENT: OnceLock<Option<Arc<Client>>> = OnceLock::new();
 
@@ -338,6 +341,99 @@ impl crate::AppPhone for Android<'static> {
     fn dial(&self, number: &str) {
         let _ = plenty_shell::files::open_link(self.0, &format!("tel:{number}"));
     }
+    fn message(&self, number: &str) {
+        let _ = plenty_shell::files::open_link(self.0, &format!("smsto:{number}"));
+    }
+    fn share_file(&self, name: &str, mime: &str, bytes: &[u8]) -> Result<(), String> {
+        let path = plenty_shell::files::shared_file(self.0, name)
+            .ok_or_else(|| "The file couldn't be made.".to_string())?;
+        std::fs::write(&path, bytes).map_err(|_| "The file couldn't be made.".to_string())?;
+        plenty_shell::files::share_file(self.0, &path, mime, &w("app_name"))
+    }
+    fn make_share_link(&self, label: &str, minutes: i64, show: &str) {
+        let Some(c) = client(self.0).filter(|c| c.is_joined()) else {
+            if let Ok(mut s) = crate::extra::SHARE.lock() {
+                *s = Some(Err(w("fd_needs_server")));
+            }
+            return;
+        };
+        let body = serde_json::json!({ "label": label, "minutes": minutes, "show": show });
+        std::thread::spawn(move || {
+            let r = match c.call("POST", "/api/v1/find/share", Some(&body)) {
+                Ok(v) => {
+                    let path = v
+                        .get("path")
+                        .and_then(serde_json::Value::as_str)
+                        .unwrap_or("")
+                        .to_string();
+                    let ends = v
+                        .get("expires")
+                        .and_then(serde_json::Value::as_i64)
+                        .unwrap_or(0);
+                    match c.away() {
+                        Some(a) if !path.is_empty() => {
+                            Ok((format!("{}{path}", a.trim_end_matches('/')), ends))
+                        }
+                        _ => Err(w("fd_share_needs_public")),
+                    }
+                }
+                Err(e) => Err(e.message),
+            };
+            if let Ok(mut s) = crate::extra::SHARE.lock() {
+                *s = Some(r);
+            }
+        });
+    }
+    fn refresh_countries(&self) {
+        let Some(c) = client(self.0).filter(|c| c.is_joined()) else {
+            return;
+        };
+        std::thread::spawn(move || {
+            if let Ok(maps) = plenty_sync::maptiles::list(&c) {
+                keep_maps(&maps);
+            }
+        });
+    }
+    fn ask_country(&self, code: &str) {
+        let Some(c) = client(self.0).filter(|c| c.is_joined()) else {
+            return;
+        };
+        let code = code.to_string();
+        std::thread::spawn(move || {
+            let name = plenty_ui::region::country_name(&code);
+            let words = match plenty_sync::maptiles::ask(&c, &code) {
+                Ok(plenty_sync::maptiles::Asked::Ready) => format!("The server at home has the map of {name}."),
+                Ok(plenty_sync::maptiles::Asked::Getting) => {
+                    format!("The server at home is getting the map of {name}. Until it's done, the map comes from OpenFreeMap.")
+                }
+                Ok(plenty_sync::maptiles::Asked::Full) => {
+                    "The server's disk is too full for another country's map. An admin can free some space.".to_string()
+                }
+                Err(e) => e.message,
+            };
+            if let Ok(mut a) = crate::extra::ASKED.lock() {
+                *a = Some((code, words));
+            }
+        });
+    }
+    fn stop_ring(&self) {
+        let _ = plenty_shell::ring::stop(self.0);
+    }
+    fn map_style(&self, dark: bool) -> String {
+        // the household's server first, when it has a country ready and the map token still works
+        let base = client(self.0)
+            .filter(|c| c.is_joined())
+            .and_then(|c| c.last_worked().or_else(|| c.home()).or_else(|| c.away()));
+        if let (Some(base), Ok(maps)) = (base, MAPS.lock()) {
+            if let Some(m) = maps.as_ref().filter(|m| m.token_ok(crate::now_ms())) {
+                let files = plenty_sync::maptiles::server_files(&base, m);
+                if !files.tiles.is_empty() {
+                    return plenty_sync::maptiles::style(&files, dark, false);
+                }
+            }
+        }
+        plenty_ui::pins::style(&plenty_ui::pins::Tiles::OpenFreeMap, dark)
+    }
     fn share_text(&self, text: &str) {
         let _ = plenty_shell::files::share_text(self.0, &w("app_name"), text);
     }
@@ -346,6 +442,64 @@ impl crate::AppPhone for Android<'static> {
             self.0,
             &format!("geo:{},{}?q={},{}", at.0, at.1, at.0, at.1),
         );
+    }
+}
+
+/// Keeps what the server said about its country maps: for the map's style, and for the screens.
+fn keep_maps(maps: &plenty_sync::maptiles::Maps) {
+    if let Ok(mut m) = MAPS.lock() {
+        *m = Some(maps.clone());
+    }
+    let list: Vec<(String, String, u64, bool)> = maps
+        .countries
+        .iter()
+        .map(|c| {
+            (
+                c.code.clone(),
+                plenty_ui::region::country_name(&c.code),
+                c.bytes,
+                c.ready,
+            )
+        })
+        .collect();
+    if let Ok(mut c) = crate::extra::COUNTRIES.lock() {
+        *c = Some(list);
+    }
+}
+
+/// Are you OK?'s ring (Plenty Core's, as Clock's alarms): the plain screen before the first unlock, Find's own after.
+fn crash_ring(t: i64, now: i64) -> plenty_shell::alarm::Ring {
+    let mut r = plenty_shell::alarm::Ring::new(&format!("crash-{t}"), now);
+    r.title = w("fd_are_you_ok");
+    r.text = find::words::are_you_ok("your family");
+    r.stop = "I'm OK".into();
+    r.snooze = "Tell my family now".into();
+    r.background = 0x5A_10_10;
+    r.accent = find_logic::ACCENT;
+    r.channel = find::words::Channel::Alerts.id().into();
+    r.open = format!("crash:{t}");
+    r.app_screen = true;
+    r.stop_after_min = 5;
+    r.vibration = plenty_shell::alarm::Vibration::new(&[0, 700, 500], &[0, 255, 0])
+        .unwrap_or_else(|_| plenty_shell::alarm::Vibration::none());
+    r
+}
+
+/// The ringing's buttons: Stop is I'm OK; Snooze is Tell my family now (the sharing loop tells them at once).
+fn alarm_hook(event: &plenty_shell::alarm::Event, _p: &ShellPhone) {
+    use plenty_shell::alarm::Event;
+    match event {
+        Event::Stop { id } if id.starts_with("crash-") => {
+            let _ = crate::extra::take_crash(0, true);
+        }
+        Event::Snooze { id } if id.starts_with("crash-") => {
+            if let Ok(mut c) = crate::extra::CRASH.lock() {
+                if let Some((t, _)) = *c {
+                    *c = Some((t, 0));
+                }
+            }
+        }
+        _ => {}
     }
 }
 
@@ -378,6 +532,7 @@ fn sharing_loop(shell: &ShellPhone) {
                 // settings changed on screen are read each round
                 k.settings = fresh.settings;
                 k.state.phone_only = fresh.state.phone_only;
+                k.state.asked = fresh.state.asked;
             }
             let mut heard: Vec<Heard> = Vec::new();
             for h in plenty_shell::tracking::take(p) {
@@ -415,21 +570,61 @@ fn sharing_loop(shell: &ShellPhone) {
             }
             let found = round.run(&mut k, &android, &heard);
             if let Some(c) = found.crash {
-                // the Are you OK? screen; the family is told only if nobody answers (the app's page)
-                android.show(&Notice {
-                    id: 900,
-                    channel: find::words::Channel::Alerts.id().into(),
-                    title: w("fd_are_you_ok"),
-                    text: find::words::are_you_ok("your family"),
-                    open: format!("crash:{}", c.t),
-                });
+                // Are you OK?: it rings (the plain screen before the first unlock, Find's own after); the family is
+                // told only if nobody answers in time
+                let wait = k.num("crash.wait").clamp(10, 300) * 1000;
+                if let Ok(mut x) = crate::extra::CRASH.lock() {
+                    *x = Some((c.t, now + wait));
+                }
+                if plenty_shell::ring::start(p, &crash_ring(c.t, now)).is_err() {
+                    android.show(&Notice {
+                        id: 900,
+                        channel: find::words::Channel::Alerts.id().into(),
+                        title: w("fd_are_you_ok"),
+                        text: find::words::are_you_ok("your family"),
+                        open: format!("crash:{}", c.t),
+                    });
+                }
+            }
+            let mut told = false;
+            if crate::extra::take_crash(now, false).is_some() {
+                let _ = plenty_shell::ring::stop(p);
+                let live = k.num("help.live").max(30) * 60_000;
+                told = find_logic::act::alert(&k, &android, "crash", 0.0, live).is_ok();
             }
             for e in &found.places {
-                let kind = match e {
-                    find::places::Event::Arrived(_) => "arrived",
-                    find::places::Event::Left(_) => "left",
+                let (kind, place) = match e {
+                    find::places::Event::Arrived(id) => ("arrived", id),
+                    find::places::Event::Left(id) => ("left", id),
                 };
-                let _ = find_logic::act::alert(&k, &android, kind, 0.0, 0);
+                let _ = find_logic::more::place_event(&k, &android, kind, place);
+            }
+            // the country this phone is in: offered when the household's server hasn't got its map
+            if let Some((_, lat, lon, _)) = k.state.last_fix {
+                let moving = matches!(found.mode, Some(m) if m != find::track::Mode::Still);
+                if let Some(code) = k.state.country.moved(now, lat, lon, moving) {
+                    if let Some(c) = client(p).filter(|c| c.is_joined() && !k.state.phone_only) {
+                        if let Ok(maps) = plenty_sync::maptiles::list(&c) {
+                            keep_maps(&maps);
+                            if maps.get(&code).is_none()
+                                && !k.state.asked.contains(&code)
+                                && k.state.country.offer(now, &code)
+                            {
+                                let name = plenty_ui::region::country_name(&code);
+                                android.show(&Notice {
+                                    id: 910,
+                                    channel: find::words::Channel::Maps.id().into(),
+                                    title: format!("You're in {name}"),
+                                    text: format!(
+                                        "Get maps for {name}? The server at home downloads them."
+                                    ),
+                                    open: format!("maps:{code}"),
+                                });
+                            }
+                        }
+                    }
+                    let _ = k.save();
+                }
             }
             let ask = round.ask(now);
             if last_ask != Some(ask) {
@@ -482,7 +677,7 @@ fn sharing_loop(shell: &ShellPhone) {
             }
             // send: at once when live or when something happened, else every 60 s moving and 15 s driving
             let every = i64::from(ask.send_every_s.max(5)) * 1000;
-            let urgent = ask.live || !found.places.is_empty() || found.crash.is_some();
+            let urgent = ask.live || told || !found.places.is_empty() || found.crash.is_some();
             if !k.state.phone_only
                 && (urgent
                     || now - last_sync >= every.max(60_000)
@@ -641,4 +836,5 @@ plenty_shell::app_hooks! {
     door: door_hook,
     notification: notification_hook,
     widget: widget_hook,
+    alarm: alarm_hook,
 }

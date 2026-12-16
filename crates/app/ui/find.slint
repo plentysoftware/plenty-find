@@ -107,6 +107,8 @@ component Strip inherits Rectangle {
 // A page's rows.
 component PageItems inherits VerticalLayout {
     in property <[PageItem]> items;
+    // kind 8: a picture (the share link's QR code)
+    in property <image> qr;
     in property <int> hold-ms: 3000;
     callback tapped(string);
     spacing: 10px;
@@ -125,6 +127,10 @@ component PageItems inherits VerticalLayout {
         }
         if it.kind == 4: Button { label: it.title; main: true; clicked => { root.tapped(it.id); } }
         if it.kind == 5: Button { label: it.title; tonal: true; clicked => { root.tapped(it.id); } }
+        if it.kind == 8: HorizontalLayout {
+            alignment: center;
+            Image { source: root.qr; width: 240px; height: 240px; image-rendering: pixelated; accessible-label: it.title; }
+        }
         if it.kind == 6: Strip { title: it.title; line: it.line; button: it.value; bad: true; pressed => { root.tapped(it.id); } }
         if it.kind == 7: HorizontalLayout {
             alignment: center;
@@ -155,6 +161,8 @@ component PageItems inherits VerticalLayout {
 
 export component FindWindow inherits PlentyWindow {
     title: "Find";
+    // the shared map lies under the window: see-through where it shows (the Map tab, the place form)
+    see-through: (root.screen == 0 && root.tab == 0) || (root.screen == 8 && root.fm-map);
     in-out property <int> screen: 2;
     in-out property <int> dialog;
     in-out property <string> message;
@@ -247,6 +255,7 @@ export component FindWindow inherits PlentyWindow {
     in property <string> pg-main;
     in property <int> pg-hold-ms: 3000;
     in property <bool> pg-alarm;
+    in property <image> pg-qr;
     callback pg-tapped(string);
     callback pg-main-tapped();
     callback page-back();
@@ -254,6 +263,8 @@ export component FindWindow inherits PlentyWindow {
     in property <string> fm-title;
     in property <[FormField]> fm-fields;
     in property <string> fm-problem;
+    // the place form's map: the pin is the map's middle
+    in property <bool> fm-map;
     callback fm-text(int, string);
     callback fm-chip(int, int);
     callback fm-switch(int, bool);
@@ -504,7 +515,7 @@ export component FindWindow inherits PlentyWindow {
                 VerticalLayout {
                     padding: 16px;
                     spacing: 10px;
-                    PageItems { items: root.pg-items; hold-ms: root.pg-hold-ms; tapped(id) => { root.pg-tapped(id); } }
+                    PageItems { items: root.pg-items; qr: root.pg-qr; hold-ms: root.pg-hold-ms; tapped(id) => { root.pg-tapped(id); } }
                 }
             }
             if root.pg-main != "": VerticalLayout {
@@ -518,8 +529,31 @@ export component FindWindow inherits PlentyWindow {
     // ================================================================ a form
     if root.screen == 8: VerticalLayout {
         TopBar { title: root.fm-title; back: true; go-back => { root.form-back(); } }
-        ScrollView {
-            vertical-stretch: 1;
+        if root.fm-map: PinMap {
+            height: 240px;
+            credit: root.map-credit;
+            locate-word: root.w-locate;
+            moved(dx, dy) => { root.map-moved(dx, dy); }
+            zoomed(f, x, y) => { root.map-zoomed(f, x + self.absolute-position.x, y + self.absolute-position.y); }
+            tapped(x, y) => { root.map-tapped(x + self.absolute-position.x, y + self.absolute-position.y); }
+            locate => { root.map-locate(); }
+            Image {
+                source: @image-url("../../../plenty-core/crates/plenty-ui/ui/icons/pin-filled.svg");
+                colorize: #C2452D;
+                width: 40px;
+                height: 40px;
+                x: (parent.width - self.width) / 2;
+                y: parent.height / 2 - self.height;
+                accessible-role: none;
+            }
+        }
+        // opaque under the fields: the map lies under the whole window while it shows
+        Rectangle {
+          background: PlentyTheme.page;
+          vertical-stretch: 1;
+          ScrollView {
+            width: parent.width;
+            height: parent.height;
             VerticalLayout {
                 padding: 16px;
                 spacing: 12px;
@@ -543,11 +577,15 @@ export component FindWindow inherits PlentyWindow {
                 if root.fm-problem != "": Text { text: root.fm-problem; color: PlentyTheme.danger; font-size: 0.929rem; wrap: word-wrap; }
             }
         }
-        VerticalLayout {
-            padding: 16px;
-            Button { label: root.w-save; main: true; clicked => { root.fm-save(); } }
         }
-        Rectangle { height: PlentyTheme.inset-bottom; }
+        Rectangle {
+            background: PlentyTheme.page;
+            VerticalLayout {
+                padding: 16px;
+                Button { label: root.w-save; main: true; clicked => { root.fm-save(); } }
+            }
+        }
+        Rectangle { height: PlentyTheme.inset-bottom; background: PlentyTheme.page; }
     }
 
     // ================================================================ Settings and the bin

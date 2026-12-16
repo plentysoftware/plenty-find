@@ -20,6 +20,7 @@
 
 pub mod act;
 pub mod keep;
+pub mod more;
 pub mod pages;
 pub mod phone;
 pub mod share;

@@ -2,6 +2,7 @@
 //! computer. Times are ms since 1970 (UTC); positions are degrees; distances metres; speeds km/h unless named.
 //!
 //! - [`geo`]: distances, circles, Douglas–Peucker, moving a point (our own, small).
+//! - [`country`]: the country a position is in, offline, and when to offer its map (§8.7).
 //! - [`fix`]: fixes from the shell and the filter (accuracy, jumps, the Kalman smoother) (§8.1).
 //! - [`track`]: Still, Walking, Driving, Watched, Low battery and Paused, and what the shell listens to (§8.1).
 //! - [`send`]: batching and the offline queue (§8.1, §5.6).
@@ -30,6 +31,7 @@
 )]
 
 pub mod area;
+pub mod country;
 pub mod crash;
 pub mod drives;
 pub mod export;

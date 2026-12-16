@@ -11,6 +11,8 @@
     <uses-permission android:name="android.permission.ACCESS_BACKGROUND_LOCATION" />
     <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
     <uses-permission android:name="android.permission.FOREGROUND_SERVICE_LOCATION" />
+    <!-- Are you OK? rings through Plenty Core's ringing service (the alarm stream, through Do Not Disturb) -->
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_MEDIA_PLAYBACK" />
     <uses-permission android:name="android.permission.REQUEST_IGNORE_BATTERY_OPTIMIZATIONS" />
     <!-- alerts, the sharing notice, the crash and help screens over the lock screen -->
     <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
@@ -41,6 +43,12 @@
             </intent-filter>
         </activity>
         <!-- location all the time: plenty-shell's PlentyTracking, with its notification "Sharing your location with Family" -->
+        <service android:name="org.plentysoftware.shell.PlentyRing" android:exported="false"
+            android:foregroundServiceType="mediaPlayback" />
+        <activity android:name="org.plentysoftware.shell.PlentyRingScreen" android:exported="false"
+            android:excludeFromRecents="true" android:launchMode="singleInstance" android:showWhenLocked="true"
+            android:turnScreenOn="true" android:taskAffinity="${applicationId}.ringing"
+            android:theme="@android:style/Theme.DeviceDefault.NoActionBar" />
         <service android:name="org.plentysoftware.shell.PlentyTracking" android:exported="false"
             android:foregroundServiceType="location" />
         <receiver android:name="org.plentysoftware.shell.PlentyTracking$Boot" android:exported="false">

@@ -40,6 +40,12 @@ pub struct State {
     pub group: String,
     /// The phone's time zone, kept each start for words with times.
     pub zone: String,
+    /// The country this phone is in, and when each country's map was last offered.
+    pub country: find::country::Checker,
+    /// The household server's country maps as last heard: (code, name, bytes, ready).
+    pub countries: Vec<(String, String, u64, bool)>,
+    /// This phone's countries asked of the server (code), so the offer isn't made again.
+    pub asked: Vec<String>,
 }
 
 /// Everything kept.

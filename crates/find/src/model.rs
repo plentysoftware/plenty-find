@@ -46,11 +46,13 @@ pub enum Kind {
     MapRequest,
     /// A per-person alert choice ("Tell me when Mum gets home").
     Alert,
+    /// How the family reaches this person: the number Call and Message use (`<personId>.card`).
+    Card,
 }
 
 impl Kind {
     /// Every kind.
-    pub const ALL: [Kind; 14] = [
+    pub const ALL: [Kind; 15] = [
         Kind::Location,
         Kind::History,
         Kind::Drive,
@@ -65,6 +67,7 @@ impl Kind {
         Kind::ShareLink,
         Kind::MapRequest,
         Kind::Alert,
+        Kind::Card,
     ];
 
     /// The `kind` word.
@@ -84,6 +87,7 @@ impl Kind {
             Kind::ShareLink => "sharelink",
             Kind::MapRequest => "maprequest",
             Kind::Alert => "alert",
+            Kind::Card => "card",
         }
     }
 
@@ -99,6 +103,7 @@ impl Kind {
             Kind::Visibility => "vis",
             Kind::Pause => "pause",
             Kind::Area => "area",
+            Kind::Card => "card",
             _ => return None,
         };
         Some(format!("{person}.{suffix}"))
@@ -115,7 +120,7 @@ pub fn owner_of(id: &str) -> Option<&str> {
     let (p, rest) = id.split_once('.')?;
     matches!(
         rest.split('.').next(),
-        Some("now" | "vis" | "pause" | "area" | "h" | "d")
+        Some("now" | "vis" | "pause" | "area" | "card" | "h" | "d")
     )
     .then_some(p)
 }
@@ -234,6 +239,8 @@ mod tests {
         assert_eq!(Kind::from_key("nope"), None);
         assert_eq!(Kind::Location.person_id("p1").unwrap(), "p1.now");
         assert_eq!(Kind::Place.person_id("p1"), None);
+        assert_eq!(Kind::Card.person_id("p1").unwrap(), "p1.card");
+        assert_eq!(owner_of("p1.card"), Some("p1"));
         assert_eq!(owner_of("p1.h.2026-12-14.3"), Some("p1"));
         assert_eq!(owner_of(&drive_id("p1", 5)), Some("p1"));
         assert_eq!(owner_of("dev1-abc"), None);
