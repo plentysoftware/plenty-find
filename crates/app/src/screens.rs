@@ -478,6 +478,7 @@ pub(crate) fn open_page(win: &FindWindow, st: &mut Ui, phone: &dyn AppPhone, kin
         st.back_to.push(st.page.clone());
     } else {
         st.back_to.clear();
+        st.page_from_settings = win.get_screen() == screen::SETTINGS;
     }
     st.page = kind;
     close_map(st, phone);
@@ -601,13 +602,32 @@ pub(crate) fn show_page(win: &FindWindow, st: &mut Ui, phone: &dyn AppPhone) {
                 Item::note(&w("fd_area_line")),
                 Item::label(&w("fd_how_big")),
             ];
+            // a size and a time are picked (the picked one filled in), then Show only my area starts it
+            let (km_now, h_now) = st.area_pick;
+            let pick = |id: String, t: String, on: bool| {
+                if on {
+                    Item::main(&id, &t)
+                } else {
+                    Item::button(&id, &t)
+                }
+            };
             for km in find::area::SIZES_KM {
-                v.push(Item::button(&format!("area_km:{km}"), &format!("{km} km")));
+                v.push(pick(
+                    format!("area_km:{km}"),
+                    format!("{km} km"),
+                    km == km_now,
+                ));
             }
             v.push(Item::label(&w("fd_how_long")));
             for h in find::area::HOURS {
-                v.push(Item::button(&format!("area_h:{h}"), &format!("{h} h")));
+                v.push(pick(format!("area_h:{h}"), format!("{h} h"), h == h_now));
             }
+            v.push(Item::row(
+                "area_go",
+                &w("fd_show_area"),
+                &format!("{km_now} km · {h_now} h"),
+                "",
+            ));
             if act::area(&st.k, now).is_some() {
                 v.push(Item::button("area_stop", "Stop showing only my area"));
             }
@@ -761,7 +781,7 @@ pub(crate) fn page_back(win: &FindWindow, st: &mut Ui, phone: &dyn AppPhone) {
         return;
     }
     st.page = PageKind::None;
-    if was_who {
+    if was_who || std::mem::take(&mut st.page_from_settings) {
         win.set_screen(screen::SETTINGS);
         crate::show_settings(win, st, phone);
         return;
@@ -835,23 +855,28 @@ pub(crate) fn page_tapped(win: &FindWindow, st: &mut Ui, phone: &dyn AppPhone, i
             }
         }
         (PageKind::Area, a) if a.starts_with("area_km:") || a.starts_with("area_h:") => {
-            let km: u32 = a
-                .strip_prefix("area_km:")
-                .and_then(|x| x.parse().ok())
-                .unwrap_or(find::area::DEFAULT_KM);
-            let h: i64 = a
-                .strip_prefix("area_h:")
-                .and_then(|x| x.parse().ok())
-                .unwrap_or(i64::from(find::area::DEFAULT_HOURS));
-            match act::show_area(&mut st.k, phone, km, now + h * 3_600_000) {
-                Some(a) => say(
-                    win,
-                    &find::area::ends_line(&views::clock(a.until, &st.k)),
-                    false,
-                ),
+            // picking a size or a time stays on the page (it went straight back to the Map)
+            if let Some(km) = a.strip_prefix("area_km:").and_then(|x| x.parse().ok()) {
+                st.area_pick.0 = km;
+            }
+            if let Some(h) = a.strip_prefix("area_h:").and_then(|x| x.parse().ok()) {
+                st.area_pick.1 = h;
+            }
+            show_page(win, st, phone);
+        }
+        (PageKind::Area, "area_go") => {
+            let (km, h) = st.area_pick;
+            match act::show_area(&mut st.k, phone, km, now + i64::from(h) * 3_600_000) {
+                Some(a) => {
+                    say(
+                        win,
+                        &find::area::ends_line(&views::clock(a.until, &st.k)),
+                        false,
+                    );
+                    page_back(win, st, phone);
+                }
                 None => say(win, "Find needs to know where you are first.", false),
             }
-            page_back(win, st, phone);
         }
         (PageKind::Area, "area_stop") => {
             let _ = act::show_area(&mut st.k, phone, 1, now);
