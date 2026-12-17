@@ -1,12 +1,13 @@
-//! Backups (Settings › Backups): Find's backup is Plenty Core's Export everything zip with every record of the
-//! `find` collection (with its id, share and whether it's in the bin) and the settings. A backup a day goes to the
-//! app's own `backups` folder, the newest 7 kept; a second copy can go to a folder the person picks. Bringing a
-//! backup back in adds only what isn't already here (records by id, settings by key), opens a locked backup
-//! (Plenty Core's `PLNTYLK` file) with its password, and says what it did.
+//! Backups (Settings › Backups): Find's backup is Plenty Core's Export everything zip with every record of the `find`
+//! collection (with its id and share), the recycle bin (Plenty Core's `bin.json`) and the settings. A backup a day goes
+//! to the app's own `backups` folder, the newest 7 kept; a second copy can go to a folder the person picks. Bringing a
+//! backup back in adds only what isn't already here (records by id, settings by key), opens a locked backup (Plenty
+//! Core's `PLNTYLK` file) with its password, and says what it did.
 
 use std::io::Cursor;
 
 use plenty_backup::everything::{self, Entry as ZipEntry, Info, Part};
+use plenty_store::binfile;
 use serde_json::{json, Value};
 
 use crate::keep::Kept;
@@ -23,15 +24,15 @@ pub fn backup_name(phone: &dyn Phone) -> String {
     format!("{PREFIX}{when}.zip")
 }
 
-/// Find's backup: every record and the settings.
+/// Find's backup: every record, the recycle bin (Plenty Core's `bin.json`, each with its deletion day) and the
+/// settings.
 pub fn backup(k: &Kept, phone: &dyn Phone) -> Result<Vec<u8>, String> {
-    // the bin's records go too (store.list leaves them out), marked as deleted
+    let now = phone.now();
     let records: Vec<Value> = k
         .store
         .list(find::model::COLLECTION)
         .unwrap_or_default()
         .into_iter()
-        .chain(k.store.bin(find::model::COLLECTION).unwrap_or_default())
         .map(|s| json!({"id": s.id, "share": s.share, "deleted": s.deleted, "data": s.data}))
         .collect();
     let data =
@@ -44,6 +45,9 @@ pub fn backup(k: &Kept, phone: &dyn Phone) -> Result<Vec<u8>, String> {
         }),
         Part::new("settings", &["settings"], move || {
             Ok(ZipEntry::bytes("settings.json", settings))
+        }),
+        everything::bin_part(|| {
+            binfile::write(&k.store, &[find::model::COLLECTION], now).map_err(|e| e.to_string())
         }),
     ];
     let info = Info {
@@ -145,8 +149,21 @@ pub fn unlock(file: &[u8], password: &str) -> Result<Vec<u8>, Problem> {
     })
 }
 
-/// Brings a backup back in: records that aren't here are added (with their share; the bin's stay in the bin), and
-/// settings not set here are taken in. Nothing already here is changed. A locked file needs `password`.
+/// The ids of Find's records in a backup's `bin.json`.
+fn bin_ids(bin: &[u8]) -> Vec<String> {
+    serde_json::from_slice::<Value>(bin)
+        .ok()
+        .and_then(|v| v.get("bin").and_then(Value::as_array).cloned())
+        .unwrap_or_default()
+        .iter()
+        .filter(|i| i.get("collection").and_then(Value::as_str) == Some(find::model::COLLECTION))
+        .filter_map(|i| i.get("id").and_then(Value::as_str).map(str::to_string))
+        .collect()
+}
+
+/// Brings a backup back in: records that aren't here are added (with their share), the bin's go back into the bin
+/// with their own deletion day (Plenty Core's `bin.json`; a backup made before it kept them in `data/find.json`
+/// marked as deleted, and those still come back to the bin), and settings not set here are taken in. Nothing already here is changed. A locked file needs `password`.
 pub fn restore(
     k: &mut Kept,
     phone: &dyn Phone,
@@ -207,10 +224,32 @@ pub fn restore(
             .filter(|s| !s.is_empty())
             .unwrap_or("household");
         let _ = k.store.set_share(find::model::COLLECTION, id, share);
+        // a backup made before bin.json kept the bin's records here, marked as deleted
         if r.get("deleted").and_then(Value::as_bool) == Some(true) {
             let _ = k.store.delete(find::model::COLLECTION, id, now);
         }
         b.added += 1;
+    }
+    if let Some(bin) = opened.bin() {
+        let c = find::model::COLLECTION;
+        let before: Vec<String> = k
+            .store
+            .bin(c)
+            .unwrap_or_default()
+            .into_iter()
+            .map(|s| s.id)
+            .collect();
+        b.already += bin_ids(bin)
+            .iter()
+            .filter(|id| k.store.get(c, id).ok().flatten().is_some())
+            .count();
+        b.added += binfile::restore(&k.store, bin, &[c], now).unwrap_or(0);
+        // everyone in the household sees everything by default, as when it was kept (Kept::put)
+        for s in k.store.bin(c).unwrap_or_default() {
+            if !before.contains(&s.id) {
+                let _ = k.store.set_share(c, &s.id, "household");
+            }
+        }
     }
     if let Some(Value::Object(set)) = opened
         .files
@@ -364,6 +403,67 @@ mod tests {
             again.words(),
             "Nothing new in that backup: it's all here already."
         );
+    }
+
+    #[test]
+    fn the_bin_goes_in_the_backup_and_comes_back_to_the_bin() {
+        let (_a, _k, p, zip) = made();
+        // in Plenty Core's bin.json, not in the data file
+        let mut data = Vec::new();
+        let opened = everything::open(Cursor::new(&zip), &mut data)
+            .unwrap()
+            .unwrap();
+        assert!(opened.bin().is_some());
+        assert!(!String::from_utf8(data).unwrap().contains("me-pool"));
+        let (_b, mut k2, p2) = empty();
+        restore(&mut k2, &p2, &zip, None).unwrap();
+        let bin = k2.in_bin();
+        assert_eq!(bin.len(), 1, "back in the bin");
+        assert_eq!(bin[0].0, "me-pool");
+        assert_eq!(bin[0].2, p.now(), "with the day it went");
+        let s = k2
+            .store
+            .get(find::model::COLLECTION, "me-pool")
+            .unwrap()
+            .unwrap();
+        assert_eq!(s.share, "household");
+    }
+
+    #[test]
+    fn a_backup_from_before_bin_json_still_brings_its_bin_back() {
+        let (_a, k, p, _zip) = made();
+        // the backup as Find wrote it before bin.json: the bin's records in data/find.json, marked as deleted
+        let records: Vec<Value> = k
+            .store
+            .list(find::model::COLLECTION)
+            .unwrap()
+            .into_iter()
+            .chain(k.store.bin(find::model::COLLECTION).unwrap())
+            .map(|s| json!({"id": s.id, "share": s.share, "deleted": s.deleted, "data": s.data}))
+            .collect();
+        let data =
+            serde_json::to_vec(&json!({"collection": find::model::COLLECTION, "records": records}))
+                .unwrap();
+        let parts = vec![Part::new("data:find", &["data"], move || {
+            Ok(ZipEntry::bytes("data/find.json", data))
+        })];
+        let info = Info {
+            app: crate::APP_ID.into(),
+            app_name: "Plenty Find".into(),
+            version: Some("0.1.0".into()),
+            made: p.now(),
+        };
+        let mut out = Cursor::new(Vec::new());
+        everything::write(&mut out, parts, &info).unwrap();
+        let (_b, mut k2, p2) = empty();
+        let got = restore(&mut k2, &p2, &out.into_inner(), None).unwrap();
+        assert_eq!(got.added, 2);
+        assert_eq!(
+            k2.in_bin().len(),
+            1,
+            "the old file's binned place is in the bin"
+        );
+        assert_eq!(crate::act::places(&k2).len(), 1);
     }
 
     #[test]
