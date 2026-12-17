@@ -126,5 +126,42 @@ None.
 - `055.png` tablet: Settings › Location history › Keep it for a number of days, 30 days › Save (back to Location history)
   - Save: closed Keep history for, back to Location history
   - (opened Keep history for again to carry on)
-  - (came back to Keep history for, not Location history)
-  - (came back to Keep history for, not Settings)
+- `056.png` tablet: Settings › Location history › Export my history. GPX, KML or CSV (over the page)
+  - Export my history. GPX, KML or CSV: changed the page
+- `057.png` tablet: Settings › Places and alerts
+  - Places and alerts: opened Places and alerts
+- `058.png` tablet: Settings › Places and alerts › Wait before telling, 2 minutes. Stops alerts when someone just drives past (over the page)
+  - Wait before telling, 2 minutes. Stops alerts when someone just drives past: opened a dialog
+- `059.png` tablet: Settings › Places and alerts › Quiet hours, 10 pm – 6 am (over the page)
+  - Quiet hours, 10 pm – 6 am: opened a dialog
+- `060.png` tablet: Settings › Places and alerts › Low battery alerts, 15%. Needs Plenty Connect: there's nobody to tell yet (over the page)
+  - Low battery alerts, 15%. Needs Plenty Connect: there's nobody to tell yet: opened a dialog
+- `061.png` tablet: Settings › Places and alerts › Someone stopped sharing. Needs Plenty Connect: there's nobody to tell yet (switched)
+  - Someone stopped sharing. Needs Plenty Connect: there's nobody to tell yet: switched on, then back
+- `062.png` tablet: Settings › Places and alerts › Someone stopped sharing (switched)
+  - Someone stopped sharing: switched on, then back
+- `063.png` tablet: Settings › Places and alerts › Someone's phone went quiet, After 2 hours. Needs Plenty Connect: there's nobody to tell yet (over the page)
+  - Someone's phone went quiet, After 2 hours. Needs Plenty Connect: there's nobody to tell yet: opened a dialog
+- `064.png` tablet: Settings › Places and alerts › Suggest places. Find notices where you spend time and offers to save it. Worked out on this phone (switched)
+  - Suggest places. Find notices where you spend time and offers to save it. Worked out on this phone: switched on, then back
+- `065.png` tablet: Settings › Places and alerts › Suggest places (switched)
+  - Suggest places: switched on, then back
+- `066.png` tablet: Settings › Maps
+  - Maps: opened Maps
+- `067.png` tablet: Settings › Maps › Download copies only on Wi-Fi (switched)
+  - Download copies only on Wi-Fi: switched on, then back
+- `068.png` tablet: Settings › Maps › Ask before using mobile data (switched)
+  - Ask before using mobile data: switched on, then back
+- `069.png` tablet: Settings › Maps › Map style, Dark with the theme (over the page)
+  - Map style, Dark with the theme: opened a dialog
+- `070.png` tablet: Settings › Maps › When the server can't be reached, Use OpenFreeMap (over the page)
+  - When the server can't be reached, Use OpenFreeMap: opened a dialog
+- `071.png` tablet: Settings › Check-ins and help
+  - Check-ins and help: opened Check-ins and help
+- `072.png` tablet: Settings › Check-ins and help › Check-in messages, I'm here, On my way home, Running late, Pick me up
+  - Check-in messages, I'm here, On my way home, Running late, Pick me up: opened Check-in messages
+- `073.png` tablet: Settings › Check-ins and help › Check-in messages, I'm here, On my way home, Running late, Pick me up › Save (back to Check-ins and help)
+  - Save: closed Check-in messages, back to Check-ins and help
+  - (opened Check-in messages again to carry on)
+  - (came back to Check-in messages, not Check-ins and help)
+  - (came back to Check-in messages, not Settings)
