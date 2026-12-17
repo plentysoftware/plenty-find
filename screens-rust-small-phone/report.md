@@ -85,7 +85,7 @@ None.
 - `035.png` small-phone: Settings › Sharing my location › Share my battery level (switched)
   - Share my battery level: switched on, then back
   - Battery use this week, Shows here after a few days. Measured on this phone: did nothing on screen
-  - If Android keeps stopping Find: opened another app or Android's own screen
+  - If Android keeps stopping Find: did nothing on screen
 - `036.png` small-phone: Settings › Sharing my location › Show who looked at me. And let others see when you look at them (switched)
   - Show who looked at me. And let others see when you look at them: switched on, then back
 - `037.png` small-phone: Settings › Sharing my location › Show who looked at me (switched)
@@ -115,15 +115,15 @@ None.
 - `049.png` small-phone: Settings › Driving and safety › Phone in use while moving (switched)
   - Phone in use while moving: switched on, then back
 - `050.png` small-phone: Settings › Driving and safety › Weekly drive summary (switched)
-  - Weekly drive summary: switched on, then back
+  - Weekly drive summary: switched (no change shown), then back
 - `051.png` small-phone: Settings › Location history
   - Location history: opened Location history
 - `052.png` small-phone: Settings › Location history › Keep location history (switched)
   - Keep location history: switched on, then back
 - `053.png` small-phone: Settings › Location history › Keep it for a number of days, 30 days
   - Keep it for a number of days, 30 days: opened Keep history for
-- `054.png` small-phone: Settings › Location history › Keep it for a number of days, 30 days › Save
-  - Save: opened Location history
-  - (came back to Settings, not Keep history for)
-  - (came back to Just you, not Location history)
-  - (came back to , not Settings)
+- `054.png` small-phone: Settings › Location history › Keep it for a number of days, 30 days › Save (back to Location history)
+  - Save: closed Keep history for, back to Location history
+  - (opened Keep history for again to carry on)
+  - (came back to Keep history for, not Location history)
+  - (came back to Keep history for, not Settings)
