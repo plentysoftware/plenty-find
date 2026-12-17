@@ -115,7 +115,7 @@ None.
 - `049.png` small-phone: Settings › Driving and safety › Phone in use while moving (switched)
   - Phone in use while moving: switched on, then back
 - `050.png` small-phone: Settings › Driving and safety › Weekly drive summary (switched)
-  - Weekly drive summary: switched (no change shown), then back
+  - Weekly drive summary: switched on, then back
 - `051.png` small-phone: Settings › Location history
   - Location history: opened Location history
 - `052.png` small-phone: Settings › Location history › Keep location history (switched)
