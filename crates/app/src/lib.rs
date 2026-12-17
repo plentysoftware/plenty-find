@@ -747,7 +747,7 @@ fn words(win: &FindWindow) {
     win.set_fo_third(w("fd_join_connect").into());
     win.set_fo_link(w("fd_privacy_link").into());
     win.set_w_save(w("fd_save").into());
-    win.set_w_settings(w("plenty_settings").into());
+    win.set_w_settings(w("settings").into());
     win.set_w_check_in(w("fd_check_in").into());
     win.set_w_map_style(w("fd_map_style").into());
     win.set_w_more(w("fd_more").into());
