@@ -25,7 +25,7 @@
 - **Core** `find-core` at `e0a50b0`, **Check green** (run 49834789213), from `refuel-core`: shell `tracking` (location all the time) and `presence` (screen
   signals), `plenty_sync::maptiles` (countries, map token, source order, our style), people and circles on the map.
 - **Plenty Connect** `find-connect` at `d1feebe` (main merged in), draft PR #10, **Rust server green** (run 49845944455, the whole black-box suite with `test/find.test.mjs`): the `find` collection filtered per reader, watching through the
-  live channel, share-for-a-while links, black-box tests `test/find.test.mjs`.
+  live channel, share-for-a-while links, black-box tests `test/find.test.mjs`. **Released in Plenty Connect 0.34.0 (17 Dec, merged through Connect's PR #11).**
 
 ## Second session (17 Dec 2026, part A finished on the laptop)
 - **Plenty Connect** `find-connect` (draft PR #10): **`maps-tiles`**: countries cut from Protomaps' newest daily
@@ -38,7 +38,7 @@
   don't count to anyone's storage; a new country is refused below 10 GB free. **Person photos** (`people-photos`),
   **Home Assistant** (home or away per ticked person as `device_tracker.plenty_find_<id>`, and the four events),
   the **nightly clean-up** by each person's Keep. Black-box tests in `test/find.test.mjs`; docs/api.md, README,
-  SECURITY.md say the server (never a phone) reaches `build.protomaps.com`.
+  SECURITY.md say the server (never a phone) reaches `build.protomaps.com`. **Released in Plenty Connect 0.34.0 (17 Dec, merged through Connect's PR #11).**
 - **Core** `find-core`: Core 0.29.0 (main) merged in; the map files under `/api/v1/maps/t/<token>/` (Plenty Connect
   routes only `/api`); `tel:` opens Android's dial screen and `smsto:` its messages app (never calling or sending).
 - **App**: Export my history (GPX, KML or CSV through the share sheet), the typed Keep (and the Keep riding in the
@@ -87,7 +87,7 @@
 ## Next (exactly where to start)
 1. Part B on the Pixel (below). Nothing of part A is left except what's held.
 2. Plenty Connect: the main session merges PR #10 for the release; Refuel can use `maps-tiles` as it is (the
-   same `plenty_sync::maptiles`).
+   same `plenty_sync::maptiles`). **Released in Plenty Connect 0.34.0 (17 Dec, merged through Connect's PR #11).**
 
 ## Part B's needs (the Pixel)
 - Every screen, including the new ones: Export my history (a GPX opened in Plenty Maps), the typed Keep, check-in
