@@ -1,9 +1,9 @@
 # screens-rust-large-text: success
 
-- commit: 74a5a7dd6a56108691236e78e15147d9d8b12e7c
+- commit: 9c4aa233aa8a0122720e3d4b2a2cf74868dc5d30
 - ref: rust
-- run: https://github.com/plentysoftware/plenty-find/actions/runs/49944689427
-- time: 2026-12-17T01:08:49Z
+- run: https://github.com/plentysoftware/plenty-find/actions/runs/49984161330
+- time: 2026-12-17T05:49:51Z
 
 ## Errors
 ```
@@ -23,13 +23,13 @@ Note: Recompile with -Xlint:deprecation for details.
 > Task :app:compressDebugJavaRes NO-SOURCE
 > Task :shell:compressDebugJavaRes NO-SOURCE
 > Task :shell-map:compressDebugJavaRes NO-SOURCE
-> Task :app:mergeDebugJavaResource
-> Task :app:desugarDebugFileDependencies
 > Task :app:checkDebugDuplicateClasses
+> Task :app:desugarDebugFileDependencies
+> Task :app:mergeDebugJavaResource
 > Task :shell-map:bundleLibRuntimeToDirDebug
-> Task :shell:bundleLibRuntimeToDirDebug
 > Task :shell:writeDebugAarMetadata
 > Task :shell-map:writeDebugAarMetadata
+> Task :shell:bundleLibRuntimeToDirDebug
 > Task :app:checkDebugAarMetadata
 > Task :app:mapDebugSourceSetPaths
 > Task :app:compileDebugNavigationResources
@@ -43,9 +43,8 @@ Note: Recompile with -Xlint:deprecation for details.
 
 > Task :shell-map:extractDeepLinksDebug
 > Task :app:mergeDebugResources
-> Task :shell:mapDebugSourceSetPaths
 > Task :shell-map:processDebugManifest
-> Task :shell:compileDebugLibraryResources
+> Task :shell:mapDebugSourceSetPaths
 
 > Task :app:processDebugMainManifest
 /home/runner/work/plenty-find/plenty-find/android/app/src/main/AndroidManifest.xml:32:37-70 Warning:
@@ -63,9 +62,10 @@ The AGP Upgrade Assistant can remove the attribute from the AndroidManifest.xml 
 	uses-permission#android.permission.READ_CONTACTS was tagged at AndroidManifest.xml:0 to remove other declarations but no other declaration present
 
 > Task :app:processDebugManifest
+> Task :app:processDebugManifestForPackage
+> Task :shell:compileDebugLibraryResources
 > Task :shell-map:mapDebugSourceSetPaths
 > Task :shell-map:compileDebugLibraryResources
-> Task :app:processDebugManifestForPackage
 > Task :app:mergeDebugJniLibFolders
 > Task :shell:mergeDebugJniLibFolders
 > Task :shell:mergeDebugNativeLibs NO-SOURCE
@@ -86,8 +86,8 @@ Unable to strip the following libraries, packaging them as they are: libmaplibre
 > Task :app:validateSigningDebug
 > Task :app:writeDebugAppMetadata
 > Task :app:writeDebugSigningConfigVersions
-> Task :shell:stripDebugDebugSymbols NO-SOURCE
 > Task :shell:checkDebugAarMetadata
+> Task :shell:stripDebugDebugSymbols NO-SOURCE
 > Task :shell:copyDebugJniLibsProjectAndLocalJars
 > Task :shell:extractDebugAnnotations
 > Task :shell:extractDeepLinksForAarDebug
@@ -102,6 +102,9 @@ Unable to strip the following libraries, packaging them as they are: libmaplibre
 > Task :shell:assembleDebug
 > Task :shell-map:stripDebugDebugSymbols NO-SOURCE
 > Task :shell-map:copyDebugJniLibsProjectAndLocalJars
+> Task :app:packageDebug
+> Task :app:createDebugApkListingFileRedirect
+> Task :app:assembleDebug
 > Task :shell-map:extractDebugAnnotations
 > Task :shell-map:extractDeepLinksForAarDebug
 > Task :shell-map:mergeDebugGeneratedProguardFiles
@@ -111,11 +114,8 @@ Unable to strip the following libraries, packaging them as they are: libmaplibre
 > Task :shell-map:mergeDebugJavaResource
 > Task :shell-map:syncDebugLibJars
 > Task :shell-map:bundleDebugAar
-> Task :app:packageDebug
-> Task :app:createDebugApkListingFileRedirect
-> Task :app:assembleDebug
 > Task :shell-map:assembleDebug
-gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run_5-1797468577566.json
+gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run_5-1797485514840.json
 
 [Incubating] Problems report is available at: file:///home/runner/work/plenty-find/plenty-find/android/build/reports/problems/problems-report.html
 
@@ -125,7 +125,7 @@ You can use '--warning-mode all' to show the individual deprecation warnings and
 
 For more on this, please refer to https://docs.gradle.org/9.8.2/userguide/command_line_interface.html#sec:command_line_warnings in the Gradle documentation.
 
-BUILD SUCCESSFUL in 19s
+BUILD SUCCESSFUL in 17s
 91 actionable tasks: 91 executed
 Consider enabling configuration cache to speed up this build: https://docs.gradle.org/9.8.2/userguide/configuration_cache_enabling.html
 made-up person seeded and screenshots allowed (files/rust: 2 files)
