@@ -145,47 +145,58 @@ None.
   - Suggest places. Find notices where you spend time and offers to save it. Worked out on this phone: switched on, then back
 - `064.png` sideways: Settings › Places and alerts › Suggest places (switched)
   - Suggest places: switched on, then back
-- `065.png` sideways: Settings › Maps
-  - Maps: opened Maps
-- `066.png` sideways: Settings › Maps › Download copies only on Wi-Fi (switched)
-  - Download copies only on Wi-Fi: switched on, then back
-- `067.png` sideways: Settings › Maps › Ask before using mobile data (switched)
-  - Ask before using mobile data: switched on, then back
-- `068.png` sideways: Settings › Maps › Map style, Dark with the theme (over the page)
-  - Map style, Dark with the theme: opened a dialog
-- `069.png` sideways: Settings › Maps › When the server can't be reached, Use OpenFreeMap (over the page)
-  - When the server can't be reached, Use OpenFreeMap: opened a dialog
-- `070.png` sideways: Settings › Check-ins and help
+  - Maps: did nothing on screen
+- `065.png` sideways: Settings › Check-ins and help
   - Check-ins and help: opened Check-ins and help
-- `071.png` sideways: Settings › Check-ins and help › Check-in messages, I'm here, On my way home, Running late, Pick me up
+- `066.png` sideways: Settings › Check-ins and help › Check-in messages, I'm here, On my way home, Running late, Pick me up
   - Check-in messages, I'm here, On my way home, Running late, Pick me up: opened Check-in messages
-- `072.png` sideways: Settings › Check-ins and help › Check-in messages, I'm here, On my way home, Running late, Pick me up › Save (back to Check-ins and help)
+- `067.png` sideways: Settings › Check-ins and help › Check-in messages, I'm here, On my way home, Running late, Pick me up › Save (back to Check-ins and help)
   - Save: closed Check-in messages, back to Check-ins and help
   - (opened Check-in messages again to carry on)
-- `073.png` sideways: Settings › Check-ins and help › Your number, Not added
+- `068.png` sideways: Settings › Check-ins and help › Your number, Not added
   - Your number, Not added: opened Your number
-- `074.png` sideways: Settings › Check-ins and help › Your number, Not added › Save (back to Check-ins and help)
+- `069.png` sideways: Settings › Check-ins and help › Your number, Not added › Save (back to Check-ins and help)
   - Save: closed Your number, back to Check-ins and help
   - (opened Your number again to carry on)
-- `075.png` sideways: Settings › Check-ins and help › Ask someone to check in. Needs Plenty Connect: there's nobody to tell yet (switched)
+- `070.png` sideways: Settings › Check-ins and help › Ask someone to check in. Needs Plenty Connect: there's nobody to tell yet (switched)
   - Ask someone to check in. Needs Plenty Connect: there's nobody to tell yet: switched on, then back
-- `076.png` sideways: Settings › Check-ins and help › Ask someone to check in (switched)
+- `071.png` sideways: Settings › Check-ins and help › Ask someone to check in (switched)
   - Ask someone to check in: switched on, then back
-- `077.png` sideways: Settings › Check-ins and help › Help button. Needs Plenty Connect: there's nobody to tell yet (switched)
+- `072.png` sideways: Settings › Check-ins and help › Help button. Needs Plenty Connect: there's nobody to tell yet (switched)
   - Help button. Needs Plenty Connect: there's nobody to tell yet: switched (no change shown), then back
-- `078.png` sideways: Settings › Check-ins and help › Help button (switched)
+- `073.png` sideways: Settings › Check-ins and help › Help button (switched)
   - Help button: switched (no change shown), then back
-- `079.png` sideways: Settings › Check-ins and help › Hold for, 3 seconds (over the page)
+- `074.png` sideways: Settings › Check-ins and help › Hold for, 3 seconds (over the page)
   - Hold for, 3 seconds: opened a dialog
-- `080.png` sideways: Settings › Check-ins and help › Help goes to, Everyone who sees you (over the page)
+- `075.png` sideways: Settings › Check-ins and help › Help goes to, Everyone who sees you (over the page)
   - Help goes to, Everyone who sees you: opened a dialog
-- `081.png` sideways: Settings › Check-ins and help › Live location after help, 1 h (over the page)
+- `076.png` sideways: Settings › Check-ins and help › Live location after help, 1 h (over the page)
   - Live location after help, 1 h: opened a dialog
-- `082.png` sideways: Settings › Check-ins and help › Get help
+- `077.png` sideways: Settings › Check-ins and help › Get help
   - Get help: opened Get help
   - Emergency number, 000: did nothing on screen
-- `083.png` sideways: Settings › Check-ins and help › Medical notes for family, Off
+- `078.png` sideways: Settings › Check-ins and help › Medical notes for family, Off
   - Medical notes for family, Off: opened Medical notes for family
-- `084.png` sideways: Settings › Check-ins and help › Medical notes for family, Off › Save (back to Check-ins and help)
+- `079.png` sideways: Settings › Check-ins and help › Medical notes for family, Off › Save (back to Check-ins and help)
   - Save: closed Medical notes for family, back to Check-ins and help
   - (opened Medical notes for family again to carry on)
+- `080.png` sideways: Settings › Notifications
+  - Notifications: opened Notifications
+  - Sharing your location, Always on: opened another app or Android's own screen
+- `081.png` sideways: Settings › Notifications › Find isn't working properly (switched)
+  - Find isn't working properly: switched on, then back
+- `082.png` sideways: Settings › Notifications › Arrivals and leaving (switched)
+  - Arrivals and leaving: switched on, then back
+- `083.png` sideways: Settings › Notifications › Check-ins (switched)
+  - Check-ins: switched on, then back
+- `084.png` sideways: Settings › Notifications › Low battery (switched)
+  - Low battery: switched (no change shown), then back
+- `085.png` sideways: Settings › Notifications › Phone went quiet (switched)
+  - Phone went quiet: switched on, then back
+- `086.png` sideways: Settings › Notifications › Maps for a new country (switched)
+  - Maps for a new country: switched on, then back
+- `087.png` sideways: Settings › Notifications › Drive reports (switched)
+  - Drive reports: switched on, then back
+- `088.png` sideways: Settings › Notifications › Someone looked at you (switched)
+  - Someone looked at you: switched (no change shown), then back
+  - Android's notification settings: opened another app or Android's own screen
