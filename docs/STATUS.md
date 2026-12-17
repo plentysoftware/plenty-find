@@ -152,6 +152,7 @@
 - 17 Dec: Share for a while offers 1 hour, 4 hours or a day, showing the person's spot; the link needs the server's
   away address.
 - 17 Dec: Add a place's pin is the map's middle (move the map under it); without a map it's where you are.
+- 17 Dec, Declan ("all yes"): **every app's backup carries the bin** (restoring brings back what was binned in the last 30 days). Checked on `rust`: this app's backup already does (`data::tests::the_bin_goes_in_the_backup_and_comes_back_to_the_bin`). Also: Screens pictures keep showing the app already set up for first open; the privacy round's design calls are accepted as in Plenty Core's STATUS.
 
 ## Held (each with the suggestion being built)
 - Street names (`maps-where`): place names and "Near Home" meanwhile.
