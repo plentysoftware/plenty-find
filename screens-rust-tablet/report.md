@@ -34,8 +34,8 @@ None.
 - `012.png` tablet: Settings › Backups
   - Backups: opened Backups
   - Backup folder, Not chosen: opened another app or Android's own screen
-- `013.png` tablet: Settings › Backups › Back up now, 3 minutes ago (over the page)
-  - Back up now, 3 minutes ago: changed the page
+- `013.png` tablet: Settings › Backups › Back up now, 4 minutes ago (over the page)
+  - Back up now, 4 minutes ago: changed the page
 - `014.png` tablet: Settings › Backups › Back up now, just now (over the page)
   - Back up now, just now: changed the page
   - Bring a backup back in: opened another app or Android's own screen
@@ -84,7 +84,7 @@ None.
 - `035.png` tablet: Settings › Sharing my location › Slow down when the battery is low, Below 15% (over the page)
   - Slow down when the battery is low, Below 15%: opened a dialog
 - `036.png` tablet: Settings › Sharing my location › Share my battery level (switched)
-  - Share my battery level: switched on, then back
+  - Share my battery level: switched (no change shown), then back
   - Battery use this week, Shows here after a few days. Measured on this phone: did nothing on screen
   - If Android keeps stopping Find: opened another app or Android's own screen
 - `037.png` tablet: Settings › Sharing my location › Show who looked at me. And let others see when you look at them (switched)
@@ -110,7 +110,7 @@ None.
 - `047.png` tablet: Settings › Driving and safety › Fast driving, Over 110 km/h (over the page)
   - Fast driving, Over 110 km/h: opened a dialog
 - `048.png` tablet: Settings › Driving and safety › Hard braking and fast starts (switched)
-  - Hard braking and fast starts: switched on, then back
+  - Hard braking and fast starts: switched (no change shown), then back
 - `049.png` tablet: Settings › Driving and safety › Phone in use while moving. Only when the screen is unlocked while you're driving (switched)
   - Phone in use while moving. Only when the screen is unlocked while you're driving: switched on, then back
 - `050.png` tablet: Settings › Driving and safety › Phone in use while moving (switched)
@@ -123,8 +123,8 @@ None.
   - Keep location history: switched on, then back
 - `054.png` tablet: Settings › Location history › Keep it for a number of days, 30 days
   - Keep it for a number of days, 30 days: opened Keep history for
-- `055.png` tablet: Settings › Location history › Keep it for a number of days, 30 days › Save
-  - Save: opened Location history
-  - (came back to Settings, not Keep history for)
-  - (came back to Just you, not Location history)
-  - (came back to , not Settings)
+- `055.png` tablet: Settings › Location history › Keep it for a number of days, 30 days › Save (back to Location history)
+  - Save: closed Keep history for, back to Location history
+  - (opened Keep history for again to carry on)
+  - (came back to Keep history for, not Location history)
+  - (came back to Keep history for, not Settings)
