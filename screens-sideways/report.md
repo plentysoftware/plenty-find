@@ -1,0 +1,202 @@
+# Screens check: org.plentysoftware.find.debug
+
+## Problems
+
+None.
+
+## sideways
+
+- `001.png` sideways: first open 1
+- `002.png` sideways: first open 2
+- `003.png` sideways: first open 3
+- `004.png` sideways: first open 4
+- `005.png` sideways: main screen
+- `006.png` sideways: Settings
+- `007.png` sideways: Settings › Plenty Connect
+  - Plenty Connect: opened Plenty Connect
+- `008.png` sideways: Settings › Plenty Connect › Paste a join link (over the page)
+  - Paste a join link: opened a dialog
+- `009.png` sideways: Settings › Other ways to sync
+  - Other ways to sync: opened Other ways to sync
+  - Sync with another device, Off: did nothing on screen
+- `010.png` sideways: Settings › Your data
+  - Your data: opened Your data
+  - Choose what to export: opened another app or Android's own screen
+  - Choose what to import: opened another app or Android's own screen
+- `011.png` sideways: Settings › Your data › Transfer between devices
+  - Transfer between devices: opened Move your data
+  - Save to a folder: did nothing on screen
+  - Share: opened another app or Android's own screen
+  - Send to a device nearby: did nothing on screen
+  - From a file: opened another app or Android's own screen
+  - Scan another device's code: did nothing on screen
+  - What's stored: did nothing on screen
+- `012.png` sideways: Settings › Backups
+  - Backups: opened Backups
+  - Backup folder, Not chosen: opened another app or Android's own screen
+- `013.png` sideways: Settings › Backups › Back up now, 5 minutes ago (over the page)
+  - Back up now, 5 minutes ago: changed the page
+- `014.png` sideways: Settings › Backups › Back up now, just now (over the page)
+  - Back up now, just now: changed the page
+  - Bring a backup back in: opened another app or Android's own screen
+- `015.png` sideways: Settings › Recycle bin
+  - Recycle bin: opened Recycle bin
+- `016.png` sideways: Settings › Recycle bin › Use the recycle bin (switched)
+  - Use the recycle bin: switched on, then back
+- `017.png` sideways: Settings › Sharing my location
+  - Sharing my location: opened Sharing my location
+- `018.png` sideways: Settings › Sharing my location › Share my location (switched)
+  - Share my location: switched on, then back
+- `019.png` sideways: Settings › Sharing my location › Who can see me
+  - Who can see me: opened Who can see me
+- `020.png` sideways: Settings › Sharing my location › Who can see me › New people in Family see me. Anyone who joins later starts with everything (switched)
+  - New people in Family see me. Anyone who joins later starts with everything: switched (no change shown), then back
+- `021.png` sideways: Settings › Sharing my location › Who can see me › New people in Family see me (switched)
+  - New people in Family see me: switched (no change shown), then back
+- `022.png` sideways: Settings › Sharing my location › Pause sharing, Off. For a time, or until a time (over the page)
+  - Pause sharing, Off. For a time, or until a time: opened a dialog
+- `023.png` sideways: Settings › Sharing my location › Show only my area. A 2 km circle instead of the exact spot, for up to 6 hours
+  - Show only my area. A 2 km circle instead of the exact spot, for up to 6 hours: opened Show only my area
+- `024.png` sideways: Settings › Sharing my location › Show only my area. A 2 km circle instead of the exact spot, for up to 6 hours › 1 km (over the page)
+  - 1 km: changed the page
+- `025.png` sideways: Settings › Sharing my location › Show only my area. A 2 km circle instead of the exact spot, for up to 6 hours › 2 km (over the page)
+  - 2 km: changed the page
+- `026.png` sideways: Settings › Sharing my location › Show only my area. A 2 km circle instead of the exact spot, for up to 6 hours › 5 km (over the page)
+  - 5 km: changed the page
+- `027.png` sideways: Settings › Sharing my location › Show only my area. A 2 km circle instead of the exact spot, for up to 6 hours › 10 km (over the page)
+  - 10 km: changed the page
+- `028.png` sideways: Settings › Sharing my location › Show only my area. A 2 km circle instead of the exact spot, for up to 6 hours › 1 h (over the page)
+  - 1 h: changed the page
+- `029.png` sideways: Settings › Sharing my location › Show only my area. A 2 km circle instead of the exact spot, for up to 6 hours › 3 h (over the page)
+  - 3 h: changed the page
+- `030.png` sideways: Settings › Sharing my location › Show only my area. A 2 km circle instead of the exact spot, for up to 6 hours › 6 h (over the page)
+  - 6 h: changed the page
+  - Show only my area. 10 km · 6 h: did nothing on screen
+- `031.png` sideways: Settings › Sharing my location › Share for a while. Needs Plenty Connect: there's nobody to tell yet
+  - Share for a while. Needs Plenty Connect: there's nobody to tell yet: opened Share for a while
+  - When someone's watching, Every 5 sec: did nothing on screen
+- `032.png` sideways: Settings › Sharing my location › When driving, Every 15 sec (over the page)
+  - When driving, Every 15 sec: opened a dialog
+- `033.png` sideways: Settings › Sharing my location › When walking, Every minute or 100 m (over the page)
+  - When walking, Every minute or 100 m: opened a dialog
+  - When still, GPS off until you move: did nothing on screen
+- `034.png` sideways: Settings › Sharing my location › Slow down when the battery is low, Below 15% (over the page)
+  - Slow down when the battery is low, Below 15%: opened a dialog
+- `035.png` sideways: Settings › Sharing my location › Share my battery level (switched)
+  - Share my battery level: switched on, then back
+  - Battery use this week, Shows here after a few days. Measured on this phone: did nothing on screen
+  - If Android keeps stopping Find: opened another app or Android's own screen
+- `036.png` sideways: Settings › Sharing my location › Show who looked at me. And let others see when you look at them (switched)
+  - Show who looked at me. And let others see when you look at them: switched on, then back
+- `037.png` sideways: Settings › Sharing my location › Show who looked at me (switched)
+  - Show who looked at me: switched on, then back
+- `038.png` sideways: Settings › Driving and safety
+  - Driving and safety: opened Driving and safety
+- `039.png` sideways: Settings › Driving and safety › Notice drives. Starts when you're moving faster than 25 km/h (switched)
+  - Notice drives. Starts when you're moving faster than 25 km/h: switched on, then back
+- `040.png` sideways: Settings › Driving and safety › Notice drives (switched)
+  - Notice drives: switched on, then back
+- `041.png` sideways: Settings › Driving and safety › Show my speed on the map (switched)
+  - Show my speed on the map: switched on, then back
+- `042.png` sideways: Settings › Driving and safety › Keep drive details, Same as history (over the page)
+  - Keep drive details, Same as history: opened a dialog
+- `043.png` sideways: Settings › Driving and safety › Who sees my drives and reports
+  - Who sees my drives and reports: opened Who can see me
+- `044.png` sideways: Settings › Driving and safety › Time to answer, 60 seconds (over the page)
+  - Time to answer, 60 seconds: opened a dialog
+- `045.png` sideways: Settings › Driving and safety › Who's told, Everyone who sees you (over the page)
+  - Who's told, Everyone who sees you: opened a dialog
+- `046.png` sideways: Settings › Driving and safety › Fast driving, Over 110 km/h (over the page)
+  - Fast driving, Over 110 km/h: opened a dialog
+- `047.png` sideways: Settings › Driving and safety › Hard braking and fast starts (switched)
+  - Hard braking and fast starts: switched on, then back
+- `048.png` sideways: Settings › Driving and safety › Phone in use while moving. Only when the screen is unlocked while you're driving (switched)
+  - Phone in use while moving. Only when the screen is unlocked while you're driving: switched on, then back
+- `049.png` sideways: Settings › Driving and safety › Phone in use while moving (switched)
+  - Phone in use while moving: switched on, then back
+- `050.png` sideways: Settings › Driving and safety › Weekly drive summary (switched)
+  - Weekly drive summary: switched on, then back
+- `051.png` sideways: Settings › Location history
+  - Location history: opened Location history
+- `052.png` sideways: Settings › Location history › Keep location history (switched)
+  - Keep location history: switched on, then back
+- `053.png` sideways: Settings › Location history › Keep it for a number of days, 30 days
+  - Keep it for a number of days, 30 days: opened Keep history for
+- `054.png` sideways: Settings › Location history › Keep it for a number of days, 30 days › Save (back to Location history)
+  - Save: closed Keep history for, back to Location history
+  - (opened Keep history for again to carry on)
+- `055.png` sideways: Settings › Location history › Export my history. GPX, KML or CSV (over the page)
+  - Export my history. GPX, KML or CSV: changed the page
+- `056.png` sideways: Settings › Places and alerts
+  - Places and alerts: opened Places and alerts
+- `057.png` sideways: Settings › Places and alerts › Wait before telling, 2 minutes. Stops alerts when someone just drives past (over the page)
+  - Wait before telling, 2 minutes. Stops alerts when someone just drives past: opened a dialog
+- `058.png` sideways: Settings › Places and alerts › Quiet hours, 10 pm – 6 am (over the page)
+  - Quiet hours, 10 pm – 6 am: opened a dialog
+- `059.png` sideways: Settings › Places and alerts › Low battery alerts, 15%. Needs Plenty Connect: there's nobody to tell yet (over the page)
+  - Low battery alerts, 15%. Needs Plenty Connect: there's nobody to tell yet: opened a dialog
+- `060.png` sideways: Settings › Places and alerts › Someone stopped sharing. Needs Plenty Connect: there's nobody to tell yet (switched)
+  - Someone stopped sharing. Needs Plenty Connect: there's nobody to tell yet: switched on, then back
+- `061.png` sideways: Settings › Places and alerts › Someone stopped sharing (switched)
+  - Someone stopped sharing: switched on, then back
+- `062.png` sideways: Settings › Places and alerts › Someone's phone went quiet, After 2 hours. Needs Plenty Connect: there's nobody to tell yet (over the page)
+  - Someone's phone went quiet, After 2 hours. Needs Plenty Connect: there's nobody to tell yet: opened a dialog
+- `063.png` sideways: Settings › Places and alerts › Suggest places. Find notices where you spend time and offers to save it. Worked out on this phone (switched)
+  - Suggest places. Find notices where you spend time and offers to save it. Worked out on this phone: switched on, then back
+- `064.png` sideways: Settings › Places and alerts › Suggest places (switched)
+  - Suggest places: switched on, then back
+  - Maps: did nothing on screen
+- `065.png` sideways: Settings › Check-ins and help
+  - Check-ins and help: opened Check-ins and help
+- `066.png` sideways: Settings › Check-ins and help › Check-in messages, I'm here, On my way home, Running late, Pick me up
+  - Check-in messages, I'm here, On my way home, Running late, Pick me up: opened Check-in messages
+- `067.png` sideways: Settings › Check-ins and help › Check-in messages, I'm here, On my way home, Running late, Pick me up › Save (back to Check-ins and help)
+  - Save: closed Check-in messages, back to Check-ins and help
+  - (opened Check-in messages again to carry on)
+- `068.png` sideways: Settings › Check-ins and help › Your number, Not added
+  - Your number, Not added: opened Your number
+- `069.png` sideways: Settings › Check-ins and help › Your number, Not added › Save (back to Check-ins and help)
+  - Save: closed Your number, back to Check-ins and help
+  - (opened Your number again to carry on)
+- `070.png` sideways: Settings › Check-ins and help › Ask someone to check in. Needs Plenty Connect: there's nobody to tell yet (switched)
+  - Ask someone to check in. Needs Plenty Connect: there's nobody to tell yet: switched on, then back
+- `071.png` sideways: Settings › Check-ins and help › Ask someone to check in (switched)
+  - Ask someone to check in: switched on, then back
+- `072.png` sideways: Settings › Check-ins and help › Help button. Needs Plenty Connect: there's nobody to tell yet (switched)
+  - Help button. Needs Plenty Connect: there's nobody to tell yet: switched (no change shown), then back
+- `073.png` sideways: Settings › Check-ins and help › Help button (switched)
+  - Help button: switched (no change shown), then back
+- `074.png` sideways: Settings › Check-ins and help › Hold for, 3 seconds (over the page)
+  - Hold for, 3 seconds: opened a dialog
+- `075.png` sideways: Settings › Check-ins and help › Help goes to, Everyone who sees you (over the page)
+  - Help goes to, Everyone who sees you: opened a dialog
+- `076.png` sideways: Settings › Check-ins and help › Live location after help, 1 h (over the page)
+  - Live location after help, 1 h: opened a dialog
+- `077.png` sideways: Settings › Check-ins and help › Get help
+  - Get help: opened Get help
+  - Emergency number, 000: did nothing on screen
+- `078.png` sideways: Settings › Check-ins and help › Medical notes for family, Off
+  - Medical notes for family, Off: opened Medical notes for family
+- `079.png` sideways: Settings › Check-ins and help › Medical notes for family, Off › Save (back to Check-ins and help)
+  - Save: closed Medical notes for family, back to Check-ins and help
+  - (opened Medical notes for family again to carry on)
+- `080.png` sideways: Settings › Notifications
+  - Notifications: opened Notifications
+  - Sharing your location, Always on: opened another app or Android's own screen
+- `081.png` sideways: Settings › Notifications › Find isn't working properly (switched)
+  - Find isn't working properly: switched on, then back
+- `082.png` sideways: Settings › Notifications › Arrivals and leaving (switched)
+  - Arrivals and leaving: switched on, then back
+- `083.png` sideways: Settings › Notifications › Check-ins (switched)
+  - Check-ins: switched on, then back
+- `084.png` sideways: Settings › Notifications › Low battery (switched)
+  - Low battery: switched (no change shown), then back
+- `085.png` sideways: Settings › Notifications › Phone went quiet (switched)
+  - Phone went quiet: switched on, then back
+- `086.png` sideways: Settings › Notifications › Maps for a new country (switched)
+  - Maps for a new country: switched on, then back
+- `087.png` sideways: Settings › Notifications › Drive reports (switched)
+  - Drive reports: switched on, then back
+- `088.png` sideways: Settings › Notifications › Someone looked at you (switched)
+  - Someone looked at you: switched (no change shown), then back
+  - Android's notification settings: opened another app or Android's own screen
