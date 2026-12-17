@@ -261,6 +261,10 @@ pub struct Ui {
     /// The page on screen 7, and where Back goes.
     pub(crate) page: screens::PageKind,
     pub(crate) back_to: Vec<screens::PageKind>,
+    /// The first page was opened from Settings, so Back from it goes back there (not the Map).
+    pub(crate) page_from_settings: bool,
+    /// Show only my area's size (km) and hours, picked on its page before Show only my area.
+    pub(crate) area_pick: (u32, u32),
     pub(crate) form: screens::Form,
     pub(crate) asking: String,
     pub(crate) choosing: String,
@@ -589,6 +593,8 @@ pub fn run(win: &FindWindow, phone: Rc<dyn AppPhone>) {
         stop: find::people::Stop::Opening,
         page: screens::PageKind::None,
         back_to: Vec::new(),
+        page_from_settings: false,
+        area_pick: (find::area::DEFAULT_KM, find::area::DEFAULT_HOURS),
         form: screens::Form::default(),
         asking: String::new(),
         choosing: String::new(),
