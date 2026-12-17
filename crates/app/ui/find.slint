@@ -163,6 +163,21 @@ export component FindWindow inherits PlentyWindow {
     title: "Find";
     // the shared map lies under the window: see-through where it shows (the Map tab, the place form)
     see-through: (root.screen == 0 && root.tab == 0) || (root.screen == 8 && root.fm-map);
+    // Android's Back: closes the lock (when it can), a dialog, then the page, form or Settings page, then goes to the
+    // Map tab; only on the Map (and in first open) does it close the app (it closed the app from anywhere before)
+    depth: root.lock-shown ? (root.lock-can-cancel ? 1 : 0) : (root.dialog != 0 ? 1 : 0) + (root.screen == 1 || root.screen == 6 || root.screen == 7 || root.screen == 8 ? 1 : 0) + (root.screen == 0 && root.tab != 0 ? 1 : 0);
+    go-back => {
+        if (root.lock-shown) { if (root.lock-can-cancel) { root.lock-cancel(); } }
+        else if (root.dialog == 1) { root.dialog = 0; root.chose(-1); }
+        else if (root.dialog == 8) { root.dialog = 0; root.link-cancelled(); }
+        else if (root.dialog == 9) { root.dialog = 0; root.asked(false); }
+        else if (root.dialog != 0) { root.dialog = 0; }
+        else if (root.screen == 1) { root.settings-back(); }
+        else if (root.screen == 6) { root.screen = 1; }
+        else if (root.screen == 7) { root.page-back(); }
+        else if (root.screen == 8) { root.form-back(); }
+        else if (root.screen == 0 && root.tab != 0) { root.tab-chosen(0); }
+    }
     in-out property <int> screen: 2;
     in-out property <int> dialog;
     in-out property <string> message;
