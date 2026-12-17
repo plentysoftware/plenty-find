@@ -1,48 +1,48 @@
 # screens-rust: success
 
-- commit: 8325eb0c0c60b2352a3d2247dbb556d6edc8e002
+- commit: d01e047f77657b22292136feeee9316e255d30e6
 - ref: rust
-- run: https://github.com/plentysoftware/plenty-find/actions/runs/49990136835
-- time: 2026-12-17T06:34:25Z
+- run: https://github.com/plentysoftware/plenty-find/actions/runs/49994008147
+- time: 2026-12-17T07:01:08Z
 
 ## Errors
 ```
 ```
 ## End of the log
 ```
-> Task :shell:generateDebugAssets UP-TO-DATE
+Note: Recompile with -Xlint:deprecation for details.
+
+> Task :shell-map:compileDebugKotlin NO-SOURCE
+> Task :shell:bundleLibCompileToJarDebug
+> Task :shell-map:compileDebugJavaWithJavac
 > Task :shell-map:bundleLibCompileToJarDebug
-> Task :shell:mergeDebugAssets
+> Task :app:compressDebugAssets
 > Task :app:compileDebugKotlin NO-SOURCE
 > Task :app:compileDebugJavaWithJavac
-> Task :shell-map:generateDebugAssets UP-TO-DATE
-> Task :shell-map:mergeDebugAssets
-> Task :app:mergeDebugAssets
-> Task :app:compressDebugAssets
 > Task :app:generateDebugGlobalSynthetics
 > Task :app:compressDebugJavaRes NO-SOURCE
 > Task :shell:compressDebugJavaRes NO-SOURCE
 > Task :shell-map:compressDebugJavaRes NO-SOURCE
 > Task :app:mergeDebugJavaResource
 > Task :app:desugarDebugFileDependencies
-> Task :app:checkDebugDuplicateClasses
 > Task :shell-map:bundleLibRuntimeToDirDebug
+> Task :app:checkDebugDuplicateClasses
 > Task :shell:writeDebugAarMetadata
 > Task :shell:bundleLibRuntimeToDirDebug
 > Task :shell-map:writeDebugAarMetadata
-> Task :app:mapDebugSourceSetPaths
 > Task :app:checkDebugAarMetadata
+> Task :app:mapDebugSourceSetPaths
 > Task :app:compileDebugNavigationResources
 > Task :app:createDebugCompatibleScreenManifests
 > Task :app:extractDeepLinksDebug
 > Task :shell:extractDeepLinksDebug
-> Task :app:mergeDebugResources
-> Task :shell-map:extractDeepLinksDebug
 
 > Task :shell:processDebugManifest
 /home/runner/work/plenty-find/plenty-find/plenty-core/crates/plenty-shell/android/src/main/AndroidManifest.xml:95:9-96:96 Warning:
 	activity#com.journeyapps.barcodescanner.CaptureActivity@android:screenOrientation was tagged at AndroidManifest.xml:95 to replace other declarations but no other declaration present
 
+> Task :shell-map:extractDeepLinksDebug
+> Task :app:mergeDebugResources
 > Task :shell:mapDebugSourceSetPaths
 > Task :shell-map:processDebugManifest
 > Task :shell:compileDebugLibraryResources
@@ -62,49 +62,46 @@ The AGP Upgrade Assistant can remove the attribute from the AndroidManifest.xml 
 /home/runner/work/plenty-find/plenty-find/android/app/src/debug/AndroidManifest.xml Warning:
 	uses-permission#android.permission.READ_CONTACTS was tagged at AndroidManifest.xml:0 to remove other declarations but no other declaration present
 
-> Task :app:mergeLibDexDebug
 > Task :app:processDebugManifest
 > Task :shell-map:mapDebugSourceSetPaths
 > Task :shell-map:compileDebugLibraryResources
 > Task :app:mergeDebugJniLibFolders
+> Task :app:processDebugManifestForPackage
 > Task :shell:mergeDebugJniLibFolders
 > Task :shell:mergeDebugNativeLibs NO-SOURCE
 > Task :shell:copyDebugJniLibsProjectOnly
 > Task :shell-map:mergeDebugJniLibFolders
 > Task :shell-map:mergeDebugNativeLibs NO-SOURCE
 > Task :shell-map:copyDebugJniLibsProjectOnly
-> Task :app:processDebugManifestForPackage
 > Task :app:mergeDebugNativeLibs
 > Task :app:processDebugResources
-> Task :app:mergeExtDexDebug
-> Task :app:validateSigningDebug
-> Task :app:dexBuilderDebug
-> Task :app:mergeProjectDexDebug
-> Task :app:writeDebugAppMetadata
-> Task :app:writeDebugSigningConfigVersions
 
 > Task :app:stripDebugDebugSymbols
 Unable to strip the following libraries, packaging them as they are: libmaplibre.so, libplenty_find.so. Run with --info option to learn more.
 
+> Task :app:dexBuilderDebug
+> Task :app:mergeProjectDexDebug
+> Task :app:mergeExtDexDebug
+> Task :app:validateSigningDebug
+> Task :app:writeDebugAppMetadata
+> Task :app:writeDebugSigningConfigVersions
 > Task :shell:checkDebugAarMetadata
 > Task :shell:stripDebugDebugSymbols NO-SOURCE
+> Task :shell:copyDebugJniLibsProjectAndLocalJars
+> Task :app:mergeLibDexDebug
 > Task :shell:extractDebugAnnotations
 > Task :shell:extractDeepLinksForAarDebug
 > Task :shell:mergeDebugGeneratedProguardFiles
 > Task :shell:mergeDebugConsumerProguardFiles
 > Task :shell:prepareDebugArtProfile
-> Task :shell:copyDebugJniLibsProjectAndLocalJars
 > Task :shell:prepareLintJarForPublish
-> Task :shell:mergeDebugJavaResource
-> Task :shell-map:checkDebugAarMetadata
 > Task :shell-map:stripDebugDebugSymbols NO-SOURCE
+> Task :shell-map:checkDebugAarMetadata
+> Task :shell:mergeDebugJavaResource
 > Task :shell:syncDebugLibJars
 > Task :shell:bundleDebugAar
 > Task :shell:assembleDebug
 > Task :shell-map:copyDebugJniLibsProjectAndLocalJars
-> Task :app:packageDebug
-> Task :app:createDebugApkListingFileRedirect
-> Task :app:assembleDebug
 > Task :shell-map:extractDebugAnnotations
 > Task :shell-map:extractDeepLinksForAarDebug
 > Task :shell-map:mergeDebugGeneratedProguardFiles
@@ -115,7 +112,10 @@ Unable to strip the following libraries, packaging them as they are: libmaplibre
 > Task :shell-map:syncDebugLibJars
 > Task :shell-map:bundleDebugAar
 > Task :shell-map:assembleDebug
-gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run_5-1797488172580.json
+> Task :app:packageDebug
+> Task :app:createDebugApkListingFileRedirect
+> Task :app:assembleDebug
+gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run_5-1797489756224.json
 
 [Incubating] Problems report is available at: file:///home/runner/work/plenty-find/plenty-find/android/build/reports/problems/problems-report.html
 
@@ -125,7 +125,7 @@ You can use '--warning-mode all' to show the individual deprecation warnings and
 
 For more on this, please refer to https://docs.gradle.org/9.8.2/userguide/command_line_interface.html#sec:command_line_warnings in the Gradle documentation.
 
-BUILD SUCCESSFUL in 34s
+BUILD SUCCESSFUL in 22s
 91 actionable tasks: 91 executed
 Consider enabling configuration cache to speed up this build: https://docs.gradle.org/9.8.2/userguide/configuration_cache_enabling.html
 made-up person seeded and screenshots allowed (files/rust: 2 files)
