@@ -306,6 +306,7 @@ impl Ui {
                 (l.on, l.after_ms)
             },
             online: Vec::new(),
+            privacy: Default::default(),
         }
     }
 
@@ -487,6 +488,7 @@ fn settings_tapped(win: &FindWindow, st: &mut Ui, phone: &dyn AppPhone, s: usize
                 open_colour(win, &title, key, &palette, chosen);
             }
         }
+        Tapped::Open(url) => phone.open_link(&url),
         Tapped::Nothing => {}
     }
 }
