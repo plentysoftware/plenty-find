@@ -18,9 +18,9 @@ permissions:
 env:
   # Plenty Core's screens.py with the fix for taps under the bottom bar (pricetracker-core, 5e14f0a: a row under
   # the bar is scrolled up first, so the tap reaches the row, not the tab over it) and a first open's last button
-  # named for the app, or a last step that's a form finished with its Save (screens-tool, 2f1c3c8), until they
-  # reach this app's core
-  CORE_SCREENS: 2f1c3c8f12ff7948b432ccc49e9843a37f69c29c
+  # named for the app, a last step that's a form finished with its Save, "Use <app> on this phone only", and no
+  # Scan the QR code on the camera-less emulator (screens-tool, fcc6cc2), until they reach this app's core
+  CORE_SCREENS: fcc6cc23adfb61118cf7e56f4cf6be459789a3ac
 jobs:
   build:
     runs-on: ubuntu-latest
