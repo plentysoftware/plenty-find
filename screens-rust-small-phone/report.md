@@ -125,5 +125,78 @@ None.
 - `054.png` small-phone: Settings › Location history › Keep it for a number of days, 30 days › Save (back to Location history)
   - Save: closed Keep history for, back to Location history
   - (opened Keep history for again to carry on)
-  - (came back to Keep history for, not Location history)
-  - (came back to Keep history for, not Settings)
+- `055.png` small-phone: Settings › Location history › Export my history. GPX, KML or CSV (over the page)
+  - Export my history. GPX, KML or CSV: changed the page
+- `056.png` small-phone: Settings › Places and alerts
+  - Places and alerts: opened Places and alerts
+- `057.png` small-phone: Settings › Places and alerts › Wait before telling, 2 minutes. Stops alerts when someone just drives past (over the page)
+  - Wait before telling, 2 minutes. Stops alerts when someone just drives past: opened a dialog
+- `058.png` small-phone: Settings › Places and alerts › Quiet hours, 10 pm – 6 am (over the page)
+  - Quiet hours, 10 pm – 6 am: opened a dialog
+- `059.png` small-phone: Settings › Places and alerts › Low battery alerts, 15%. Needs Plenty Connect: there's nobody to tell yet (over the page)
+  - Low battery alerts, 15%. Needs Plenty Connect: there's nobody to tell yet: opened a dialog
+- `060.png` small-phone: Settings › Places and alerts › Someone stopped sharing. Needs Plenty Connect: there's nobody to tell yet (switched)
+  - Someone stopped sharing. Needs Plenty Connect: there's nobody to tell yet: switched on, then back
+- `061.png` small-phone: Settings › Places and alerts › Someone stopped sharing (switched)
+  - Someone stopped sharing: switched on, then back
+- `062.png` small-phone: Settings › Places and alerts › Someone's phone went quiet, After 2 hours. Needs Plenty Connect: there's nobody to tell yet (over the page)
+  - Someone's phone went quiet, After 2 hours. Needs Plenty Connect: there's nobody to tell yet: opened a dialog
+- `063.png` small-phone: Settings › Places and alerts › Suggest places. Find notices where you spend time and offers to save it. Worked out on this phone (switched)
+  - Suggest places. Find notices where you spend time and offers to save it. Worked out on this phone: switched on, then back
+- `064.png` small-phone: Settings › Places and alerts › Suggest places (switched)
+  - Suggest places: switched on, then back
+  - Maps: did nothing on screen
+- `065.png` small-phone: Settings › Check-ins and help
+  - Check-ins and help: opened Check-ins and help
+- `066.png` small-phone: Settings › Check-ins and help › Check-in messages, I'm here, On my way home, Running late, Pick me up
+  - Check-in messages, I'm here, On my way home, Running late, Pick me up: opened Check-in messages
+- `067.png` small-phone: Settings › Check-ins and help › Check-in messages, I'm here, On my way home, Running late, Pick me up › Save (back to Check-ins and help)
+  - Save: closed Check-in messages, back to Check-ins and help
+  - (opened Check-in messages again to carry on)
+- `068.png` small-phone: Settings › Check-ins and help › Your number, Not added
+  - Your number, Not added: opened Your number
+- `069.png` small-phone: Settings › Check-ins and help › Your number, Not added › Save (back to Check-ins and help)
+  - Save: closed Your number, back to Check-ins and help
+  - (opened Your number again to carry on)
+- `070.png` small-phone: Settings › Check-ins and help › Ask someone to check in. Needs Plenty Connect: there's nobody to tell yet (switched)
+  - Ask someone to check in. Needs Plenty Connect: there's nobody to tell yet: switched on, then back
+- `071.png` small-phone: Settings › Check-ins and help › Ask someone to check in (switched)
+  - Ask someone to check in: switched on, then back
+- `072.png` small-phone: Settings › Check-ins and help › Help button. Needs Plenty Connect: there's nobody to tell yet (switched)
+  - Help button. Needs Plenty Connect: there's nobody to tell yet: switched (no change shown), then back
+- `073.png` small-phone: Settings › Check-ins and help › Help button (switched)
+  - Help button: switched (no change shown), then back
+- `074.png` small-phone: Settings › Check-ins and help › Hold for, 3 seconds (over the page)
+  - Hold for, 3 seconds: opened a dialog
+- `075.png` small-phone: Settings › Check-ins and help › Help goes to, Everyone who sees you (over the page)
+  - Help goes to, Everyone who sees you: opened a dialog
+- `076.png` small-phone: Settings › Check-ins and help › Live location after help, 1 h (over the page)
+  - Live location after help, 1 h: opened a dialog
+- `077.png` small-phone: Settings › Check-ins and help › Get help
+  - Get help: opened Get help
+  - Emergency number, 000: did nothing on screen
+- `078.png` small-phone: Settings › Check-ins and help › Medical notes for family, Off
+  - Medical notes for family, Off: opened Medical notes for family
+- `079.png` small-phone: Settings › Check-ins and help › Medical notes for family, Off › Save (back to Check-ins and help)
+  - Save: closed Medical notes for family, back to Check-ins and help
+  - (opened Medical notes for family again to carry on)
+- `080.png` small-phone: Settings › Notifications
+  - Notifications: opened Notifications
+  - Sharing your location, Always on: opened another app or Android's own screen
+- `081.png` small-phone: Settings › Notifications › Find isn't working properly (switched)
+  - Find isn't working properly: switched on, then back
+- `082.png` small-phone: Settings › Notifications › Arrivals and leaving (switched)
+  - Arrivals and leaving: switched on, then back
+- `083.png` small-phone: Settings › Notifications › Check-ins (switched)
+  - Check-ins: switched on, then back
+- `084.png` small-phone: Settings › Notifications › Low battery (switched)
+  - Low battery: switched (no change shown), then back
+- `085.png` small-phone: Settings › Notifications › Phone went quiet (switched)
+  - Phone went quiet: switched on, then back
+- `086.png` small-phone: Settings › Notifications › Maps for a new country (switched)
+  - Maps for a new country: switched on, then back
+- `087.png` small-phone: Settings › Notifications › Drive reports (switched)
+  - Drive reports: switched on, then back
+- `088.png` small-phone: Settings › Notifications › Someone looked at you (switched)
+  - Someone looked at you: switched (no change shown), then back
+  - Android's notification settings: opened another app or Android's own screen
