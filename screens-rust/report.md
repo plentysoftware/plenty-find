@@ -57,8 +57,73 @@ None.
   - Pause sharing, Off. For a time, or until a time: opened a dialog
 - `023.png` normal: Settings › Sharing my location › Show only my area. A 2 km circle instead of the exact spot, for up to 6 hours
   - Show only my area. A 2 km circle instead of the exact spot, for up to 6 hours: opened Show only my area
-- `024.png` normal: Settings › Sharing my location › Show only my area. A 2 km circle instead of the exact spot, for up to 6 hours › 1 km
-  - 1 km: opened Just you
-  - (came back to , not Show only my area)
-  - (came back to , not Sharing my location)
+- `024.png` normal: Settings › Sharing my location › Show only my area. A 2 km circle instead of the exact spot, for up to 6 hours › 1 km (over the page)
+  - 1 km: changed the page
+- `025.png` normal: Settings › Sharing my location › Show only my area. A 2 km circle instead of the exact spot, for up to 6 hours › 2 km (over the page)
+  - 2 km: changed the page
+- `026.png` normal: Settings › Sharing my location › Show only my area. A 2 km circle instead of the exact spot, for up to 6 hours › 5 km (over the page)
+  - 5 km: changed the page
+- `027.png` normal: Settings › Sharing my location › Show only my area. A 2 km circle instead of the exact spot, for up to 6 hours › 10 km (over the page)
+  - 10 km: changed the page
+- `028.png` normal: Settings › Sharing my location › Show only my area. A 2 km circle instead of the exact spot, for up to 6 hours › 1 h (over the page)
+  - 1 h: changed the page
+- `029.png` normal: Settings › Sharing my location › Show only my area. A 2 km circle instead of the exact spot, for up to 6 hours › 3 h (over the page)
+  - 3 h: changed the page
+- `030.png` normal: Settings › Sharing my location › Show only my area. A 2 km circle instead of the exact spot, for up to 6 hours › 6 h (over the page)
+  - 6 h: changed the page
+  - Show only my area. 10 km · 6 h: did nothing on screen
+- `031.png` normal: Settings › Sharing my location › Share for a while. Needs Plenty Connect: there's nobody to tell yet
+  - Share for a while. Needs Plenty Connect: there's nobody to tell yet: opened Share for a while
+  - When someone's watching, Every 5 sec: did nothing on screen
+- `032.png` normal: Settings › Sharing my location › When driving, Every 15 sec (over the page)
+  - When driving, Every 15 sec: opened a dialog
+- `033.png` normal: Settings › Sharing my location › When walking, Every minute or 100 m (over the page)
+  - When walking, Every minute or 100 m: opened a dialog
+  - When still, GPS off until you move: did nothing on screen
+- `034.png` normal: Settings › Sharing my location › Slow down when the battery is low, Below 15% (over the page)
+  - Slow down when the battery is low, Below 15%: opened a dialog
+- `035.png` normal: Settings › Sharing my location › Share my battery level (switched)
+  - Share my battery level: switched on, then back
+  - Battery use this week, Shows here after a few days. Measured on this phone: did nothing on screen
+  - If Android keeps stopping Find: opened another app or Android's own screen
+- `036.png` normal: Settings › Sharing my location › Show who looked at me. And let others see when you look at them (switched)
+  - Show who looked at me. And let others see when you look at them: switched on, then back
+- `037.png` normal: Settings › Sharing my location › Show who looked at me (switched)
+  - Show who looked at me: switched on, then back
+- `038.png` normal: Settings › Driving and safety
+  - Driving and safety: opened Driving and safety
+- `039.png` normal: Settings › Driving and safety › Notice drives. Starts when you're moving faster than 25 km/h (switched)
+  - Notice drives. Starts when you're moving faster than 25 km/h: switched on, then back
+- `040.png` normal: Settings › Driving and safety › Notice drives (switched)
+  - Notice drives: switched on, then back
+- `041.png` normal: Settings › Driving and safety › Show my speed on the map (switched)
+  - Show my speed on the map: switched on, then back
+- `042.png` normal: Settings › Driving and safety › Keep drive details, Same as history (over the page)
+  - Keep drive details, Same as history: opened a dialog
+- `043.png` normal: Settings › Driving and safety › Who sees my drives and reports
+  - Who sees my drives and reports: opened Who can see me
+- `044.png` normal: Settings › Driving and safety › Time to answer, 60 seconds (over the page)
+  - Time to answer, 60 seconds: opened a dialog
+- `045.png` normal: Settings › Driving and safety › Who's told, Everyone who sees you (over the page)
+  - Who's told, Everyone who sees you: opened a dialog
+- `046.png` normal: Settings › Driving and safety › Fast driving, Over 110 km/h (over the page)
+  - Fast driving, Over 110 km/h: opened a dialog
+- `047.png` normal: Settings › Driving and safety › Hard braking and fast starts (switched)
+  - Hard braking and fast starts: switched on, then back
+- `048.png` normal: Settings › Driving and safety › Phone in use while moving. Only when the screen is unlocked while you're driving (switched)
+  - Phone in use while moving. Only when the screen is unlocked while you're driving: switched on, then back
+- `049.png` normal: Settings › Driving and safety › Phone in use while moving (switched)
+  - Phone in use while moving: switched on, then back
+- `050.png` normal: Settings › Driving and safety › Weekly drive summary (switched)
+  - Weekly drive summary: switched on, then back
+- `051.png` normal: Settings › Location history
+  - Location history: opened Location history
+- `052.png` normal: Settings › Location history › Keep location history (switched)
+  - Keep location history: switched on, then back
+- `053.png` normal: Settings › Location history › Keep it for a number of days, 30 days
+  - Keep it for a number of days, 30 days: opened Keep history for
+- `054.png` normal: Settings › Location history › Keep it for a number of days, 30 days › Save
+  - Save: opened Location history
+  - (came back to Settings, not Keep history for)
+  - (came back to Just you, not Location history)
   - (came back to , not Settings)
