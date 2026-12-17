@@ -540,7 +540,8 @@ fn settings_action(win: &FindWindow, st: &mut Ui, phone: &dyn AppPhone, id: &str
         "paste" => {
             st.locked_backup = None;
             win.set_link_secret(false);
-            win.set_link_hint(SharedString::new());
+            // the box is named for screen readers (it had no label): Plenty Core's "Paste a join link"
+            win.set_link_hint(w("plenty_connect_paste").into());
             win.set_link_title(w("fd_join_connect").into());
             win.set_link_text(SharedString::new());
             win.set_link_problem(SharedString::new());
