@@ -26,7 +26,7 @@ None.
 - `011.png` large-text: Settings › Your data › Transfer between devices
   - Transfer between devices: opened Move your data
   - Save to a folder: did nothing on screen
-  - Share: opened another app or Android's own screen
+  - Share: did nothing on screen
   - Send to a device nearby: did nothing on screen
   - From a file: opened another app or Android's own screen
   - Scan another device's code: did nothing on screen
@@ -65,20 +65,21 @@ None.
   - When someone's watching, Every 5 sec: did nothing on screen
 - `024.png` large-text: Settings › Sharing my location › When driving, Every 15 sec (over the page)
   - When driving, Every 15 sec: opened a dialog
-  - When walking, Every minute or 100 m: did nothing on screen
+- `025.png` large-text: Settings › Sharing my location › When walking, Every minute or 100 m (over the page)
+  - When walking, Every minute or 100 m: opened a dialog
   - When still, GPS off until you move: did nothing on screen
   - Slow down when the battery is low, Below 15%: did nothing on screen
-- `025.png` large-text: Settings › Sharing my location › Share my battery level (switched)
+- `026.png` large-text: Settings › Sharing my location › Share my battery level (switched)
   - Share my battery level: switched on, then back
   - Battery use this week, Shows here after a few days. Measured on this phone: did nothing on screen
   - Driving and safety: did nothing on screen
-- `026.png` large-text: Settings › Location history
+- `027.png` large-text: Settings › Location history
   - Location history: opened Location history
-- `027.png` large-text: Settings › Location history › Keep location history (switched)
+- `028.png` large-text: Settings › Location history › Keep location history (switched)
   - Keep location history: switched on, then back
-- `028.png` large-text: Settings › Location history › Keep it for a number of days, 30 days
+- `029.png` large-text: Settings › Location history › Keep it for a number of days, 30 days
   - Keep it for a number of days, 30 days: opened Keep history for
-- `029.png` large-text: Settings › Location history › Keep it for a number of days, 30 days › Save (back to Location history)
+- `030.png` large-text: Settings › Location history › Keep it for a number of days, 30 days › Save (back to Location history)
   - Save: closed Keep history for, back to Location history
   - (opened Keep history for again to carry on)
   - (came back to Keep history for, not Location history)
