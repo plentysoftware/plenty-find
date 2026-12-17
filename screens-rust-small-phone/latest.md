@@ -1,9 +1,9 @@
-# screens-rust-small-phone: failure
+# screens-rust-small-phone: success
 
-- commit: 60098eebb6cc50493f25f6d48741535af322c5a0
+- commit: 2741ed3e40e2dff27ab287130cb7fb0765ea6d07
 - ref: rust
-- run: https://github.com/plentysoftware/plenty-find/actions/runs/49938017050
-- time: 2026-12-17T00:11:14Z
+- run: https://github.com/plentysoftware/plenty-find/actions/runs/49939939338
+- time: 2026-12-17T00:30:28Z
 
 ## Errors
 ```
@@ -16,18 +16,18 @@ Note: Recompile with -Xlint:deprecation for details.
 > Task :shell:bundleLibCompileToJarDebug
 > Task :shell-map:compileDebugJavaWithJavac
 > Task :shell-map:bundleLibCompileToJarDebug
-> Task :app:compressDebugAssets
 > Task :app:compileDebugKotlin NO-SOURCE
 > Task :app:compileDebugJavaWithJavac
+> Task :app:compressDebugAssets
 > Task :app:generateDebugGlobalSynthetics
 > Task :app:compressDebugJavaRes NO-SOURCE
 > Task :shell:compressDebugJavaRes NO-SOURCE
 > Task :shell-map:compressDebugJavaRes NO-SOURCE
 > Task :app:mergeDebugJavaResource
 > Task :app:desugarDebugFileDependencies
+> Task :shell-map:bundleLibRuntimeToDirDebug
 > Task :app:checkDebugDuplicateClasses
 > Task :shell:bundleLibRuntimeToDirDebug
-> Task :shell-map:bundleLibRuntimeToDirDebug
 > Task :shell:writeDebugAarMetadata
 > Task :shell-map:writeDebugAarMetadata
 > Task :app:checkDebugAarMetadata
@@ -74,30 +74,30 @@ The AGP Upgrade Assistant can remove the attribute from the AndroidManifest.xml 
 > Task :shell-map:mergeDebugNativeLibs NO-SOURCE
 > Task :shell-map:copyDebugJniLibsProjectOnly
 > Task :app:mergeDebugNativeLibs
+> Task :app:processDebugResources
 
 > Task :app:stripDebugDebugSymbols
 Unable to strip the following libraries, packaging them as they are: libmaplibre.so, libplenty_find.so. Run with --info option to learn more.
 
-> Task :app:processDebugResources
+> Task :app:dexBuilderDebug
+> Task :app:mergeProjectDexDebug
+> Task :app:mergeLibDexDebug
 > Task :app:mergeExtDexDebug
 > Task :app:validateSigningDebug
-> Task :app:mergeLibDexDebug
-> Task :app:dexBuilderDebug
 > Task :app:writeDebugAppMetadata
-> Task :app:mergeProjectDexDebug
 > Task :app:writeDebugSigningConfigVersions
 > Task :shell:stripDebugDebugSymbols NO-SOURCE
-> Task :shell:checkDebugAarMetadata
 > Task :shell:copyDebugJniLibsProjectAndLocalJars
+> Task :shell:checkDebugAarMetadata
 > Task :shell:extractDebugAnnotations
 > Task :shell:extractDeepLinksForAarDebug
 > Task :shell:mergeDebugGeneratedProguardFiles
 > Task :shell:mergeDebugConsumerProguardFiles
 > Task :shell:prepareDebugArtProfile
 > Task :shell:prepareLintJarForPublish
+> Task :shell-map:checkDebugAarMetadata
 > Task :shell:mergeDebugJavaResource
 > Task :shell-map:stripDebugDebugSymbols NO-SOURCE
-> Task :shell-map:checkDebugAarMetadata
 > Task :shell:syncDebugLibJars
 > Task :shell:bundleDebugAar
 > Task :shell:assembleDebug
@@ -108,14 +108,14 @@ Unable to strip the following libraries, packaging them as they are: libmaplibre
 > Task :shell-map:mergeDebugConsumerProguardFiles
 > Task :shell-map:prepareDebugArtProfile
 > Task :shell-map:prepareLintJarForPublish
-> Task :shell-map:mergeDebugJavaResource
 > Task :app:packageDebug
 > Task :app:createDebugApkListingFileRedirect
 > Task :app:assembleDebug
+> Task :shell-map:mergeDebugJavaResource
 > Task :shell-map:syncDebugLibJars
 > Task :shell-map:bundleDebugAar
 > Task :shell-map:assembleDebug
-gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run_5-1797466089509.json
+gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run_5-1797466808713.json
 
 [Incubating] Problems report is available at: file:///home/runner/work/plenty-find/plenty-find/android/build/reports/problems/problems-report.html
 
@@ -125,9 +125,9 @@ You can use '--warning-mode all' to show the individual deprecation warnings and
 
 For more on this, please refer to https://docs.gradle.org/9.8.2/userguide/command_line_interface.html#sec:command_line_warnings in the Gradle documentation.
 
-BUILD SUCCESSFUL in 27s
+BUILD SUCCESSFUL in 22s
 91 actionable tasks: 91 executed
 Consider enabling configuration cache to speed up this build: https://docs.gradle.org/9.8.2/userguide/configuration_cache_enabling.html
 made-up person seeded and screenshots allowed (files/rust: 2 files)
-5 screenshots, 1 problems: out/report.md
+24 screenshots, 0 problems: out/report.md
 ```
