@@ -115,15 +115,15 @@ None.
 - `049.png` sideways: Settings › Driving and safety › Phone in use while moving (switched)
   - Phone in use while moving: switched on, then back
 - `050.png` sideways: Settings › Driving and safety › Weekly drive summary (switched)
-  - Weekly drive summary: switched on, then back
+  - Weekly drive summary: switched (no change shown), then back
 - `051.png` sideways: Settings › Location history
   - Location history: opened Location history
 - `052.png` sideways: Settings › Location history › Keep location history (switched)
   - Keep location history: switched on, then back
 - `053.png` sideways: Settings › Location history › Keep it for a number of days, 30 days
   - Keep it for a number of days, 30 days: opened Keep history for
-- `054.png` sideways: Settings › Location history › Keep it for a number of days, 30 days › Save
-  - Save: opened Location history
-  - (came back to Settings, not Keep history for)
-  - (came back to Just you, not Location history)
-  - (came back to , not Settings)
+- `054.png` sideways: Settings › Location history › Keep it for a number of days, 30 days › Save (back to Location history)
+  - Save: closed Keep history for, back to Location history
+  - (opened Keep history for again to carry on)
+  - (came back to Keep history for, not Location history)
+  - (came back to Keep history for, not Settings)
