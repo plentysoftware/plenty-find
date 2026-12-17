@@ -7,4 +7,7 @@
 ## dark
 
 - `001.png` dark: first open 1
-- `002.png` dark: main screen
+- `002.png` dark: first open 2
+- `003.png` dark: first open 3
+- `004.png` dark: first open 4
+- `005.png` dark: main screen
