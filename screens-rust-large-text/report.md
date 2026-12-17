@@ -57,8 +57,63 @@ None.
   - Pause sharing, Off. For a time, or until a time: opened a dialog
 - `023.png` large-text: Settings › Sharing my location › Show only my area. A 2 km circle instead of the exact spot, for up to 6 hours
   - Show only my area. A 2 km circle instead of the exact spot, for up to 6 hours: opened Show only my area
-- `024.png` large-text: Settings › Sharing my location › Show only my area. A 2 km circle instead of the exact spot, for up to 6 hours › 1 km
-  - 1 km: opened Just you
-  - (came back to , not Show only my area)
-  - (came back to , not Sharing my location)
+  - 1 km: did nothing on screen
+  - 2 km: did nothing on screen
+  - 5 km: did nothing on screen
+  - 10 km: did nothing on screen
+  - 1 h: did nothing on screen
+  - 3 h: did nothing on screen
+- `024.png` large-text: Settings › Sharing my location › Show only my area. A 2 km circle instead of the exact spot, for up to 6 hours › 6 h (over the page)
+  - 6 h: changed the page
+- `025.png` large-text: Settings › Sharing my location › Show only my area. A 2 km circle instead of the exact spot, for up to 6 hours › Show only my area. 10 km · 6 h (over the page)
+  - Show only my area. 10 km · 6 h: changed the page
+- `026.png` large-text: Settings › Sharing my location › Share for a while. Needs Plenty Connect: there's nobody to tell yet
+  - Share for a while. Needs Plenty Connect: there's nobody to tell yet: opened Share for a while
+  - When someone's watching, Every 5 sec: did nothing on screen
+- `027.png` large-text: Settings › Sharing my location › When driving, Every 15 sec (over the page)
+  - When driving, Every 15 sec: opened a dialog
+- `028.png` large-text: Settings › Sharing my location › When walking, Every minute or 100 m (over the page)
+  - When walking, Every minute or 100 m: opened a dialog
+  - When still, GPS off until you move: did nothing on screen
+- `029.png` large-text: Settings › Sharing my location › Slow down when the battery is low, Below 15% (over the page)
+  - Slow down when the battery is low, Below 15%: opened a dialog
+- `030.png` large-text: Settings › Sharing my location › Share my battery level (switched)
+  - Share my battery level: switched on, then back
+  - Battery use this week, Shows here after a few days. Measured on this phone: did nothing on screen
+- `031.png` large-text: Settings › Driving and safety
+  - Driving and safety: opened Driving and safety
+- `032.png` large-text: Settings › Driving and safety › Notice drives. Starts when you're moving faster than 25 km/h (switched)
+  - Notice drives. Starts when you're moving faster than 25 km/h: switched on, then back
+- `033.png` large-text: Settings › Driving and safety › Notice drives (switched)
+  - Notice drives: switched on, then back
+- `034.png` large-text: Settings › Driving and safety › Show my speed on the map (switched)
+  - Show my speed on the map: switched on, then back
+- `035.png` large-text: Settings › Driving and safety › Keep drive details, Same as history (over the page)
+  - Keep drive details, Same as history: opened a dialog
+- `036.png` large-text: Settings › Driving and safety › Who sees my drives and reports
+  - Who sees my drives and reports: opened Who can see me
+- `037.png` large-text: Settings › Driving and safety › Time to answer, 60 seconds (over the page)
+  - Time to answer, 60 seconds: opened a dialog
+- `038.png` large-text: Settings › Driving and safety › Who's told, Everyone who sees you (over the page)
+  - Who's told, Everyone who sees you: opened a dialog
+- `039.png` large-text: Settings › Driving and safety › Fast driving, Over 110 km/h (over the page)
+  - Fast driving, Over 110 km/h: opened a dialog
+- `040.png` large-text: Settings › Driving and safety › Hard braking and fast starts (switched)
+  - Hard braking and fast starts: switched on, then back
+- `041.png` large-text: Settings › Driving and safety › Phone in use while moving. Only when the screen is unlocked while you're driving (switched)
+  - Phone in use while moving. Only when the screen is unlocked while you're driving: switched on, then back
+- `042.png` large-text: Settings › Driving and safety › Phone in use while moving (switched)
+  - Phone in use while moving: switched on, then back
+- `043.png` large-text: Settings › Driving and safety › Weekly drive summary (switched)
+  - Weekly drive summary: switched on, then back
+- `044.png` large-text: Settings › Location history
+  - Location history: opened Location history
+- `045.png` large-text: Settings › Location history › Keep location history (switched)
+  - Keep location history: switched on, then back
+- `046.png` large-text: Settings › Location history › Keep it for a number of days, 30 days
+  - Keep it for a number of days, 30 days: opened Keep history for
+- `047.png` large-text: Settings › Location history › Keep it for a number of days, 30 days › Save
+  - Save: opened Location history
+  - (came back to Settings, not Keep history for)
+  - (came back to Just you, not Location history)
   - (came back to , not Settings)
