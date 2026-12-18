@@ -36,74 +36,76 @@ The app's language: en-AU.
 - `016.png` large-text: Settings › Your data › Transfer between devices
   - Transfer between devices: opened Move your data
   - Save to a folder: opened another app or Android's own screen
-  - Share: opened another app or Android's own screen
+  - Share: did nothing on screen
 - `017.png` large-text: Settings › Your data › Transfer between devices › Send to a device nearby
   - Send to a device nearby: opened Send to a device nearby
   - From a file: opened another app or Android's own screen
-  - Scan another device's code: did nothing on screen
+- `018.png` large-text: Settings › Your data › Transfer between devices › Scan another device's code
+  - Scan another device's code: opened Barcode Scanner
   - What's stored: did nothing on screen
   - Backups: did nothing on screen
-- `018.png` large-text: Settings › Recycle bin
+- `019.png` large-text: Settings › Recycle bin
   - Recycle bin: opened Recycle bin
-- `019.png` large-text: Settings › Recycle bin › Use the recycle bin (switched)
+- `020.png` large-text: Settings › Recycle bin › Use the recycle bin (switched)
   - Use the recycle bin: switched on, then back
-- `020.png` large-text: Settings › Sharing my location
+- `021.png` large-text: Settings › Sharing my location
   - Sharing my location: opened Sharing my location
-- `021.png` large-text: Settings › Sharing my location › Share my location. Nothing is shared until you join Plenty Connect (switched)
+- `022.png` large-text: Settings › Sharing my location › Share my location. Nothing is shared until you join Plenty Connect (switched)
   - Share my location. Nothing is shared until you join Plenty Connect: switched on, then back
-- `022.png` large-text: Settings › Sharing my location › Share my location (switched)
+- `023.png` large-text: Settings › Sharing my location › Share my location (switched)
   - Share my location: switched on, then back
-- `023.png` large-text: Settings › Sharing my location › Who can see me
+- `024.png` large-text: Settings › Sharing my location › Who can see me
   - Who can see me: opened Who can see me
-- `024.png` large-text: Settings › Sharing my location › Who can see me › New people in Family see me. Anyone who joins later starts with everything (switched)
+- `025.png` large-text: Settings › Sharing my location › Who can see me › New people in Family see me. Anyone who joins later starts with everything (switched)
   - New people in Family see me. Anyone who joins later starts with everything: switched (no change shown), then back
-- `025.png` large-text: Settings › Sharing my location › Who can see me › New people in Family see me (switched)
+- `026.png` large-text: Settings › Sharing my location › Who can see me › New people in Family see me (switched)
   - New people in Family see me: switched (no change shown), then back
-- `026.png` large-text: Settings › Sharing my location › Pause sharing, Off. For a time, or until a time (over the page)
+- `027.png` large-text: Settings › Sharing my location › Pause sharing, Off. For a time, or until a time (over the page)
   - Pause sharing, Off. For a time, or until a time: opened a dialog
-- `027.png` large-text: Settings › Sharing my location › Show only my area. A 2 km circle instead of the exact spot, for up to 6 hours
+- `028.png` large-text: Settings › Sharing my location › Show only my area. A 2 km circle instead of the exact spot, for up to 6 hours
   - Show only my area. A 2 km circle instead of the exact spot, for up to 6 hours: opened Show only my area
-- `028.png` large-text: Settings › Sharing my location › Show only my area. A 2 km circle instead of the exact spot, for up to 6 hours › 1 km (switched)
+- `029.png` large-text: Settings › Sharing my location › Show only my area. A 2 km circle instead of the exact spot, for up to 6 hours › 1 km (switched)
   - 1 km: switched on, then back
-- `029.png` large-text: Settings › Sharing my location › Show only my area. A 2 km circle instead of the exact spot, for up to 6 hours › 2 km (switched)
+- `030.png` large-text: Settings › Sharing my location › Show only my area. A 2 km circle instead of the exact spot, for up to 6 hours › 2 km (switched)
   - 2 km: switched (no change shown), then back
-- `030.png` large-text: Settings › Sharing my location › Show only my area. A 2 km circle instead of the exact spot, for up to 6 hours › 5 km (switched)
+- `031.png` large-text: Settings › Sharing my location › Show only my area. A 2 km circle instead of the exact spot, for up to 6 hours › 5 km (switched)
   - 5 km: switched on, then back
-- `031.png` large-text: Settings › Sharing my location › Show only my area. A 2 km circle instead of the exact spot, for up to 6 hours › 10 km (switched)
+- `032.png` large-text: Settings › Sharing my location › Show only my area. A 2 km circle instead of the exact spot, for up to 6 hours › 10 km (switched)
   - 10 km: switched on, then back
-- `032.png` large-text: Settings › Sharing my location › Show only my area. A 2 km circle instead of the exact spot, for up to 6 hours › 1 h (switched)
+- `033.png` large-text: Settings › Sharing my location › Show only my area. A 2 km circle instead of the exact spot, for up to 6 hours › 1 h (switched)
   - 1 h: switched on, then back
-- `033.png` large-text: Settings › Sharing my location › Show only my area. A 2 km circle instead of the exact spot, for up to 6 hours › 3 h (switched)
+- `034.png` large-text: Settings › Sharing my location › Show only my area. A 2 km circle instead of the exact spot, for up to 6 hours › 3 h (switched)
   - 3 h: switched (no change shown), then back
-- `034.png` large-text: Settings › Sharing my location › Show only my area. A 2 km circle instead of the exact spot, for up to 6 hours › 6 h (switched)
+- `035.png` large-text: Settings › Sharing my location › Show only my area. A 2 km circle instead of the exact spot, for up to 6 hours › 6 h (switched)
   - 6 h: switched on, then back
-- `035.png` large-text: Settings › Sharing my location › Show only my area. A 2 km circle instead of the exact spot, for up to 6 hours › Show only my area · 2 km for 3 h (over the page)
+- `036.png` large-text: Settings › Sharing my location › Show only my area. A 2 km circle instead of the exact spot, for up to 6 hours › Show only my area · 2 km for 3 h (over the page)
   - Show only my area · 2 km for 3 h: changed the page
-- `036.png` large-text: Settings › Sharing my location › Share for a while. Needs Plenty Connect: there's nobody to tell yet
+- `037.png` large-text: Settings › Sharing my location › Share for a while. Needs Plenty Connect: there's nobody to tell yet
   - Share for a while. Needs Plenty Connect: there's nobody to tell yet: opened Share for a while
-- `037.png` large-text: Settings › Sharing my location › When driving, Every 15 sec (over the page)
+- `038.png` large-text: Settings › Sharing my location › When driving, Every 15 sec (over the page)
   - When driving, Every 15 sec: opened a dialog
-- `038.png` large-text: Settings › Sharing my location › When walking, Every minute or 100 m (over the page)
+- `039.png` large-text: Settings › Sharing my location › When walking, Every minute or 100 m (over the page)
   - When walking, Every minute or 100 m: opened a dialog
-- `039.png` large-text: Settings › Sharing my location › Slow down when the battery is low, Below 15% (over the page)
+- `040.png` large-text: Settings › Sharing my location › Slow down when the battery is low, Below 15% (over the page)
   - Slow down when the battery is low, Below 15%: opened a dialog
-- `040.png` large-text: Settings › Sharing my location › Share my battery level (switched)
+- `041.png` large-text: Settings › Sharing my location › Share my battery level (switched)
   - Share my battery level: switched on, then back
   - If Android keeps stopping Find: opened another app or Android's own screen
-- `041.png` large-text: Settings › Sharing my location › Show who looked at me. And let others see when you look at them (switched)
-  - Show who looked at me. And let others see when you look at them: switched on, then back
-- `042.png` large-text: Settings › Sharing my location › Show who looked at me (switched)
-  - Show who looked at me: switched on, then back
+- `042.png` large-text: Settings › Sharing my location › Show who looked at me. And let others see when you look at them (switched)
+  - Show who looked at me. And let others see when you look at them: switched (no change shown), then back
+- `043.png` large-text: Settings › Sharing my location › Show who looked at me (switched)
+  - Show who looked at me: switched (no change shown), then back
   - Driving and safety: did nothing on screen
-- `043.png` large-text: Settings › Location history
+- `044.png` large-text: Settings › Location history
   - Location history: opened Location history
-- `044.png` large-text: Settings › Location history › Keep location history (switched)
+- `045.png` large-text: Settings › Location history › Keep location history (switched)
   - Keep location history: switched on, then back
-- `045.png` large-text: Settings › Location history › Keep it for a number of days, 30 days
+- `046.png` large-text: Settings › Location history › Keep it for a number of days, 30 days
   - Keep it for a number of days, 30 days: opened Keep history for
-- `046.png` large-text: Settings › Location history › Keep it for a number of days, 30 days › Save (back to Location history)
+- `047.png` large-text: Settings › Location history › Keep it for a number of days, 30 days › Save (back to Location history)
   - Save: closed Keep history for, back to Location history
   - (opened Keep history for again to carry on)
-- `047.png` large-text: Settings › Location history › Export my history. GPX, KML or CSV (over the page)
-  - Export my history. GPX, KML or CSV: changed the page
+- `048.png` large-text: Settings › Location history › Export my history. GPX, KML or CSV (over the page)
+  - Export my history. GPX, KML or CSV: opened a dialog
+  - (came back to , not Location history)
   - (came back to , not Settings)
