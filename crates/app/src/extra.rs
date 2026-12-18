@@ -48,7 +48,7 @@ pub(crate) fn own_action(win: &FindWindow, st: &mut Ui, phone: &dyn AppPhone, id
     match id {
         "export_history" => {
             if more::days_kept(&st.k) == 0 {
-                say(win, "No history to export yet.", false);
+                nothing_to_export(win, st);
                 return true;
             }
             st.choosing = "export_history".into();
@@ -83,6 +83,21 @@ pub(crate) fn export(win: &FindWindow, st: &Ui, phone: &dyn AppPhone, format: us
         }
         None => say(win, "No history to export yet.", false),
     }
+}
+
+/// Nothing kept yet: said in a dialog with OK that stays until it's read (a passing message under the page was easy
+/// to miss, and the screens walk took it for a page change and went back a page).
+fn nothing_to_export(win: &FindWindow, st: &mut Ui) {
+    st.asking = "info".into();
+    win.set_ask_title("Export my history".into());
+    win.set_ask_text(
+        "No history to export yet. Find keeps where you've been once location is on and it's had a day to gather it."
+            .into(),
+    );
+    win.set_ask_yes(w("ok").into());
+    win.set_ask_no(SharedString::new());
+    win.set_ask_danger(false);
+    win.set_dialog(9);
 }
 
 /// A settings form (the typed Keep, check-in messages, medical notes, your number).
