@@ -164,6 +164,9 @@ fn show_strip(win: &FindWindow, st: &Ui, phone: &dyn AppPhone) -> Vec<Need> {
 /// The tab on screen.
 pub(crate) fn show_tab(win: &FindWindow, st: &mut Ui, phone: &dyn AppPhone) {
     people(st, phone);
+    if st.side.is_some() && win.get_tab() != tab::MAP {
+        show_side(win, st, phone);
+    }
     let missing = show_strip(win, st, phone);
     let t = win.get_tab();
     win.set_pills(strings(Vec::new()));
@@ -502,12 +505,61 @@ pub(crate) fn open_person(win: &FindWindow, st: &mut Ui, phone: &dyn AppPhone, i
     if !p.me {
         phone.watch(id);
     }
-    open_page(
+    open_page_or_side(
         win,
         st,
         phone,
         PageKind::Person(p.id.clone(), p.name.clone()),
     );
+}
+
+/// A person or a place: beside the list on a wide screen (Plenty Core 0.33.0's two columns), else its own page.
+pub(crate) fn open_page_or_side(
+    win: &FindWindow,
+    st: &mut Ui,
+    phone: &dyn AppPhone,
+    kind: PageKind,
+) {
+    if win.get_screen() == screen::TABS && win.get_tab() != tab::MAP && win.get_people_wide() {
+        st.side = Some(kind);
+        show_side(win, st, phone);
+    } else {
+        open_page(win, st, phone, kind);
+    }
+}
+
+/// The person or place beside the list: drawn as its page would be, into the side's own rows.
+pub(crate) fn show_side(win: &FindWindow, st: &mut Ui, phone: &dyn AppPhone) {
+    win.set_side_empty(
+        w(if win.get_tab() == tab::PEOPLE {
+            "fd_side_person"
+        } else {
+            "fd_side_place"
+        })
+        .into(),
+    );
+    let Some(kind) = st.side.clone() else {
+        win.set_side_open(false);
+        return;
+    };
+    let was = std::mem::replace(&mut st.page, kind);
+    show_page(win, st, phone);
+    st.page = was;
+    win.set_side_title(win.get_pg_title());
+    win.set_side_subtitle(win.get_pg_subtitle());
+    win.set_side_items(win.get_pg_items());
+    win.set_side_open(true);
+}
+
+/// A row beside the list: what it does on its own page (a day, drives, Change this place…).
+pub(crate) fn side_tapped(win: &FindWindow, st: &mut Ui, phone: &dyn AppPhone, id: &str) {
+    let Some(kind) = st.side.clone() else { return };
+    let was = std::mem::replace(&mut st.page, kind);
+    page_tapped(win, st, phone, id);
+    if win.get_screen() == screen::TABS {
+        st.page = was;
+        show_side(win, st, phone);
+    }
 }
 
 /// Opens a page.
@@ -1100,7 +1152,7 @@ pub(crate) fn item_tapped(win: &FindWindow, st: &mut Ui, phone: &dyn AppPhone, i
         // a place opens its own page (Change, Delete); a tap went straight to "Delete it?" before (the phone check)
         p if p.starts_with("place:") => {
             let pid = p.trim_start_matches("place:").to_string();
-            open_page(win, st, phone, PageKind::Place(pid));
+            open_page_or_side(win, st, phone, PageKind::Place(pid));
         }
         _ => {}
     }
@@ -1183,6 +1235,8 @@ pub(crate) fn asked(win: &FindWindow, st: &mut Ui, phone: &dyn AppPhone, yes: bo
                 st.undo = Some(id);
                 say(win, "Deleted", true);
             }
+            st.side = None;
+            win.set_side_open(false);
             if matches!(st.page, PageKind::Place(_)) {
                 st.page = PageKind::None;
                 st.back_to.clear();

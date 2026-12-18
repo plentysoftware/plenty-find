@@ -55,12 +55,7 @@ pub(crate) fn connect_page(st: &Ui, phone: &dyn AppPhone) -> Page {
         stays_here: Vec::new(),
         welcome_back: None,
     });
-    // joining is by pasting the link (Find's own dialog)
-    for s in &mut p.sections {
-        s.rows
-            .retain(|r| !matches!(r, Row::Action { id: "scan", .. }));
-    }
-    p.sections.retain(|s| !s.rows.is_empty());
+    // its Join Plenty Connect row opens Plenty Core's one flow (Tapped::Join)
     p.sections.push(Section {
         label: Some(w("fd_what_sends")),
         rows: vec![

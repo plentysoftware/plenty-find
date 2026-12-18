@@ -445,6 +445,18 @@ fn notifications(k: &Kept) -> Page {
         };
         rows.push(r);
     }
+    // On the lock screen (Plenty Core 0.33.0's lock-screen words): who's where stays off a locked phone if wanted
+    rows.push(make::choice(
+        "On the lock screen",
+        Some("A locked phone can show everything, only \"Something to see in Find\", or nothing from Find."),
+        "notify.lock_screen",
+        texts(&[
+            ("everything", "Everything"),
+            ("words", "Find's words only"),
+            ("nothing", "Nothing"),
+        ]),
+        Value::Text(k.text("notify.lock_screen")),
+    ));
     rows.push(make::action(
         "Android's notification settings",
         None,

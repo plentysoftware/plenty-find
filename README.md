@@ -32,28 +32,28 @@
 </p>
 
 
-Plenty Find shows where your family is on a live map, tells you when they arrive and leave, and lets you look back over the day. Your location goes only to your household's own Plenty Connect server, and each person chooses who sees what. No ads, no tracking, no account. New in the family (0.1.0, beta).
+Plenty Find shows where your family is on a live map, tells you when they arrive and leave, and lets you look back over the day. Your location goes only to your household's own Plenty Connect server, and each person chooses who sees what. No ads, no tracking, no account. Version 0.22.0 (beta), on Plenty Core 0.33.0, as every Plenty app.
 
-> **Beta.** Plenty Find is in beta (versions 0.x; the badge above shows the newest). Expect the odd rough edge, and back up anything important. Releases are marked "(beta)". The first release, 0.1.0, passed its automated tests and screen checks but hasn't been tried on a real phone yet; that check is happening now, and fixes follow in 0.1.x.
+> **Beta.** Plenty Find is in beta (versions 0.x; the badge above shows the newest). Expect the odd rough edge, and back up anything important. Releases are marked "(beta)".
 
 ## What it does
 
 - **Three tabs**: Map, People and Places, in a coloured bar at the bottom.
 - **Map**: Everyone in your household on one map, with their circles, a panel you pull up for the list, and **Switch to** another group from the title. Live every few seconds while someone watches a pin; otherwise it follows how you move (GPS off while you're still), so the battery lasts.
-- **People**: Each person's day of history, their drives, Call and Message (your phone's own dial and messages screens; Find never calls or sends by itself).
-- **Places**: Home, school, work, with alerts when someone arrives or leaves, isn't there by a time, their phone goes quiet, or its battery runs low. Add a place by moving the map under the pin.
+- **People**: Each person's day of history, their drives, Call and Message (your phone's own dial and messages screens; Find never calls or sends by itself), and their own photo when they set one. On a tablet or a phone held sideways, a person shows beside the list.
+- **Places**: Home, school, work, with alerts when someone arrives or leaves, isn't there by a time, their phone goes quiet, or its battery runs low. Add a place by moving the map under the pin; tap one to change or delete it.
 - **Drives**: Top speed, fast driving, hard braking, fast starts and phone use, and the week's drives.
 - **Who sees what**: Each person chooses who in the household sees them, **Show only my area** for a while, and **Pause sharing** (also a tile).
 - **Check in and get help**: Check in with a message, **Get help** by holding a button, and **Are you OK?** after what looks like a crash: it rings through Do Not Disturb and tells your family if you don't answer. It never calls emergency services by itself, and it can miss a crash or mistake a bump for one.
 - **Share for a while**: A link and QR code that show your first name and where you are, for 1 hour, 4 hours or a day.
 - **History**: Kept 30 days to start (or 60, 90, 365, your own number of days, or until you delete it), and **Export my history** as GPX, KML or CSV.
-- **Maps**: From your own server (it gets your country's map once and keeps it up to date), or OpenFreeMap until it has one. The country you're in is worked out on the phone.
+- **Maps**: From your own server (it gets your country's map once and keeps it up to date), or OpenFreeMap until it has one, and a country kept on the phone for no signal (it carries on where it stopped). The country you're in is worked out on the phone.
 - **Quick to reach**: Family, Person and Check in widgets, the Pause sharing tile, and shortcuts.
-- **Plenty Connect**: Find shares through your household's own server (Plenty Connect 0.34.0 or newer), over an encrypted link. Scan its QR code once and every Plenty app on the phone can join; an app installed later says Welcome back and joins with a tap.
+- **Plenty Connect**: Find shares through your household's own server (Plenty Connect 0.34.0 or newer), over an encrypted link. Join Plenty Connect uses the Plenty Connect already on the phone when there is one; otherwise scan its QR code or paste a join link.
 - **Your data**: a backup a day (the last 7 kept, carrying the recycle bin too), bring a backup back in, choose what to export or import, or move everything to a new phone.
 - **Make it yours** and **Accessibility**: its own colours or the Plenty Apps family colours, any colour from a wheel, corners, spacing, date format, light, dark or true black, text size, contrast and more.
 - **Privacy and security**: App lock (fingerprint, PIN or pattern) and Hide from screenshots.
-- **Send feedback**: email Plenty Software (no account needed) or report it on GitHub; the app and phone details go in only if you tick them.
+- **Help and Send feedback**: questions answered in the app, and feedback by email (no account needed) or on GitHub; the app and phone details go in only if you tick them.
 
 ## Install
 
