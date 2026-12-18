@@ -1,5 +1,68 @@
 # Plenty Find: status
 
+## 0.22.0 ready (18 Dec 2026, the alignment round): on Plenty Core 0.32.0, not released (the main session releases)
+- **Version** 0.22.0, VERSION_CODE 2 (APKs 21, 22, 23). Submodule at Core `origin/main` 43bf3ad (0.32.0's content; the
+  `v0.32.0` tag is the same code). Release note `.github/release-note.md` written for Declan's users.
+- **Core 0.32.0 moves:** `Tapped::Move` answered in `more_pages::moved` (Save to a folder through `save_file`, Share,
+  Send to a device nearby with `plenty_backup::lan::send` and its code on a page, From a file, Scan another device's
+  code with `lan::receive`, What's stored from `plenty_ui::transfer::whats_stored` with places, groups, days of
+  history, drives and the bin); `sync_restoring` with `StoreRestore` and `Engine::ready_to_push` in `sync::round`;
+  `crates/logic/src/rekey.rs` gone (Plenty Core's `plenty_store::rekey`); the restore no longer sets the household
+  share again (Core's `bin.json` carries it; `Kept::put_back` keeps a binned thing household-shared for a backup
+  made before 0.32.0); AppInfo already sent `group` and `install`; Slint from `tools/slint.sh` in Build, Release and
+  Screens, `crates/app/Cargo.toml` names `../../../slint`; licence GPL-3.0-only (already); Screens job given 150 min.
+- **Phone findings fixed** (click-through 1.2.0 §2): Centre on me no longer covered (the floating Check in is gone;
+  Check in stays in the header); a place opens its own page with **Change this place** (the Add a place form, filled,
+  the map at the place) and **Delete this place** (was straight to "Delete it?"); a form's problem shows at the top and
+  as a message (Save with no name looked dead); the first steps read "Step 1 of 2 / 2 of 2" without a server, with
+  words for using Find alone; People no longer shows "not connected" twice; Map style picks the look in one dialog
+  (it opened Settings › Maps); Check in without a server offers Join instead of live-looking message buttons;
+  "Travelled 0 km" (was -0); Add a place's Kind, Size and Whose are rows that open their choices (the form fit under
+  Save); Show only my area's sizes and times are chips that say which is picked (also to TalkBack), its go button says
+  the size and time; Share my location says nothing is shared until joining; Pause sharing is in the Map's More; the
+  map opens on the whole country (or the world) without a fix instead of Canberra at street level.
+- **Alignment findings fixed** (part 3 §7): the Map tab's title is "Map" (who's shown leads the line under it); rows
+  that only showed a value (When still, When someone's watching, Battery use this week, Emergency number, the server's
+  countries) are notes, not dead buttons; If Android keeps stopping Find opens Android's page for Find when the
+  battery setting is already right; **the test build's Try Are you OK?** (Settings › Driving and safety, only in
+  `org.plentysoftware.find.debug`) rings as after a crash with the countdown; Settings › Maps' "Show nothing" is
+  honoured (OpenFreeMap was always used); the **No GPS strip** is built (the sharing service says how long Find has
+  wanted a fix without one).
+- **Runs:** see "0.22.0 runs" below.
+- **Left, and why:**
+  - Join Plenty Connect's QR scan and "use the Plenty Connect on this phone" (findings 14): Core 0.33.0's one Join
+    flow (PR #15), per the brief; done when the main session says it merged.
+  - A Household check (part 3 §0.2): its walk joins through the app's own join link and Join button, which is the
+    join code Core 0.33.0 replaces; written with that flow.
+  - The red "Find isn't working properly" strip on a fresh phone (finding 5) is the design's (Pic 12), kept; the
+    duplicate People banner is gone.
+  - Large text's "You · Waiting" card under the bottom bar (part 3 §7.5) and the walk ending early: checked in the
+    next Screens and on the Pixel.
+
+### Feature parity (0.22.0)
+Find is new (no Kotlin app): parity is the outline 1.0.0 (§4 screens, §3 engine), the README, the F-Droid
+description and everything decided since (this STATUS, the family review answers, Standard 3.3.0).
+- [x] Map: household on one map, circles, three-stop panel, Switch to from the title, live while watched
+- [x] People: a person, a day of history, drives and the weekly report, a drive, Call and Message (dial/messages only)
+- [x] Places: add (pin = map's middle), **change and delete (0.22.0)**, arrive/leave, not here by, phone quiet, low battery, suggestions
+- [x] Drives: top speed, fast driving, hard braking, fast starts, phone use, I was a passenger
+- [x] Who sees what per person and kind, Show only my area, Pause sharing (People, Settings, More, the tile)
+- [x] Check in (and its messages editor), Get help (hold), Help sent, Are you OK? (ring, plain screen, countdown), the family crash alert
+- [x] Share for a while (1 h, 4 h, a day): link, QR code, Share
+- [x] History: keep 30/60/90/365/typed/until deleted, Delete history, Export my history (GPX, KML, CSV), OwnTracks/GPX/KML/CSV in
+- [x] Maps: the server's country map with the map token, OpenFreeMap fallback (and **Show nothing honoured, 0.22.0**), the travelling panel, the country worked out on the phone
+- [x] Strips: Fix Find (health), offline, **No GPS (0.22.0)**, not connected
+- [x] First open, Use Plenty Connect, the steps, Not connected
+- [x] Widgets (Family, Person, Check in), the Pause sharing tile, shortcuts (check in, help, pause)
+- [x] Plenty Connect join (paste), Sync every, Leave, What this app sends; Other ways to sync (pairing)
+- [x] Your data: backups a day (7 kept, with the bin), Back up now, a folder, bring a backup back in (locked too); **Transfer between devices and What's stored (0.22.0)**
+- [x] Make it yours, Accessibility, Format, Privacy and security (App lock, Hide from screenshots), Help, Send feedback, About
+- [ ] Street names (`maps-where`): needs a Plenty Connect server feature (an address lookup on the household server, so no position goes elsewhere); for Plenty Connect 0.35.0 or later, not the app.
+- [ ] Keeping a country's map on the phone (`maps.copies`): needs Plenty Core's resumable download of the server's PMTiles (a country is hundreds of MB), shared with Refuel: a Core item.
+- [ ] Setting your own photo in Find and photos on the pins: Plenty Core's client has no call for the server's `people-photos` yet, and the pins have no picture form: a Core item (Find and Plenty Connect's web page).
+- [ ] Press power 5 times for help: decided (card) to show only if the Pixel test shows Android lets it work; untested until the phone round.
+- [ ] A live map on the share-for-a-while page: decided 17 Dec (the server's strict CSP; needs MapLibre GL JS served by Plenty Connect): a Plenty Connect item.
+
 ## Where it's at (17 Dec 2026): part A done, all three checks green (see the second session); first session below
 - **0.1.0 (beta) released (17 Dec, evening)** without the phone click-check, at Declan's word, on Plenty Core 0.31.2 (submodule at `v0.31.2`, 67ab370): `main` 7e3e1a2 (pushed as that exact commit; `main` was made then), tag `v0.1.0`, https://github.com/plentysoftware/plenty-find/releases/tag/v0.1.0 (Release 50055762570, started by hand on `main` because a new branch's push doesn't meet release.yml's `gradle.properties` path filter; its tell-fdroid job green). Build and Screens green on that commit on `rust` (50046757122, 50046757196) and on `main` (50055728008, 50055728092). Three APKs (arm64 13, armv7 11, x86_64 12; version code 1 as set), each signed with the family key 1a5e1a45…45d83b (checked with apksigner). New for the release: `.github/release-note.md`, the family README (from Health's, the shared Help), `docs/icon.svg` ("Ping") and the download badges. The default branch is now `main`, as News. F-Droid's listing and the website page are another helper's job. Needs Plenty Connect 0.34.0 or newer to share.
 - **On Plenty Core 0.31.1 (17 Dec):** the `plenty-core` submodule is at the released `v0.31.1` (488bed2; a text box opens the keyboard only on a tap), not this app's own Core branch; 0.30.0's changes are in (Help's Plenty Software row answered with `Tapped::Open`, privacy and export at their defaults, Slint's private keyboard patch after the download); the Screens check uses the submodule's own `tools/screens.py` (it carries on after a form's Save) instead of the `screens-tool` branch's. Gradle gets 4 GB on GitHub on the command line (with `-p android` it never read the repo's `gradle.properties`, so packaging ran on the 512 MB default and sometimes ran out). The bin in backups is Plenty Core's `plenty_store::binfile` (`bin.json`, each with its deletion day, shared with the household as before); a backup made before still brings its bin back (tests). `rust` 9888077: Build 50003490530 and Screens 50003490475 green. The walk now goes past Keep history for's Save to the end of Settings (88 pictures on the phone, was 54).
