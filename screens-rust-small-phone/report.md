@@ -4,199 +4,302 @@
 
 None.
 
+The app's language: en-AU.
+
 ## small-phone
 
 - `001.png` small-phone: first open 1
 - `002.png` small-phone: first open 2
 - `003.png` small-phone: first open 3
 - `004.png` small-phone: first open 4
-- `005.png` small-phone: main screen
-- `006.png` small-phone: Settings
-- `007.png` small-phone: Settings › Plenty Connect
+- `005.png` small-phone: first open 5
+- `006.png` small-phone: main screen
+- `007.png` small-phone: the People tab
+  - People tab: pictured
+- `008.png` small-phone: the Places tab
+  - Places tab: pictured
+- `009.png` small-phone: Settings
+- `010.png` small-phone: Settings › Plenty Connect
   - Plenty Connect: opened Plenty Connect
-- `008.png` small-phone: Settings › Plenty Connect › Paste a join link (over the page)
+- `011.png` small-phone: Settings › Plenty Connect › Paste a join link (over the page)
   - Paste a join link: opened a dialog
-- `009.png` small-phone: Settings › Other ways to sync
+- `012.png` small-phone: Settings › Other ways to sync
   - Other ways to sync: opened Other ways to sync
-  - Sync with another device, Off: did nothing on screen
-- `010.png` small-phone: Settings › Your data
+- `013.png` small-phone: Settings › Other ways to sync › Sync with another device, Off
+  - Sync with another device, Off: opened Sync with another device
+- `014.png` small-phone: Settings › Other ways to sync › Sync with another device, Off › Pair a device
+  - Pair a device: opened Pair a device
+- `015.png` small-phone: Settings › Your data
   - Your data: opened Your data
   - Choose what to export: opened another app or Android's own screen
   - Choose what to import: opened another app or Android's own screen
-- `011.png` small-phone: Settings › Your data › Transfer between devices
+- `016.png` small-phone: Settings › Your data › Transfer between devices
   - Transfer between devices: opened Move your data
-  - Save to a folder: did nothing on screen
+  - Save to a folder: opened another app or Android's own screen
   - Share: opened another app or Android's own screen
-  - Send to a device nearby: did nothing on screen
+- `017.png` small-phone: Settings › Your data › Transfer between devices › Send to a device nearby
+  - Send to a device nearby: opened Send to a device nearby
   - From a file: opened another app or Android's own screen
-  - Scan another device's code: did nothing on screen
-  - What's stored: did nothing on screen
-- `012.png` small-phone: Settings › Backups
+- `018.png` small-phone: Settings › Your data › Transfer between devices › Scan another device's code
+  - Scan another device's code: opened Barcode Scanner
+- `019.png` small-phone: Settings › Your data › What's stored (over the page)
+  - What's stored: opened a dialog
+- `020.png` small-phone: Settings › Backups
   - Backups: opened Backups
   - Backup folder, Not chosen: opened another app or Android's own screen
-- `013.png` small-phone: Settings › Backups › Back up now, 4 minutes ago (over the page)
-  - Back up now, 4 minutes ago: changed the page
-- `014.png` small-phone: Settings › Backups › Back up now, just now (over the page)
+- `021.png` small-phone: Settings › Backups › Back up now, 8 minutes ago (over the page)
+  - Back up now, 8 minutes ago: changed the page
+- `022.png` small-phone: Settings › Backups › Back up now, just now (over the page)
   - Back up now, just now: changed the page
   - Bring a backup back in: opened another app or Android's own screen
-- `015.png` small-phone: Settings › Recycle bin
+- `023.png` small-phone: Settings › Recycle bin
   - Recycle bin: opened Recycle bin
-- `016.png` small-phone: Settings › Recycle bin › Use the recycle bin (switched)
+- `024.png` small-phone: Settings › Recycle bin › Use the recycle bin (switched)
   - Use the recycle bin: switched on, then back
-- `017.png` small-phone: Settings › Sharing my location
+- `025.png` small-phone: Settings › Sharing my location
   - Sharing my location: opened Sharing my location
-- `018.png` small-phone: Settings › Sharing my location › Share my location (switched)
+- `026.png` small-phone: Settings › Sharing my location › Share my location. Nothing is shared until you join Plenty Connect (switched)
+  - Share my location. Nothing is shared until you join Plenty Connect: switched on, then back
+- `027.png` small-phone: Settings › Sharing my location › Share my location (switched)
   - Share my location: switched on, then back
-- `019.png` small-phone: Settings › Sharing my location › Who can see me
+- `028.png` small-phone: Settings › Sharing my location › Who can see me
   - Who can see me: opened Who can see me
-- `020.png` small-phone: Settings › Sharing my location › Who can see me › New people in Family see me. Anyone who joins later starts with everything (switched)
+- `029.png` small-phone: Settings › Sharing my location › Who can see me › New people in Family see me. Anyone who joins later starts with everything (switched)
   - New people in Family see me. Anyone who joins later starts with everything: switched (no change shown), then back
-- `021.png` small-phone: Settings › Sharing my location › Who can see me › New people in Family see me (switched)
+- `030.png` small-phone: Settings › Sharing my location › Who can see me › New people in Family see me (switched)
   - New people in Family see me: switched (no change shown), then back
-- `022.png` small-phone: Settings › Sharing my location › Pause sharing, Off. For a time, or until a time (over the page)
+- `031.png` small-phone: Settings › Sharing my location › Pause sharing, Off. For a time, or until a time (over the page)
   - Pause sharing, Off. For a time, or until a time: opened a dialog
-- `023.png` small-phone: Settings › Sharing my location › Show only my area. A 2 km circle instead of the exact spot, for up to 6 hours
+- `032.png` small-phone: Settings › Sharing my location › Show only my area. A 2 km circle instead of the exact spot, for up to 6 hours
   - Show only my area. A 2 km circle instead of the exact spot, for up to 6 hours: opened Show only my area
-- `024.png` small-phone: Settings › Sharing my location › Show only my area. A 2 km circle instead of the exact spot, for up to 6 hours › 1 km (over the page)
-  - 1 km: changed the page
-- `025.png` small-phone: Settings › Sharing my location › Show only my area. A 2 km circle instead of the exact spot, for up to 6 hours › 2 km (over the page)
-  - 2 km: changed the page
-- `026.png` small-phone: Settings › Sharing my location › Show only my area. A 2 km circle instead of the exact spot, for up to 6 hours › 5 km (over the page)
-  - 5 km: changed the page
-- `027.png` small-phone: Settings › Sharing my location › Show only my area. A 2 km circle instead of the exact spot, for up to 6 hours › 10 km (over the page)
-  - 10 km: changed the page
-- `028.png` small-phone: Settings › Sharing my location › Show only my area. A 2 km circle instead of the exact spot, for up to 6 hours › 1 h (over the page)
-  - 1 h: changed the page
-- `029.png` small-phone: Settings › Sharing my location › Show only my area. A 2 km circle instead of the exact spot, for up to 6 hours › 3 h (over the page)
-  - 3 h: changed the page
-- `030.png` small-phone: Settings › Sharing my location › Show only my area. A 2 km circle instead of the exact spot, for up to 6 hours › 6 h (over the page)
-  - 6 h: changed the page
-  - Show only my area. 10 km · 6 h: did nothing on screen
-- `031.png` small-phone: Settings › Sharing my location › Share for a while. Needs Plenty Connect: there's nobody to tell yet
+- `033.png` small-phone: Settings › Sharing my location › Show only my area. A 2 km circle instead of the exact spot, for up to 6 hours › 1 km (switched)
+  - 1 km: switched on, then back
+- `034.png` small-phone: Settings › Sharing my location › Show only my area. A 2 km circle instead of the exact spot, for up to 6 hours › 2 km (switched)
+  - 2 km: switched (no change shown), then back
+- `035.png` small-phone: Settings › Sharing my location › Show only my area. A 2 km circle instead of the exact spot, for up to 6 hours › 5 km (switched)
+  - 5 km: switched on, then back
+- `036.png` small-phone: Settings › Sharing my location › Show only my area. A 2 km circle instead of the exact spot, for up to 6 hours › 10 km (switched)
+  - 10 km: switched on, then back
+- `037.png` small-phone: Settings › Sharing my location › Show only my area. A 2 km circle instead of the exact spot, for up to 6 hours › 1 h (switched)
+  - 1 h: switched on, then back
+- `038.png` small-phone: Settings › Sharing my location › Show only my area. A 2 km circle instead of the exact spot, for up to 6 hours › 3 h (switched)
+  - 3 h: switched (no change shown), then back
+- `039.png` small-phone: Settings › Sharing my location › Show only my area. A 2 km circle instead of the exact spot, for up to 6 hours › 6 h (switched)
+  - 6 h: switched on, then back
+  - Show only my area · 2 km for 3 h: did nothing on screen
+- `040.png` small-phone: Settings › Sharing my location › Share for a while. Needs Plenty Connect: there's nobody to tell yet
   - Share for a while. Needs Plenty Connect: there's nobody to tell yet: opened Share for a while
-  - When someone's watching, Every 5 sec: did nothing on screen
-- `032.png` small-phone: Settings › Sharing my location › When driving, Every 15 sec (over the page)
+- `041.png` small-phone: Settings › Sharing my location › When driving, Every 15 sec (over the page)
   - When driving, Every 15 sec: opened a dialog
-- `033.png` small-phone: Settings › Sharing my location › When walking, Every minute or 100 m (over the page)
+- `042.png` small-phone: Settings › Sharing my location › When walking, Every minute or 100 m (over the page)
   - When walking, Every minute or 100 m: opened a dialog
-  - When still, GPS off until you move: did nothing on screen
-- `034.png` small-phone: Settings › Sharing my location › Slow down when the battery is low, Below 15% (over the page)
+- `043.png` small-phone: Settings › Sharing my location › Slow down when the battery is low, Below 15% (over the page)
   - Slow down when the battery is low, Below 15%: opened a dialog
-- `035.png` small-phone: Settings › Sharing my location › Share my battery level (switched)
+- `044.png` small-phone: Settings › Sharing my location › Share my battery level (switched)
   - Share my battery level: switched on, then back
-  - Battery use this week, Shows here after a few days. Measured on this phone: did nothing on screen
-  - If Android keeps stopping Find: did nothing on screen
-- `036.png` small-phone: Settings › Sharing my location › Show who looked at me. And let others see when you look at them (switched)
+  - If Android keeps stopping Find: opened another app or Android's own screen
+- `045.png` small-phone: Settings › Sharing my location › Show who looked at me. And let others see when you look at them (switched)
   - Show who looked at me. And let others see when you look at them: switched on, then back
-- `037.png` small-phone: Settings › Sharing my location › Show who looked at me (switched)
+- `046.png` small-phone: Settings › Sharing my location › Show who looked at me (switched)
   - Show who looked at me: switched on, then back
-- `038.png` small-phone: Settings › Driving and safety
+- `047.png` small-phone: Settings › Driving and safety
   - Driving and safety: opened Driving and safety
-- `039.png` small-phone: Settings › Driving and safety › Notice drives. Starts when you're moving faster than 25 km/h (switched)
+- `048.png` small-phone: Settings › Driving and safety › Notice drives. Starts when you're moving faster than 25 km/h (switched)
   - Notice drives. Starts when you're moving faster than 25 km/h: switched on, then back
-- `040.png` small-phone: Settings › Driving and safety › Notice drives (switched)
+- `049.png` small-phone: Settings › Driving and safety › Notice drives (switched)
   - Notice drives: switched on, then back
-- `041.png` small-phone: Settings › Driving and safety › Show my speed on the map (switched)
+- `050.png` small-phone: Settings › Driving and safety › Show my speed on the map (switched)
   - Show my speed on the map: switched on, then back
-- `042.png` small-phone: Settings › Driving and safety › Keep drive details, Same as history (over the page)
+- `051.png` small-phone: Settings › Driving and safety › Keep drive details, Same as history (over the page)
   - Keep drive details, Same as history: opened a dialog
-- `043.png` small-phone: Settings › Driving and safety › Who sees my drives and reports
+- `052.png` small-phone: Settings › Driving and safety › Who sees my drives and reports
   - Who sees my drives and reports: opened Who can see me
-- `044.png` small-phone: Settings › Driving and safety › Time to answer, 60 seconds (over the page)
+- `053.png` small-phone: Settings › Driving and safety › Time to answer, 60 seconds (over the page)
   - Time to answer, 60 seconds: opened a dialog
-- `045.png` small-phone: Settings › Driving and safety › Who's told, Everyone who sees you (over the page)
+- `054.png` small-phone: Settings › Driving and safety › Who's told, Everyone who sees you (over the page)
   - Who's told, Everyone who sees you: opened a dialog
-- `046.png` small-phone: Settings › Driving and safety › Fast driving, Over 110 km/h (over the page)
+- `055.png` small-phone: Settings › Driving and safety › Fast driving, Over 110 km/h (over the page)
   - Fast driving, Over 110 km/h: opened a dialog
-- `047.png` small-phone: Settings › Driving and safety › Hard braking and fast starts (switched)
+- `056.png` small-phone: Settings › Driving and safety › Hard braking and fast starts (switched)
   - Hard braking and fast starts: switched on, then back
-- `048.png` small-phone: Settings › Driving and safety › Phone in use while moving. Only when the screen is unlocked while you're driving (switched)
+- `057.png` small-phone: Settings › Driving and safety › Phone in use while moving. Only when the screen is unlocked while you're driving (switched)
   - Phone in use while moving. Only when the screen is unlocked while you're driving: switched on, then back
-- `049.png` small-phone: Settings › Driving and safety › Phone in use while moving (switched)
+- `058.png` small-phone: Settings › Driving and safety › Phone in use while moving (switched)
   - Phone in use while moving: switched on, then back
-- `050.png` small-phone: Settings › Driving and safety › Weekly drive summary (switched)
+- `059.png` small-phone: Settings › Driving and safety › Weekly drive summary (switched)
   - Weekly drive summary: switched on, then back
-- `051.png` small-phone: Settings › Location history
+  - Try Are you OK?: did nothing on screen
+- `060.png` small-phone: Settings › Location history
   - Location history: opened Location history
-- `052.png` small-phone: Settings › Location history › Keep location history (switched)
+- `061.png` small-phone: Settings › Location history › Keep location history (switched)
   - Keep location history: switched on, then back
-- `053.png` small-phone: Settings › Location history › Keep it for a number of days, 30 days
+- `062.png` small-phone: Settings › Location history › Keep it for a number of days, 30 days
   - Keep it for a number of days, 30 days: opened Keep history for
-- `054.png` small-phone: Settings › Location history › Keep it for a number of days, 30 days › Save (back to Location history)
+- `063.png` small-phone: Settings › Location history › Keep it for a number of days, 30 days › Save (back to Location history)
   - Save: closed Keep history for, back to Location history
   - (opened Keep history for again to carry on)
-- `055.png` small-phone: Settings › Location history › Export my history. GPX, KML or CSV (over the page)
+- `064.png` small-phone: Settings › Location history › Export my history. GPX, KML or CSV (over the page)
   - Export my history. GPX, KML or CSV: changed the page
-- `056.png` small-phone: Settings › Places and alerts
+- `065.png` small-phone: Settings › Places and alerts
   - Places and alerts: opened Places and alerts
-- `057.png` small-phone: Settings › Places and alerts › Wait before telling, 2 minutes. Stops alerts when someone just drives past (over the page)
+- `066.png` small-phone: Settings › Places and alerts › Wait before telling, 2 minutes. Stops alerts when someone just drives past (over the page)
   - Wait before telling, 2 minutes. Stops alerts when someone just drives past: opened a dialog
-- `058.png` small-phone: Settings › Places and alerts › Quiet hours, 10 pm – 6 am (over the page)
+- `067.png` small-phone: Settings › Places and alerts › Quiet hours, 10 pm – 6 am (over the page)
   - Quiet hours, 10 pm – 6 am: opened a dialog
-- `059.png` small-phone: Settings › Places and alerts › Low battery alerts, 15%. Needs Plenty Connect: there's nobody to tell yet (over the page)
+- `068.png` small-phone: Settings › Places and alerts › Low battery alerts, 15%. Needs Plenty Connect: there's nobody to tell yet (over the page)
   - Low battery alerts, 15%. Needs Plenty Connect: there's nobody to tell yet: opened a dialog
-- `060.png` small-phone: Settings › Places and alerts › Someone stopped sharing. Needs Plenty Connect: there's nobody to tell yet (switched)
+- `069.png` small-phone: Settings › Places and alerts › Someone stopped sharing. Needs Plenty Connect: there's nobody to tell yet (switched)
   - Someone stopped sharing. Needs Plenty Connect: there's nobody to tell yet: switched on, then back
-- `061.png` small-phone: Settings › Places and alerts › Someone stopped sharing (switched)
+- `070.png` small-phone: Settings › Places and alerts › Someone stopped sharing (switched)
   - Someone stopped sharing: switched on, then back
-- `062.png` small-phone: Settings › Places and alerts › Someone's phone went quiet, After 2 hours. Needs Plenty Connect: there's nobody to tell yet (over the page)
+- `071.png` small-phone: Settings › Places and alerts › Someone's phone went quiet, After 2 hours. Needs Plenty Connect: there's nobody to tell yet (over the page)
   - Someone's phone went quiet, After 2 hours. Needs Plenty Connect: there's nobody to tell yet: opened a dialog
-- `063.png` small-phone: Settings › Places and alerts › Suggest places. Find notices where you spend time and offers to save it. Worked out on this phone (switched)
+- `072.png` small-phone: Settings › Places and alerts › Suggest places. Find notices where you spend time and offers to save it. Worked out on this phone (switched)
   - Suggest places. Find notices where you spend time and offers to save it. Worked out on this phone: switched on, then back
-- `064.png` small-phone: Settings › Places and alerts › Suggest places (switched)
+- `073.png` small-phone: Settings › Places and alerts › Suggest places (switched)
   - Suggest places: switched on, then back
   - Maps: did nothing on screen
-- `065.png` small-phone: Settings › Check-ins and help
+- `074.png` small-phone: Settings › Check-ins and help
   - Check-ins and help: opened Check-ins and help
-- `066.png` small-phone: Settings › Check-ins and help › Check-in messages, I'm here, On my way home, Running late, Pick me up
+- `075.png` small-phone: Settings › Check-ins and help › Check-in messages, I'm here, On my way home, Running late, Pick me up
   - Check-in messages, I'm here, On my way home, Running late, Pick me up: opened Check-in messages
-- `067.png` small-phone: Settings › Check-ins and help › Check-in messages, I'm here, On my way home, Running late, Pick me up › Save (back to Check-ins and help)
+- `076.png` small-phone: Settings › Check-ins and help › Check-in messages, I'm here, On my way home, Running late, Pick me up › Save (back to Check-ins and help)
   - Save: closed Check-in messages, back to Check-ins and help
   - (opened Check-in messages again to carry on)
-- `068.png` small-phone: Settings › Check-ins and help › Your number, Not added
+- `077.png` small-phone: Settings › Check-ins and help › Your number, Not added
   - Your number, Not added: opened Your number
-- `069.png` small-phone: Settings › Check-ins and help › Your number, Not added › Save (back to Check-ins and help)
+- `078.png` small-phone: Settings › Check-ins and help › Your number, Not added › Save (back to Check-ins and help)
   - Save: closed Your number, back to Check-ins and help
   - (opened Your number again to carry on)
-- `070.png` small-phone: Settings › Check-ins and help › Ask someone to check in. Needs Plenty Connect: there's nobody to tell yet (switched)
+- `079.png` small-phone: Settings › Check-ins and help › Ask someone to check in. Needs Plenty Connect: there's nobody to tell yet (switched)
   - Ask someone to check in. Needs Plenty Connect: there's nobody to tell yet: switched on, then back
-- `071.png` small-phone: Settings › Check-ins and help › Ask someone to check in (switched)
+- `080.png` small-phone: Settings › Check-ins and help › Ask someone to check in (switched)
   - Ask someone to check in: switched on, then back
-- `072.png` small-phone: Settings › Check-ins and help › Help button. Needs Plenty Connect: there's nobody to tell yet (switched)
+- `081.png` small-phone: Settings › Check-ins and help › Help button. Needs Plenty Connect: there's nobody to tell yet (switched)
   - Help button. Needs Plenty Connect: there's nobody to tell yet: switched (no change shown), then back
-- `073.png` small-phone: Settings › Check-ins and help › Help button (switched)
+- `082.png` small-phone: Settings › Check-ins and help › Help button (switched)
   - Help button: switched (no change shown), then back
-- `074.png` small-phone: Settings › Check-ins and help › Hold for, 3 seconds (over the page)
+- `083.png` small-phone: Settings › Check-ins and help › Hold for, 3 seconds (over the page)
   - Hold for, 3 seconds: opened a dialog
-- `075.png` small-phone: Settings › Check-ins and help › Help goes to, Everyone who sees you (over the page)
+- `084.png` small-phone: Settings › Check-ins and help › Help goes to, Everyone who sees you (over the page)
   - Help goes to, Everyone who sees you: opened a dialog
-- `076.png` small-phone: Settings › Check-ins and help › Live location after help, 1 h (over the page)
+- `085.png` small-phone: Settings › Check-ins and help › Live location after help, 1 h (over the page)
   - Live location after help, 1 h: opened a dialog
-- `077.png` small-phone: Settings › Check-ins and help › Get help
+- `086.png` small-phone: Settings › Check-ins and help › Get help
   - Get help: opened Get help
-  - Emergency number, 000: did nothing on screen
-- `078.png` small-phone: Settings › Check-ins and help › Medical notes for family, Off
+- `087.png` small-phone: Settings › Check-ins and help › Medical notes for family, Off
   - Medical notes for family, Off: opened Medical notes for family
-- `079.png` small-phone: Settings › Check-ins and help › Medical notes for family, Off › Save (back to Check-ins and help)
+- `088.png` small-phone: Settings › Check-ins and help › Medical notes for family, Off › Save (back to Check-ins and help)
   - Save: closed Medical notes for family, back to Check-ins and help
   - (opened Medical notes for family again to carry on)
-- `080.png` small-phone: Settings › Notifications
+- `089.png` small-phone: Settings › Notifications
   - Notifications: opened Notifications
   - Sharing your location, Always on: opened another app or Android's own screen
-- `081.png` small-phone: Settings › Notifications › Find isn't working properly (switched)
+- `090.png` small-phone: Settings › Notifications › Find isn't working properly (switched)
   - Find isn't working properly: switched on, then back
-- `082.png` small-phone: Settings › Notifications › Arrivals and leaving (switched)
+- `091.png` small-phone: Settings › Notifications › Arrivals and leaving (switched)
   - Arrivals and leaving: switched on, then back
-- `083.png` small-phone: Settings › Notifications › Check-ins (switched)
+- `092.png` small-phone: Settings › Notifications › Check-ins (switched)
   - Check-ins: switched on, then back
-- `084.png` small-phone: Settings › Notifications › Low battery (switched)
+- `093.png` small-phone: Settings › Notifications › Low battery (switched)
   - Low battery: switched (no change shown), then back
-- `085.png` small-phone: Settings › Notifications › Phone went quiet (switched)
+- `094.png` small-phone: Settings › Notifications › Phone went quiet (switched)
   - Phone went quiet: switched on, then back
-- `086.png` small-phone: Settings › Notifications › Maps for a new country (switched)
+- `095.png` small-phone: Settings › Notifications › Maps for a new country (switched)
   - Maps for a new country: switched on, then back
-- `087.png` small-phone: Settings › Notifications › Drive reports (switched)
+- `096.png` small-phone: Settings › Notifications › Drive reports (switched)
   - Drive reports: switched on, then back
-- `088.png` small-phone: Settings › Notifications › Someone looked at you (switched)
+- `097.png` small-phone: Settings › Notifications › Someone looked at you (switched)
   - Someone looked at you: switched (no change shown), then back
   - Android's notification settings: opened another app or Android's own screen
+- `098.png` small-phone: Settings › Permissions
+  - Permissions: opened Permissions
+  - Turn on location, Allowed: opened another app or Android's own screen
+  - Location all the time, Not allowed: opened another app or Android's own screen
+  - Precise location, Allowed: did nothing on screen
+  - Battery optimisation, Not allowed: opened another app or Android's own screen
+  - Notifications, Allowed: did nothing on screen
+  - App permissions: opened another app or Android's own screen
+- `099.png` small-phone: Settings › Make it yours
+  - Make it yours: opened Make it yours
+- `100.png` small-phone: Settings › Make it yours › Theme, True black (over the page)
+  - Theme, True black: opened a dialog
+- `101.png` small-phone: Settings › Make it yours › App colour (a list of 10)
+  - App colour: opened a list of 10 choices
+- `102.png` small-phone: Settings › Make it yours › Accent (a list of 10)
+  - Accent: opened a list of 10 choices
+- `103.png` small-phone: Settings › Make it yours › Same colours in every Plenty app (switched)
+  - Same colours in every Plenty app: switched on, then back
+- `104.png` small-phone: Settings › Make it yours › Style, Plenty (over the page)
+  - Style, Plenty: opened a dialog
+  - Corners, Round: did nothing on screen
+- `105.png` small-phone: Settings › Make it yours › Spacing, Normal (over the page)
+  - Spacing, Normal: opened a dialog
+- `106.png` small-phone: Settings › Make it yours › Names under the tabs, Always (over the page)
+  - Names under the tabs, Always: opened a dialog
+- `107.png` small-phone: Settings › Accessibility
+  - Accessibility: opened Accessibility
+- `108.png` small-phone: Settings › Accessibility › Text size, Normal (over the page)
+  - Text size, Normal: opened a dialog
+- `109.png` small-phone: Settings › Accessibility › Bold text. Heavier letters everywhere, easier to read. (switched)
+  - Bold text. Heavier letters everywhere, easier to read.: switched on, then back
+- `110.png` small-phone: Settings › Accessibility › Bold text (switched)
+  - Bold text: switched on, then back
+- `111.png` small-phone: Settings › Accessibility › High contrast (switched)
+  - High contrast: switched on, then back
+- `112.png` small-phone: Settings › Accessibility › Easier reading spacing. More space between letters and lines. Can help with dyslexia. (switched)
+  - Easier reading spacing. More space between letters and lines. Can help with dyslexia.: switched on, then back
+- `113.png` small-phone: Settings › Accessibility › Easier reading spacing (switched)
+  - Easier reading spacing: switched on, then back
+- `114.png` small-phone: Settings › Accessibility › Show ticks on switches (switched)
+  - Show ticks on switches: switched on, then back
+- `115.png` small-phone: Settings › Accessibility › Bigger buttons. Every button, tab and row at least finger-sized. (switched)
+  - Bigger buttons. Every button, tab and row at least finger-sized.: switched on, then back
+- `116.png` small-phone: Settings › Accessibility › Bigger buttons (switched)
+  - Bigger buttons: switched on, then back
+- `117.png` small-phone: Settings › Accessibility › No swiping. Nothing happens by swiping; use the buttons instead. (switched)
+  - No swiping. Nothing happens by swiping; use the buttons instead.: switched on, then back
+- `118.png` small-phone: Settings › Accessibility › No swiping (switched)
+  - No swiping: switched on, then back
+- `119.png` small-phone: Settings › Accessibility › Less motion (switched)
+  - Less motion: switched on, then back
+- `120.png` small-phone: Settings › Accessibility › Messages stay longer. Short messages at the bottom of the screen stay longer. (switched)
+  - Messages stay longer. Short messages at the bottom of the screen stay longer.: switched on, then back
+- `121.png` small-phone: Settings › Accessibility › Messages stay longer (switched)
+  - Messages stay longer: switched on, then back
+  - Phone's accessibility settings: did nothing on screen
+- `122.png` small-phone: Settings › Language and region
+  - Language and region: opened Language and region
+- `123.png` small-phone: Settings › Language and region › Language, English (over the page)
+  - Language, English: opened a dialog
+- `124.png` small-phone: Settings › Language and region › Region, As the phone: Australia (a list of 9)
+  - Region, As the phone: Australia: opened a list of 9 choices
+- `125.png` small-phone: Settings › Language and region › Format
+  - Format: opened Format
+- `126.png` small-phone: Settings › Language and region › Format › Units, Region default: Metric (over the page)
+  - Units, Region default: Metric: opened a dialog
+- `127.png` small-phone: Settings › Language and region › Format › Temperature, Region default: Celsius (°C) (over the page)
+  - Temperature, Region default: Celsius (°C): opened a dialog
+- `128.png` small-phone: Settings › Language and region › Format › Currency, Region default: AUD (a list of 9)
+  - Currency, Region default: AUD: opened a list of 9 choices
+- `129.png` small-phone: Settings › Language and region › Format › Thousands marks, $1,234.00 (over the page)
+  - Thousands marks, $1,234.00: opened a dialog
+- `130.png` small-phone: Settings › Language and region › Format › Energy, Region default: Kilojoules (kJ) (over the page)
+  - Energy, Region default: Kilojoules (kJ): opened a dialog
+- `131.png` small-phone: Settings › Language and region › Format › Date format, Region default: 18/12/2026 (a list of 9)
+  - Date format, Region default: 18/12/2026: opened a list of 9 choices
+- `132.png` small-phone: Settings › Language and region › Format › Time format, Region default: 12-hour (over the page)
+  - Time format, Region default: 12-hour: opened a dialog
+- `133.png` small-phone: Settings › Language and region › Format › First day of the week, Region default: Monday (over the page)
+  - First day of the week, Region default: Monday: opened a dialog
+- `134.png` small-phone: Settings › Format
+  - Format: opened Format
+- `135.png` small-phone: Settings › Privacy and security
+  - Privacy and security: opened Privacy and security
+- `136.png` small-phone: Settings › Privacy and security › App lock, Off (a list of 16)
+  - App lock, Off: opened a list of 16 choices
+- `137.png` small-phone: Settings › Privacy and security › Hide from screenshots (switched)
+  - Hide from screenshots: switched on, then back
+  - Help: opened another app or Android's own screen
+  - About: did nothing on screen
+  - Plenty Software: opened another app or Android's own screen
