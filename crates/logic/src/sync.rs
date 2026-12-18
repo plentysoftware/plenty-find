@@ -44,7 +44,7 @@ const BEFORE: &str = "me";
 /// The fields that name a person (`crate::act`): the place's owner, who made a group, who checked in, whose alert.
 const PERSON_FIELDS: [&str; 3] = ["owner", "made_by", "person"];
 
-/// A record's id once the phone has joined, for one made before (`crate::rekey`): a person-keyed one (`me.now`,
+/// A record's id once the phone has joined, for one made before (`plenty_store::rekey`): a person-keyed one (`me.now`,
 /// `me.h.…`, `me.look.…`) becomes the person's; any other (`me-…`, `Kept::new_id`) takes the phone's prefix.
 pub fn joined_id(id: &str, person: &str, prefix: &str) -> Option<String> {
     if person.is_empty() || person == BEFORE {
@@ -58,12 +58,13 @@ pub fn joined_id(id: &str, person: &str, prefix: &str) -> Option<String> {
         .map(|_| format!("{prefix}{id}"))
 }
 
-/// Records made before joining take the person's and this phone's ids (`crate::rekey`), and the fields that named
+/// Records made before joining take the person's and this phone's ids (`plenty_store::rekey`), and the fields that named
 /// this phone's own id (`me`) name the person.
-pub fn own_ids(k: &Kept, prefix: &str, person: &str) -> Result<crate::rekey::Moves, String> {
-    let moves = crate::rekey::on_join(&k.store, find::model::COLLECTION, prefix, |id, _| {
-        joined_id(id, person, prefix)
-    })?;
+pub fn own_ids(k: &Kept, prefix: &str, person: &str) -> Result<plenty_store::rekey::Moves, String> {
+    let moves =
+        plenty_store::rekey::on_join(&k.store, find::model::COLLECTION, prefix, |id, _| {
+            joined_id(id, person, prefix)
+        })?;
     for id in moves.values() {
         let Some(s) = k
             .store
@@ -96,29 +97,26 @@ pub fn own_ids(k: &Kept, prefix: &str, person: &str) -> Result<crate::rekey::Mov
     Ok(moves)
 }
 
-/// Before the first push to a server: what's there comes down first (a paired phone's records, already sent under
-/// its prefix), then the records made before joining take their ids. Nothing is sent until that's done.
-fn ready(client: &Client, k: &Kept) -> Result<(), String> {
-    let prefix = client.prefix().unwrap_or_default();
-    if !crate::rekey::due(&k.store, find::model::COLLECTION, &prefix) {
-        return Ok(());
-    }
-    let mut report = plenty_sync::Report::default();
-    Engine::new(client, &Source(&k.store))
-        .pull(&mut report)
-        .map_err(|e| e.message)?;
-    own_ids(k, &prefix, &client.person_id().unwrap_or_default()).map(|_| ())
-}
-
-/// One sync round: sends what's marked, takes what's new. Gives (sent, received).
+/// One sync round: before the first push to a server what's there comes down first (a paired phone's records,
+/// already sent under its prefix) and the records made before joining take their ids (Plenty Core's
+/// `Engine::ready_to_push`); then your own things come back after a reinstall or on a new phone
+/// (`Engine::sync_restoring`), what's marked is sent and what's new taken. Gives (sent, received).
 pub fn round(client: &Client, k: &mut Kept, phone: &dyn Phone) -> Result<(usize, usize), String> {
     let _ = client.hello();
     if let Some(me) = client.person_id() {
         k.state.me = me;
     }
-    ready(client, k)?;
-    match Engine::new(client, &Source(&k.store)).sync() {
-        Ok(r) => {
+    let prefix = client.prefix().unwrap_or_default();
+    let engine = Engine::new(client, &Source(&k.store));
+    engine
+        .ready_to_push(
+            plenty_store::rekey::due(&k.store, find::model::COLLECTION, &prefix),
+            || own_ids(k, &prefix, &client.person_id().unwrap_or_default()).map(|_| ()),
+        )
+        .map_err(|e| e.message)?;
+    let restore = plenty_store::StoreRestore::new(&k.store, &prefix, &[find::model::COLLECTION]);
+    match engine.sync_restoring(&restore) {
+        Ok((r, _)) => {
             k.state.last_server = phone.now();
             let _ = k.save();
             phone.log(&format!("sync: sent {} got {}", r.sent, r.received));

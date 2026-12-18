@@ -1,22 +1,25 @@
-**The first Plenty Find (0.1.0, beta): where your family is, on your own server.**
+**Plenty Find 0.22.0 (beta): fixes from the first phone check, on the family's one Plenty Core.**
 
-**Not yet checked on a real phone.** This first beta passed its automated tests and the screen checks on six emulated screens, but it hasn't been tried on a real phone yet. That check is happening now, and fixes follow in 0.1.x. Please report anything wrong.
+Every Plenty app is 0.22.0 now, on the same Plenty Core (0.32.0), so they all look and work the same way. For Find that means:
 
-- **Map** with everyone in your household and their circles, a panel you pull up for the list, and Switch to from the title. Live every few seconds while someone watches a pin; otherwise it follows how you move, so the battery lasts.
-- **People** with each person's day of history and drives, and Call and Message (your phone's own dial and messages screens).
-- **Places** with alerts when someone arrives or leaves, isn't there by a time, their phone goes quiet or its battery runs low.
-- **Drives**: top speed, fast driving, hard braking, fast starts and phone use.
-- **Who sees what:** each person chooses who in the household sees them, Show only my area for a while, and Pause sharing.
-- **Check in**, **Get help** (hold), and **Are you OK?** after what looks like a crash: it rings through Do Not Disturb and tells your family if you don't answer. It never calls emergency services by itself.
-- **Share for a while** (1 hour, 4 hours or a day): a link and QR code showing your first name and where you are until it ends.
-- **History** kept 30 days to start (or longer, or until you delete it), and Export my history as GPX, KML or CSV.
-- **Maps** from your own server (your country's map, fetched once by the server) or OpenFreeMap until it has one; the country you're in is worked out on the phone.
-- Family, Person and Check in widgets, a Pause sharing tile, and shortcuts.
-- **Your data:** a backup a day (the last 7 kept, carrying the recycle bin too) and bringing a backup back in.
-- Shares through your household's own Plenty Connect server, 0.34.0 or newer.
+- **Places can be changed.** Tap a place to see what it is and who's told, then **Change this place** (its name, where it is, its size, who's told when someone arrives or leaves) or **Delete this place**. Before, a tap only offered to delete it.
+- **Centre on me works.** The Check in button no longer sits on top of it; Check in is the button at the top of the Map.
+- **Add a place is shorter.** Kind, size and whose it is are one row each that opens its choices, and a missing name says so at the top of the form.
+- **Map style** at the top of the Map picks the look straight away (with the theme, always dark, always light). "When the server can't be reached: Show nothing" is now honoured.
+- **Without location yet**, the map shows your whole country instead of somewhere you're not.
+- **A "No GPS" warning** shows when Find has wanted your place for a couple of minutes and can't get it. Your family sees your last known place meanwhile.
+- **Transfer between devices works:** Save to a folder, Share, Send to a device nearby (a QR code the other phone scans on the same Wi-Fi), From a file, Scan another device's code and What's stored all do what they say. They did nothing before.
+- **Sync with another device** opens its page again, so two phones can pair without a server.
+- **Your things come back after a reinstall or on a new phone** once you join your household's server again.
+- **The first steps read right without a server:** "Step 1 of 2" and "Step 2 of 2", in words that fit using Find on this phone only. Share my location says nothing is shared until you join.
+- **Check in** without a server offers to join instead of message buttons that couldn't be sent.
+- **Show only my area** marks the size and time you picked, also for screen readers.
+- **Pause sharing** is in the Map's More too.
+- The Map's title is "Map"; who's shown (Family, or Just you) is the line under it.
+- Small things: "Travelled 0 km", not "-0 km"; rows that only show a setting no longer look like buttons; "If Android keeps stopping Find" opens Android's page for Find when the battery setting is already right.
 
-Not in this first release: street names (place names and "Near Home" instead), keeping a country's map on the phone for offline use, setting your own photo in Find, a live map on the share-for-a-while page (it shows words, refreshed every 15 seconds), a "no GPS" warning strip, and pressing power 5 times for help.
+Still to come: street names (place names and "Near Home" meanwhile), keeping a country's map on the phone for offline use, setting your own photo in Find, and pressing power 5 times for help.
 
 Maps © OpenStreetMap contributors, through Protomaps, OpenFreeMap and MapLibre.
 
-App 0.1.0 · Plenty Core 0.31.2.
+App 0.22.0 · Plenty Core 0.32.0.

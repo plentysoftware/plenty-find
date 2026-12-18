@@ -180,10 +180,14 @@ impl Kept {
             .map_err(|e| format!("{e:?}"))
     }
 
-    /// Back from the bin.
+    /// Back from the bin, shared with the household as everything Find keeps is (a bin brought back from a backup
+    /// made before Plenty Core 0.32.0 didn't say who a thing was shared with).
     pub fn put_back(&self, id: &str) -> Result<(), String> {
         self.store
             .put_back(COLLECTION, id)
+            .map_err(|e| format!("{e:?}"))?;
+        self.store
+            .set_share(COLLECTION, id, "household")
             .map_err(|e| format!("{e:?}"))
     }
 

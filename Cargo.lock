@@ -322,7 +322,7 @@ dependencies = [
 
 [[package]]
 name = "find"
-version = "0.1.0"
+version = "0.22.0"
 dependencies = [
  "country-boundaries",
  "jiff",
@@ -332,7 +332,7 @@ dependencies = [
 
 [[package]]
 name = "find-logic"
-version = "0.1.0"
+version = "0.22.0"
 dependencies = [
  "find",
  "jiff",

@@ -220,13 +220,42 @@ pub trait AppPhone: Phone {
     fn backup_to_folder(&self, _k: &Kept, _tree: &str) -> Result<(), String> {
         Ok(())
     }
+    /// Saves a file where the person chooses (Android's "create a document" picker): whether it was written.
+    fn save_file(
+        &self,
+        _name: &str,
+        _mime: &str,
+        _bytes: Vec<u8>,
+        then: Box<dyn FnOnce(bool) + Send>,
+    ) {
+        then(false);
+    }
+    /// How long Find has wanted a fix without one (ms), from the sharing service; 0 when it isn't waiting.
+    fn no_fix_ms(&self) -> i64 {
+        0
+    }
+    /// The test build (`org.plentysoftware.find.debug`), never the released app.
+    fn test_build(&self) -> bool {
+        false
+    }
+    /// The test build's Are you OK? started by hand: it rings as after a crash, and the countdown runs.
+    fn test_crash(&self, _wait_s: i64) {}
+    /// This phone's address on the Wi-Fi and the app's package, for Send to a device nearby; None off the Wi-Fi.
+    fn nearby(&self) -> Option<(String, String)> {
+        None
+    }
     /// Android's document picker, opened only when the person taps: the picked file's bytes.
     fn pick_file(&self, _mime: &str, then: Box<dyn FnOnce(Option<Vec<u8>>) + Send>) {
         then(None);
     }
-    /// The map's style for the source order (phone copy, server, OpenFreeMap); "" when nothing may be used.
-    fn map_style(&self, dark: bool) -> String {
-        plenty_ui::pins::style(&plenty_ui::pins::Tiles::OpenFreeMap, dark)
+    /// The map's style for the source order (phone copy, server, OpenFreeMap when `fallback` allows it); "" when
+    /// nothing may be used.
+    fn map_style(&self, dark: bool, fallback: bool) -> String {
+        if fallback {
+            plenty_ui::pins::style(&plenty_ui::pins::Tiles::OpenFreeMap, dark)
+        } else {
+            String::new()
+        }
     }
 }
 
@@ -316,6 +345,24 @@ impl Ui {
         self.nav.page(&self.shared, &self.ctx(phone), &|id| {
             more_pages::own_page(self, phone, id)
                 .or_else(|| pages::own_page(id, &self.k, &people, joined))
+                .map(|mut p| {
+                    // the test build only: Are you OK? started by hand, so the ring, the plain screen, the countdown
+                    // and I'm OK can be checked on a phone without a crash (the alignment findings, 17 Dec)
+                    if id == pages::DRIVING && phone.test_build() {
+                        p.sections.push(plenty_ui::settings::Section {
+                            label: Some(w("fd_test_build")),
+                            rows: vec![plenty_ui::settings::Row::Action {
+                                title: w("fd_test_crash"),
+                                info: Some(w("fd_test_crash_info")),
+                                id: "test_crash",
+                                value: None,
+                                danger: false,
+                                icon: None,
+                            }],
+                        });
+                    }
+                    p
+                })
         })
     }
 
@@ -489,6 +536,7 @@ fn settings_tapped(win: &FindWindow, st: &mut Ui, phone: &dyn AppPhone, s: usize
             }
         }
         Tapped::Open(url) => phone.open_link(&url),
+        Tapped::Move(m) => more_pages::moved(win, st, phone, m),
         Tapped::Nothing => {}
     }
 }
@@ -550,7 +598,15 @@ fn settings_action(win: &FindWindow, st: &mut Ui, phone: &dyn AppPhone, id: &str
             win.set_dialog(8);
         }
         "android_permissions" | "location" => phone.open_system("app"),
-        "battery_guide" => phone.ask("battery"),
+        // already allowed: Android's own page for the app, where Battery › Unrestricted is, with a word on what to do
+        "battery_guide" => {
+            if phone.missing().contains(&find::health::Need::Battery) {
+                phone.ask("battery");
+            } else {
+                say(win, &w("fd_battery_guide"), false);
+                phone.open_system("app");
+            }
+        }
         "feedback" => phone.open_link("mailto:support@plentysoftware.org?subject=Plenty%20Find"),
         "privacy_link" => phone.open_link("https://apps.plentysoftware.org/privacy/"),
         "made_by" | "source" => phone.open_link("https://github.com/plentysoftware/plenty-find"),
@@ -562,6 +618,7 @@ fn settings_action(win: &FindWindow, st: &mut Ui, phone: &dyn AppPhone, id: &str
             show_settings(win, st, phone);
         }
         "noop" => {}
+        "test_crash" if phone.test_build() => phone.test_crash(st.k.num("crash.wait")),
         other if more_pages::action(win, st, phone, other) => {}
         other => screens::own_action(win, st, phone, other),
     }
@@ -809,9 +866,23 @@ fn wire(win: &FindWindow, st: &St, phone: &Rc<dyn AppPhone>) {
     on!(on_check_in, |win, st, phone| {
         screens::open_page(&win, st, phone, screens::PageKind::CheckIn);
     });
+    // the header's Map style picks the map's look straight away (it opened Settings › Maps, and Back went to Settings)
     on!(on_map_style, |win, st, phone| {
         let _ = phone;
-        open_settings(&win, st, phone, pages::MAPS);
+        st.choosing = "map_style".into();
+        win.set_choice_title(w("fd_map_style").into());
+        win.set_choice_options(strings(vec![
+            w("fd_style_theme"),
+            w("fd_style_dark"),
+            w("fd_style_light"),
+        ]));
+        let chosen = match st.k.text("maps.style").as_str() {
+            "dark" => 1,
+            "light" => 2,
+            _ => 0,
+        };
+        win.set_choice_index(chosen);
+        win.set_dialog(1);
     });
     on!(on_more, |win, st, phone| {
         screens::open_page(&win, st, phone, screens::PageKind::More);
@@ -923,6 +994,10 @@ fn wire(win: &FindWindow, st: &St, phone: &Rc<dyn AppPhone>) {
     on!(on_fm_chip, |win, st, phone, i: i32, j: i32| {
         let _ = phone;
         screens::form_set(&win, st, i.max(0) as usize, None, Some(j.max(0) as usize));
+    });
+    on!(on_fm_choose, |win, st, phone, i: i32| {
+        let _ = phone;
+        screens::form_choose(&win, st, i.max(0) as usize);
     });
     on!(on_fm_switch, |win, st, phone, i: i32, on: bool| {
         let _ = phone;

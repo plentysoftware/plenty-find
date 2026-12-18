@@ -228,11 +228,17 @@ pub fn stays(points: &[HPoint]) -> Vec<StaySpan> {
 
 /// Kilometres along the points.
 pub fn km(points: &[HPoint]) -> f64 {
-    points
+    let km = points
         .windows(2)
         .filter_map(|w| Some(metres(w.first()?.at(), w.get(1)?.at())))
         .sum::<f64>()
-        / 1000.0
+        / 1000.0;
+    // an empty sum is -0.0, which showed as "Travelled -0 km" (the phone check of 18 Dec)
+    if km > 0.0 {
+        km
+    } else {
+        0.0
+    }
 }
 
 #[cfg(test)]
@@ -240,6 +246,11 @@ mod tests {
     use super::*;
     use crate::geo::offset;
     use jiff::civil::date;
+
+    #[test]
+    fn no_points_is_nought_not_minus_nought() {
+        assert_eq!(format!("{:.0} km", km(&[])), "0 km");
+    }
 
     #[test]
     fn keeping() {

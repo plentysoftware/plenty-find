@@ -232,24 +232,12 @@ pub fn restore(
     }
     if let Some(bin) = opened.bin() {
         let c = find::model::COLLECTION;
-        let before: Vec<String> = k
-            .store
-            .bin(c)
-            .unwrap_or_default()
-            .into_iter()
-            .map(|s| s.id)
-            .collect();
         b.already += bin_ids(bin)
             .iter()
             .filter(|id| k.store.get(c, id).ok().flatten().is_some())
             .count();
         b.added += binfile::restore(&k.store, bin, &[c], now).unwrap_or(0);
-        // everyone in the household sees everything by default, as when it was kept (Kept::put)
-        for s in k.store.bin(c).unwrap_or_default() {
-            if !before.contains(&s.id) {
-                let _ = k.store.set_share(c, &s.id, "household");
-            }
-        }
+        // Plenty Core 0.32.0's bin.json carries each thing's household share and puts it back itself
     }
     if let Some(Value::Object(set)) = opened
         .files
