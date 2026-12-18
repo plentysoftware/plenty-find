@@ -1,6 +1,15 @@
 **Plenty Find 0.22.0 (beta): fixes from the first phone check, on the family's one Plenty Core.**
 
-Every Plenty app is 0.22.0 now, on the same Plenty Core (0.32.0), so they all look and work the same way. For Find that means:
+Every Plenty app is 0.22.0 now, on the same Plenty Core (0.33.0), so they all look and work the same way. For Find that means:
+
+- **Join Plenty Connect the easy way:** if the Plenty Connect app or another Plenty app on your phone is already joined, one tap joins Find as you. Otherwise scan the QR code or paste a join link, on one page. A join link opened from your phone's camera opens it too.
+- **Your photo:** set one in Settings › Check-ins and help, and your household sees it on People instead of your initials. Theirs show for you.
+- **A country's map on your phone,** for places with no signal (Settings › Maps › On this phone). It carries on where it stopped if the connection drops, and only over Wi-Fi if you say so.
+- **Two columns on a tablet or sideways:** a person or a place beside the list.
+- **Help and Send feedback** are pages in the app (Help opened the web before, and Send feedback went straight to email).
+- **On the lock screen** (Settings › Notifications): everything, only "Something to see in Find", or nothing.
+- **Privacy and security** has offline mode, a proxy or Tor, What this app sent, and Is this app genuine?.
+- One tap picks from a list (no more Use button).
 
 - **Places can be changed.** Tap a place to see what it is and who's told, then **Change this place** (its name, where it is, its size, who's told when someone arrives or leaves) or **Delete this place**. Before, a tap only offered to delete it.
 - **Centre on me works.** The Check in button no longer sits on top of it; Check in is the button at the top of the Map.
@@ -18,8 +27,8 @@ Every Plenty app is 0.22.0 now, on the same Plenty Core (0.32.0), so they all lo
 - The Map's title is "Map"; who's shown (Family, or Just you) is the line under it.
 - Small things: "Travelled 0 km", not "-0 km"; rows that only show a setting no longer look like buttons; "If Android keeps stopping Find" opens Android's page for Find when the battery setting is already right.
 
-Still to come: street names (place names and "Near Home" meanwhile), keeping a country's map on the phone for offline use, setting your own photo in Find, and pressing power 5 times for help.
+Still to come: street names (place names and "Near Home" meanwhile), which need your Plenty Connect server's help, and pressing power 5 times for help, once it's been tried on a real phone.
 
 Maps © OpenStreetMap contributors, through Protomaps, OpenFreeMap and MapLibre.
 
-App 0.22.0 · Plenty Core 0.32.0.
+App 0.22.0 · Plenty Core 0.33.0.

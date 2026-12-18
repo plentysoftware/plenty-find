@@ -30,6 +30,7 @@ pub use ui::*;
 plenty_ui::slint_glue!(FindWindow, app_icon);
 plenty_ui::colour_glue!(FindWindow, 11);
 plenty_ui::lock_glue!(FindWindow);
+plenty_ui::join_glue!(FindWindow);
 
 #[cfg(target_os = "android")]
 mod android;
@@ -87,6 +88,10 @@ pub mod screen {
     pub const PAGE: i32 = 7;
     /// A form.
     pub const FORM: i32 = 8;
+    /// Help (Plenty Core's page).
+    pub const HELP: i32 = 9;
+    /// Send feedback (Plenty Core's page).
+    pub const FEEDBACK: i32 = 10;
 }
 
 /// What the screens need from the phone besides what the logic needs (the shell on Android).
@@ -248,6 +253,39 @@ pub trait AppPhone: Phone {
     fn pick_file(&self, _mime: &str, then: Box<dyn FnOnce(Option<Vec<u8>>) + Send>) {
         then(None);
     }
+    /// The join link the app was opened with (`plentyconnect://join?…`), if any.
+    fn join_link_opened(&self) -> Option<String> {
+        None
+    }
+    /// Plenty Core's join flow's phone side (the shell's `ShellJoin`, with Find's own join); None off the phone.
+    fn join_host(&self) -> Option<Rc<dyn plenty_ui::join_start::Host>> {
+        None
+    }
+    /// Countries the household's server has, with their copy on this phone: (code, name, state: "" none, "part"
+    /// stopped part of the way, "kept", "fetching:<percent>").
+    fn map_copies(&self) -> Vec<(String, String, String)> {
+        Vec::new()
+    }
+    /// A country's copy: "get" (or carry on), "stop", "drop".
+    fn map_copy(&self, _code: &str, _act: &str) -> Result<(), String> {
+        Err(w("fd_needs_server"))
+    }
+    /// Your own photo for the household: picks one (true) and sends it, or goes back to initials (false).
+    fn set_photo(&self, _pick: bool) {}
+    /// What notifications show on the lock screen (`everything`, `words`, `nothing`).
+    fn lock_screen(&self, _id: &str) {}
+    /// The privacy round's settings applied (offline mode, the proxy, What this app sent); a proxy's problem.
+    fn privacy_apply(&self, _shared: &Shared) -> Option<String> {
+        None
+    }
+    /// What Privacy and security and About show of the privacy round.
+    fn privacy(&self, _now: i64) -> plenty_ui::privacy::Privacy {
+        plenty_ui::privacy::Privacy::default()
+    }
+    /// Send feedback's details: (Android's version, its API level, the phone's maker and model).
+    fn about_phone(&self) -> (String, i32, String) {
+        ("?".into(), 0, String::new())
+    }
     /// The map's style for the source order (phone copy, server, OpenFreeMap when `fallback` allows it); "" when
     /// nothing may be used.
     fn map_style(&self, dark: bool, fallback: bool) -> String {
@@ -292,6 +330,10 @@ pub struct Ui {
     pub(crate) back_to: Vec<screens::PageKind>,
     /// The first page was opened from Settings, so Back from it goes back there (not the Map).
     pub(crate) page_from_settings: bool,
+    /// The join link last opened with, so it opens Join Plenty Connect once.
+    pub(crate) join_link_seen: String,
+    /// The person or place beside the list on a wide screen.
+    pub(crate) side: Option<screens::PageKind>,
     /// Show only my area's size (km) and hours, picked on its page before Show only my area.
     pub(crate) area_pick: (u32, u32),
     pub(crate) form: screens::Form,
@@ -335,7 +377,7 @@ impl Ui {
                 (l.on, l.after_ms)
             },
             online: Vec::new(),
-            privacy: Default::default(),
+            privacy: phone.privacy(phone.now()),
         }
     }
 
@@ -348,6 +390,65 @@ impl Ui {
                 .map(|mut p| {
                     // the test build only: Are you OK? started by hand, so the ring, the plain screen, the countdown
                     // and I'm OK can be checked on a phone without a crash (the alignment findings, 17 Dec)
+                    // Maps › On this phone: each country the server has, kept here for no signal (Plenty Core
+                    // 0.33.0's download that carries on); its row index is its country (`map_copy_tapped`)
+                    if id == pages::MAPS {
+                        let rows: Vec<plenty_ui::settings::Row> = phone
+                            .map_copies()
+                            .into_iter()
+                            .map(|(_, name, state)| plenty_ui::settings::Row::Action {
+                                title: name,
+                                info: Some(match state.as_str() {
+                                    "kept" => w("fd_copy_kept"),
+                                    "part" => w("fd_copy_part"),
+                                    s if s.starts_with("fetching:") => fill(
+                                        "fd_copy_fetching",
+                                        &[s.trim_start_matches("fetching:")],
+                                    ),
+                                    _ => w("fd_copy_none"),
+                                }),
+                                id: "map_copy",
+                                value: Some(match state.as_str() {
+                                    "kept" => w("fd_copy_remove"),
+                                    "part" => w("fd_copy_carry_on"),
+                                    s if s.starts_with("fetching:") => w("fd_copy_stop"),
+                                    _ => w("fd_copy_keep"),
+                                }),
+                                danger: false,
+                                icon: Some("download"),
+                            })
+                            .collect();
+                        if !rows.is_empty() {
+                            p.sections.push(plenty_ui::settings::Section {
+                                label: Some(w("fd_copy_section")),
+                                rows,
+                            });
+                        }
+                    }
+                    // Check-ins and help › Your photo (Plenty Connect's people photos): shown to your household
+                    if id == pages::CHECKINS && phone.joined() {
+                        p.sections.push(plenty_ui::settings::Section {
+                            label: Some(w("fd_photo_section")),
+                            rows: vec![
+                                plenty_ui::settings::Row::Action {
+                                    title: w("fd_photo_set"),
+                                    info: Some(w("fd_photo_info")),
+                                    id: "photo_set",
+                                    value: None,
+                                    danger: false,
+                                    icon: Some("person"),
+                                },
+                                plenty_ui::settings::Row::Action {
+                                    title: w("fd_photo_remove"),
+                                    info: None,
+                                    id: "photo_remove",
+                                    value: None,
+                                    danger: false,
+                                    icon: None,
+                                },
+                            ],
+                        });
+                    }
                     if id == pages::DRIVING && phone.test_build() {
                         p.sections.push(plenty_ui::settings::Section {
                             label: Some(w("fd_test_build")),
@@ -430,6 +531,7 @@ pub(crate) fn items(v: &[Item]) -> ModelRc<PageItem> {
 
 /// A person for the screens.
 pub(crate) fn person(p: &PersonCard) -> PersonData {
+    let photo = photo_of(&p.id);
     PersonData {
         id: p.id.clone().into(),
         initials: p.initials.clone().into(),
@@ -444,7 +546,23 @@ pub(crate) fn person(p: &PersonCard) -> PersonData {
         battery: p.battery.clone().into(),
         dim: p.dim,
         me: p.me,
+        has_photo: photo.is_some(),
+        photo: photo.unwrap_or_default(),
     }
+}
+
+/// A person's photo kept on this phone (the server's people photos, fetched by the sync).
+fn photo_of(id: &str) -> Option<slint::Image> {
+    let dir = PHOTOS.with(|d| d.borrow().clone())?;
+    let path = dir.join(format!("{id}.jpg"));
+    path.exists()
+        .then(|| slint::Image::load_from_path(&path).ok())
+        .flatten()
+}
+
+thread_local! {
+    /// Where people photos are kept (`<data>/photos`), set at the start.
+    static PHOTOS: RefCell<Option<std::path::PathBuf>> = const { RefCell::new(None) };
 }
 
 pub(crate) fn say(win: &FindWindow, text: &str, undo: bool) {
@@ -490,6 +608,36 @@ fn settings_tapped(win: &FindWindow, st: &mut Ui, phone: &dyn AppPhone, s: usize
     let Some(row) = page.sections.get(s).and_then(|x| x.rows.get(r)).cloned() else {
         return;
     };
+    // Maps › On this phone: the row is its country
+    if matches!(
+        row.base(),
+        plenty_ui::settings::Row::Action { id: "map_copy", .. }
+    ) {
+        let first = page
+            .sections
+            .get(s)
+            .and_then(|sec| {
+                sec.rows.iter().position(|x| {
+                    matches!(x, plenty_ui::settings::Row::Action { id: "map_copy", .. })
+                })
+            })
+            .unwrap_or(0);
+        if let Some((code, _, state)) = phone.map_copies().get(r.saturating_sub(first)).cloned() {
+            let act = match state.as_str() {
+                "kept" => "drop",
+                s if s.starts_with("fetching:") => "stop",
+                _ => "get",
+            };
+            match phone.map_copy(&code, act) {
+                Ok(()) if act == "get" => say(win, &w("fd_copy_started"), false),
+                Ok(()) => {}
+                Err(e) => say(win, &e, false),
+            }
+            close_map_style(st, phone);
+        }
+        show_settings(win, st, phone);
+        return;
+    }
     // Who can see me's people rows open that person's page
     if page.id == pages::WHO && s == 1 {
         let others: Vec<(String, String)> = phone
@@ -536,6 +684,7 @@ fn settings_tapped(win: &FindWindow, st: &mut Ui, phone: &dyn AppPhone, s: usize
             }
         }
         Tapped::Open(url) => phone.open_link(&url),
+        Tapped::Join => open_join(win, phone),
         Tapped::Move(m) => more_pages::moved(win, st, phone, m),
         Tapped::Nothing => {}
     }
@@ -558,10 +707,18 @@ fn set_value(win: &FindWindow, st: &mut Ui, phone: &dyn AppPhone, key: &str, v: 
         if key == "plenty_secure_screen" {
             phone.secure_screen(matches!(v, Value::Bool(true)));
         }
+        if key == "plenty_offline" || key == "plenty_proxy" {
+            if let Some(problem) = phone.privacy_apply(&st.shared) {
+                say(win, &problem, false);
+            }
+        }
     } else if pages::set(&mut st.k, key, v) && key == "sharing.on" {
         screens::sharing(st, phone);
     }
     let _ = st.k.save();
+    if key == "notify.lock_screen" {
+        phone.lock_screen(&st.k.text(key));
+    }
     if key == "history.keep_days" || key == "drives.keep" {
         find_logic::more::keep_changed(&st.k, phone);
     }
@@ -571,7 +728,10 @@ fn set_value(win: &FindWindow, st: &mut Ui, phone: &dyn AppPhone, key: &str, v: 
 
 fn settings_action(win: &FindWindow, st: &mut Ui, phone: &dyn AppPhone, id: &str) {
     match id {
-        "help" => phone.open_link("https://github.com/plentysoftware/plenty-find#help"),
+        // Plenty Core 0.33.0's own Help and Send feedback pages (Help opened the GitHub README in another app, and
+        // Send feedback the mail chooser straight away)
+        "help" => open_help(win),
+        "help_web" => phone.open_link(&plenty_ui::help::web_page(&pages::app())),
         "android_notifications" | "notifications" => phone.open_system("notifications"),
         "plenty_bin" | "bin" | "recycle_bin" => screens::show_bin(win, st),
         "app_lock" => {
@@ -587,16 +747,8 @@ fn settings_action(win: &FindWindow, st: &mut Ui, phone: &dyn AppPhone, id: &str
             say(win, &w("plenty_connect_syncing"), false);
             phone.run_job(jobs::SYNC, true);
         }
-        "paste" => {
-            st.locked_backup = None;
-            win.set_link_secret(false);
-            // the box is named for screen readers (it had no label): Plenty Core's "Paste a join link"
-            win.set_link_hint(w("plenty_connect_paste").into());
-            win.set_link_title(w("fd_join_connect").into());
-            win.set_link_text(SharedString::new());
-            win.set_link_problem(SharedString::new());
-            win.set_dialog(8);
-        }
+        // every way in to joining opens Plenty Core's one flow (Use Plenty Connect, or Scan and Paste)
+        "paste" | "join" => open_join(win, phone),
         "android_permissions" | "location" => phone.open_system("app"),
         // already allowed: Android's own page for the app, where Battery › Unrestricted is, with a word on what to do
         "battery_guide" => {
@@ -607,7 +759,10 @@ fn settings_action(win: &FindWindow, st: &mut Ui, phone: &dyn AppPhone, id: &str
                 phone.open_system("app");
             }
         }
-        "feedback" => phone.open_link("mailto:support@plentysoftware.org?subject=Plenty%20Find"),
+        "feedback" => {
+            win.set_fb_details(feedback_details(phone).into());
+            win.set_screen(screen::FEEDBACK);
+        }
         "privacy_link" => phone.open_link("https://apps.plentysoftware.org/privacy/"),
         "made_by" | "source" => phone.open_link("https://github.com/plentysoftware/plenty-find"),
         // Help's Plenty Software row (Plenty Core before housekeeping-core passes it here)
@@ -618,10 +773,121 @@ fn settings_action(win: &FindWindow, st: &mut Ui, phone: &dyn AppPhone, id: &str
             show_settings(win, st, phone);
         }
         "noop" => {}
+        "photo_set" => phone.set_photo(true),
+        "photo_remove" => phone.set_photo(false),
+        id if privacy_action(id) => show_settings(win, st, phone),
         "test_crash" if phone.test_build() => phone.test_crash(st.k.num("crash.wait")),
         other if more_pages::action(win, st, phone, other) => {}
         other => screens::own_action(win, st, phone, other),
     }
+}
+
+/// The map draws again from its newest source next time (a copy kept or removed).
+fn close_map_style(st: &mut Ui, phone: &dyn AppPhone) {
+    screens::close_map(st, phone);
+}
+
+/// Join Plenty Connect: Plenty Core's one flow over everything (Plenty Core 0.33.0).
+pub(crate) fn open_join(win: &FindWindow, phone: &dyn AppPhone) {
+    if let Some(host) = phone.join_host() {
+        join_open(win, host);
+    }
+}
+
+/// Opened with a join link (`plentyconnect://join?…`, a QR code scanned by the phone's camera app): Join Plenty
+/// Connect opens with the link in its box, one tap on Join. Each link once.
+fn join_link_opened(win: &FindWindow, st: &mut Ui, phone: &dyn AppPhone) {
+    let Some(link) = phone.join_link_opened() else {
+        return;
+    };
+    if st.join_link_seen == link || plenty_sync::link::JoinLink::read(&link).is_none() {
+        return;
+    }
+    st.join_link_seen = link.clone();
+    open_join(win, phone);
+    plenty_join_with(|f| f.typed(&link));
+    plenty_join_show(win);
+}
+
+/// Joined from the flow: what the old paste dialog did once the server said yes.
+pub(crate) fn joined_now(win: &FindWindow, st: &mut Ui, phone: &dyn AppPhone) {
+    st.k.state.phone_only = false;
+    let _ = st.k.save();
+    let m = st.k.state.sync_minutes;
+    phone.every(jobs::SYNC, if m > 0 { m } else { 15 });
+    phone.run_job(jobs::SYNC, true);
+    if st.k.state.welcomed {
+        if win.get_screen() == screen::SETTINGS {
+            show_settings(win, st, phone);
+        } else {
+            screens::show_tab(win, st, phone);
+        }
+    } else {
+        screens::first_steps(win, st, phone, true);
+    }
+}
+
+/// Help: Find's own questions, then the family's.
+fn open_help(win: &FindWindow) {
+    let own: Vec<(String, String)> = (1..=5)
+        .map(|i| (w(&format!("fd_help_q{i}")), w(&format!("fd_help_a{i}"))))
+        .collect();
+    let items: Vec<HelpItem> = plenty_ui::help::items(&own)
+        .into_iter()
+        .map(|(q, a)| HelpItem {
+            question: q.into(),
+            answer: a.into(),
+        })
+        .collect();
+    win.set_help_items(model(items));
+    win.set_screen(screen::HELP);
+}
+
+/// What this app sent's Clear this list (Plenty Core's privacy round answers it on the phone).
+fn privacy_action(id: &str) -> bool {
+    id == plenty_ui::privacy::CLEAR_SENT && {
+        clear_sent();
+        true
+    }
+}
+
+#[cfg(target_os = "android")]
+fn clear_sent() {
+    plenty_shell::privacy_round::clear_sent();
+}
+
+#[cfg(not(target_os = "android"))]
+fn clear_sent() {}
+
+/// Android's version from its API level ("16" for 36), for Send feedback's details.
+pub(crate) fn android_version(sdk: i32) -> String {
+    match sdk {
+        36 => "16",
+        35 => "15",
+        34 => "14",
+        33 => "13",
+        31 | 32 => "12",
+        30 => "11",
+        29 => "10",
+        28 => "9",
+        26 | 27 => "8",
+        _ => "?",
+    }
+    .into()
+}
+
+/// What Send feedback's tick box adds.
+fn feedback_details(phone: &dyn AppPhone) -> String {
+    let (android, sdk, phone_name) = phone.about_phone();
+    plenty_ui::feedback::details(
+        &w("app_name"),
+        Some(find_logic::VERSION),
+        None,
+        &android,
+        sdk,
+        "",
+        &phone_name,
+    )
 }
 
 /// Undo: a delete comes back.
@@ -644,6 +910,10 @@ pub fn run(win: &FindWindow, phone: Rc<dyn AppPhone>) {
     };
     k.state.zone = phone.zone();
     let shared = Shared::from_prefs(&k.state.shared);
+    PHOTOS.with(|d| *d.borrow_mut() = Some(dir.join("photos")));
+    // the privacy round and the lock screen's words at the start (Plenty Core 0.33.0)
+    let _ = phone.privacy_apply(&shared);
+    phone.lock_screen(&k.text("notify.lock_screen"));
     let st: St = Rc::new(RefCell::new(Ui {
         k,
         nav: Nav::default(),
@@ -654,6 +924,8 @@ pub fn run(win: &FindWindow, phone: Rc<dyn AppPhone>) {
         page: screens::PageKind::None,
         back_to: Vec::new(),
         page_from_settings: false,
+        join_link_seen: String::new(),
+        side: None,
         area_pick: (find::area::DEFAULT_KM, find::area::DEFAULT_HOURS),
         form: screens::Form::default(),
         asking: String::new(),
@@ -740,6 +1012,7 @@ pub fn run(win: &FindWindow, phone: Rc<dyn AppPhone>) {
         if let Some(place) = phone.opened_at() {
             screens::opened(win, &mut s, phone.as_ref(), &place);
         }
+        join_link_opened(win, &mut s, phone.as_ref());
     }
     // the map's events each fifth of a second; the tab from what's kept every 5 seconds; watching renewed each minute
     let timer = slint::Timer::default();
@@ -759,6 +1032,9 @@ pub fn run(win: &FindWindow, phone: Rc<dyn AppPhone>) {
                 }
                 if let Some(place) = phone.opened_at() {
                     screens::opened(&win, &mut s, phone.as_ref(), &place);
+                }
+                if ticks.is_multiple_of(5) {
+                    join_link_opened(&win, &mut s, phone.as_ref());
                 }
                 extra::drain(&win, &mut s, phone.as_ref());
                 // Are you OK?'s seconds, each second; at nought the family is told (unless the background did)
@@ -844,7 +1120,12 @@ fn wire(win: &FindWindow, st: &St, phone: &Rc<dyn AppPhone>) {
     on!(on_undo, |win, st, phone| {
         undo(&win, st, phone);
     });
+    on!(on_side_tapped, |win, st, phone, id: SharedString| {
+        screens::side_tapped(&win, st, phone, &id);
+    });
     on!(on_tab_chosen, |win, st, phone, i: i32| {
+        st.side = None;
+        win.set_side_open(false);
         win.set_tab(i);
         win.set_search(SharedString::new());
         st.pill = 0;
@@ -957,25 +1238,31 @@ fn wire(win: &FindWindow, st: &St, phone: &Rc<dyn AppPhone>) {
         win.set_link_secret(false);
     });
     on!(on_link_done, |win, st, phone, text: SharedString| {
+        let _ = phone;
+        // the dialog now only asks a locked backup's password (joining is Plenty Core's flow)
         if st.locked_backup.is_some() {
             more_pages::backup_password(&win, st, &text);
-            return;
         }
-        match phone.join(&text) {
-            Ok(()) => {
-                win.set_dialog(0);
-                st.k.state.phone_only = false;
-                let _ = st.k.save();
-                let m = st.k.state.sync_minutes;
-                phone.every(jobs::SYNC, if m > 0 { m } else { 15 });
-                phone.run_job(jobs::SYNC, true);
-                if st.k.state.welcomed {
-                    screens::show_tab(&win, st, phone);
-                } else {
-                    screens::first_steps(&win, st, phone, true);
-                }
-            }
-            Err(e) => win.set_link_problem(e.into()),
+    });
+    on!(on_help_web, |win, st, phone| {
+        settings_action(&win, st, phone, "help_web");
+    });
+    on!(on_fb_sent, |win,
+                     st,
+                     phone,
+                     email: bool,
+                     message: SharedString,
+                     add: bool| {
+        let _ = st;
+        let form = plenty_ui::feedback::Form::new(&pages::app(), &feedback_details(phone));
+        let link = if email {
+            form.email(&message, add)
+        } else {
+            form.github(&message, add)
+        };
+        match link {
+            Some(l) => phone.open_link(&l),
+            None => say(&win, &w("plenty_core_feedback_empty"), false),
         }
     });
     on!(on_page_back, |win, st, phone| {

@@ -41,6 +41,13 @@
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
+            <!-- Plenty Connect: the server's QR code and join links are plentyconnect://join?… (opens Join Plenty Connect) -->
+            <intent-filter>
+                <action android:name="android.intent.action.VIEW" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <category android:name="android.intent.category.BROWSABLE" />
+                <data android:scheme="plentyconnect" android:host="join" />
+            </intent-filter>
         </activity>
         <!-- location all the time: plenty-shell's PlentyTracking, with its notification "Sharing your location with Family" -->
         <service android:name="org.plentysoftware.shell.PlentyRing" android:exported="false"

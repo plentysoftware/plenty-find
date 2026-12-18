@@ -303,6 +303,99 @@ impl crate::AppPhone for Android<'static> {
     fn joined(&self) -> bool {
         client(self.0).is_some_and(|c| c.is_joined())
     }
+    fn join_link_opened(&self) -> Option<String> {
+        plenty_shell::widget::opened_link(self.0, "plentyconnect")
+    }
+    fn join_host(&self) -> Option<Rc<dyn plenty_ui::join_start::Host>> {
+        let p: &'static ShellPhone = self.0;
+        let host = plenty_shell::join::ShellJoin::new(
+            p,
+            &w("app_name"),
+            move || client(p).is_some_and(|c| c.is_joined() && !c.needs_rejoin()),
+            move |link, _now| {
+                let c = client(p).ok_or_else(|| w("plenty_connect_bad_link"))?;
+                let name = plenty_shell::phone::device_name(p);
+                c.join(&link, &name, None).map_err(|e| e.message)?;
+                let _ = slint::invoke_from_event_loop(|| {
+                    let Some(win) = crate::window() else { return };
+                    crate::with_state(|st, phone| crate::joined_now(&win, st, phone));
+                });
+                Ok(())
+            },
+        )
+        .with_syncs(vec![w("fd_syncs")]);
+        Some(Rc::new(host))
+    }
+    fn set_photo(&self, pick: bool) {
+        let p: &'static ShellPhone = self.0;
+        let Some(c) = client(p).filter(|c| c.is_joined()) else {
+            return;
+        };
+        let said = |text: String| {
+            let _ = slint::invoke_from_event_loop(move || {
+                if let Some(win) = crate::window() {
+                    crate::say(&win, &text, false);
+                }
+            });
+        };
+        if !pick {
+            std::thread::spawn(move || {
+                said(match plenty_sync::people_photos::remove(&c) {
+                    Ok(()) => w("fd_photo_removed"),
+                    Err(e) => e.message,
+                });
+            });
+            return;
+        }
+        let _ = plenty_shell::files::pick(p, &plenty_shell::files::Pick::Image, move |got| {
+            let Some(bytes) = got.and_then(|a| plenty_shell::files::read(p, &a).ok()) else {
+                return;
+            };
+            std::thread::spawn(move || {
+                // small first: 256 px on its longest side, a JPEG (the server keeps up to 64 KB)
+                let small = plenty_ui::picture::decode(
+                    &bytes,
+                    &plenty_ui::picture::Read {
+                        max_side: 256,
+                        upright: true,
+                    },
+                )
+                .and_then(|pic| pic.fitted(256).to_jpeg(80));
+                said(match small {
+                    Ok(jpeg) => match plenty_sync::people_photos::set(&c, &jpeg) {
+                        Ok(_) => w("fd_photo_done"),
+                        Err(e) => e.message,
+                    },
+                    Err(_) => w("fd_photo_not_picture"),
+                });
+            });
+        });
+    }
+    fn lock_screen(&self, id: &str) {
+        lock_words(id);
+    }
+    fn privacy_apply(&self, shared: &plenty_ui::shared::Shared) -> Option<String> {
+        privacy_on(self.0, shared)
+    }
+    fn privacy(&self, now: i64) -> plenty_ui::privacy::Privacy {
+        let offset = jiff::Timestamp::from_millisecond(now)
+            .map(|t| i64::from(t.to_zoned(find_logic::phone::tz(self)).offset().seconds()) * 1000)
+            .unwrap_or(0);
+        plenty_shell::privacy_round::privacy(
+            plenty_shell::privacy_round::online_pieces(true),
+            plenty_shell::privacy_round::genuine(self.0),
+            now,
+            offset,
+        )
+    }
+    fn about_phone(&self) -> (String, i32, String) {
+        let sdk = plenty_shell::phone::sdk(self.0);
+        (
+            crate::android_version(sdk),
+            sdk,
+            plenty_shell::phone::device_name(self.0),
+        )
+    }
     fn join(&self, link: &str) -> Result<(), String> {
         let Some(link) = plenty_sync::link::JoinLink::parse(link) else {
             return Err(w("plenty_connect_bad_link"));
@@ -606,7 +699,83 @@ impl crate::AppPhone for Android<'static> {
             },
         );
     }
+    fn map_copies(&self) -> Vec<(String, String, String)> {
+        let maps = MAPS.lock().ok().and_then(|m| m.clone());
+        let copying = COPYING
+            .lock()
+            .ok()
+            .and_then(|c| c.as_ref().map(|x| (x.0.clone(), x.1, x.2)));
+        let mut out = Vec::new();
+        for c in maps
+            .map(|m| m.countries)
+            .unwrap_or_default()
+            .into_iter()
+            .filter(|c| c.ready)
+        {
+            let Some(path) = copy_path(self.0, &c.code) else {
+                continue;
+            };
+            let state = match &copying {
+                Some((code, done, total)) if *code == c.code => {
+                    let pct = if *total > 0 { done * 100 / total } else { 0 };
+                    format!("fetching:{pct}")
+                }
+                _ if path.exists() => "kept".into(),
+                _ if plenty_sync::download::so_far(&path) > 0 => "part".into(),
+                _ => String::new(),
+            };
+            out.push((
+                c.code.clone(),
+                plenty_ui::region::country_name(&c.code),
+                state,
+            ));
+        }
+        out
+    }
+    fn map_copy(&self, code: &str, act: &str) -> Result<(), String> {
+        let path = copy_path(self.0, code).ok_or_else(|| w("fd_copy_failed"))?;
+        match act {
+            "get" => copy_start(self.0, code),
+            "stop" => {
+                if let Ok(g) = COPYING.lock() {
+                    if let Some(x) = g.as_ref().filter(|x| x.0 == code) {
+                        x.3.store(true, Ordering::Relaxed);
+                    }
+                }
+                Ok(())
+            }
+            _ => {
+                let _ = std::fs::remove_file(&path);
+                plenty_sync::download::forget(&path);
+                Ok(())
+            }
+        }
+    }
     fn map_style(&self, dark: bool, fallback: bool) -> String {
+        // a copy on this phone first (works with no server and no internet), then the server's, then OpenFreeMap
+        let kept: Vec<String> = MAPS
+            .lock()
+            .ok()
+            .and_then(|m| m.clone())
+            .map(|m| m.countries)
+            .unwrap_or_default()
+            .iter()
+            .filter_map(|c| copy_path(self.0, &c.code).filter(|p| p.exists()))
+            .map(|p| format!("pmtiles://file://{}", p.display()))
+            .collect();
+        if !kept.is_empty() {
+            let glyphs = client(self.0)
+                .filter(|c| c.is_joined())
+                .and_then(|c| c.last_worked().or_else(|| c.home()).or_else(|| c.away()))
+                .zip(MAPS.lock().ok().and_then(|m| m.clone()))
+                .map(|(base, m)| plenty_sync::maptiles::server_files(&base, &m).glyphs)
+                .unwrap_or_default();
+            let files = plenty_sync::maptiles::Files {
+                tiles: kept,
+                glyphs,
+            };
+            return plenty_sync::maptiles::style(&files, dark, false);
+        }
         // the household's server first, when it has a country ready and the map token still works
         let base = client(self.0)
             .filter(|c| c.is_joined())
@@ -638,6 +807,113 @@ impl crate::AppPhone for Android<'static> {
 }
 
 /// Keeps what the server said about its country maps: for the map's style, and for the screens.
+/// A country's map kept on this phone (Settings › Maps › On this phone; Plenty Core 0.33.0's download that carries
+/// on): the file, beside its `.part` while it comes.
+fn copy_path(p: &ShellPhone, code: &str) -> Option<PathBuf> {
+    data_dir(p).map(|d| d.join("maps").join(format!("{code}.pmtiles")))
+}
+
+/// The copy being fetched now: (country, bytes so far, the whole size), and its Stop.
+static COPYING: Mutex<Option<(String, u64, u64, Arc<AtomicBool>)>> = Mutex::new(None);
+
+/// Starts (or carries on) fetching a country's map from the household's server, away from the screen.
+fn copy_start(p: &'static ShellPhone, code: &str) -> Result<(), String> {
+    let busy = COPYING.lock().map(|c| c.is_some()).unwrap_or(true);
+    if busy {
+        return Err(w("fd_copy_busy"));
+    }
+    // Settings › Maps › This phone: only on Wi-Fi, or ask before mobile data (a country is hundreds of MB)
+    if plenty_shell::net::local_address(p).is_none() {
+        if let Some(k) = kept(p) {
+            if k.on("maps.wifi_only") {
+                return Err(w("fd_copy_wifi_only"));
+            }
+            if k.on("maps.ask_data") {
+                return Err(w("fd_copy_ask_data"));
+            }
+        }
+    }
+    let c = client(p)
+        .filter(|c| c.is_joined())
+        .ok_or_else(|| w("fd_needs_server"))?;
+    let base = c
+        .last_worked()
+        .or_else(|| c.home())
+        .or_else(|| c.away())
+        .ok_or_else(|| w("fd_needs_server"))?;
+    let maps = MAPS
+        .lock()
+        .ok()
+        .and_then(|m| m.clone())
+        .ok_or_else(|| w("fd_copy_no_map"))?;
+    let country = maps
+        .countries
+        .iter()
+        .find(|x| x.code == code && x.ready)
+        .cloned()
+        .ok_or_else(|| w("fd_copy_no_map"))?;
+    if !maps.token_ok(crate::now_ms()) {
+        return Err(w("fd_copy_no_map"));
+    }
+    let to = copy_path(p, code).ok_or_else(|| w("fd_copy_failed"))?;
+    if let Some(dir) = to.parent() {
+        std::fs::create_dir_all(dir).map_err(|_| w("fd_copy_failed"))?;
+    }
+    let url = format!(
+        "{}/api/v1/maps/t/{}/{}.pmtiles",
+        base.trim_end_matches('/'),
+        maps.token,
+        code
+    );
+    let stop = Arc::new(AtomicBool::new(false));
+    if let Ok(mut g) = COPYING.lock() {
+        *g = Some((
+            code.to_string(),
+            plenty_sync::download::so_far(&to),
+            country.bytes,
+            stop.clone(),
+        ));
+    }
+    let code = code.to_string();
+    std::thread::spawn(move || {
+        let http = plenty_sync::http::UreqHttp::new();
+        let d = plenty_sync::download::Download {
+            http: &http,
+            url: &url,
+            to: &to,
+            size: (country.bytes > 0).then_some(country.bytes),
+            stop: Some(&stop),
+            headers: Vec::new(),
+        };
+        let r = plenty_sync::download::download(&d, &mut |done, total| {
+            if let Ok(mut g) = COPYING.lock() {
+                if let Some(x) = g.as_mut() {
+                    x.1 = done;
+                    x.2 = total.unwrap_or(x.2);
+                }
+            }
+        });
+        if let Ok(mut g) = COPYING.lock() {
+            *g = None;
+        }
+        let said = match r {
+            Ok(_) => find_logic::fill("fd_copy_done", &[&plenty_ui::region::country_name(&code)]),
+            Err(plenty_sync::download::Failed::Stopped) => w("fd_copy_stopped"),
+            Err(e) => find_logic::fill("fd_copy_problem", &[&e.to_string()]),
+        };
+        let _ = slint::invoke_from_event_loop(move || {
+            let Some(win) = crate::window() else { return };
+            crate::with_state(|st, phone| {
+                crate::say(&win, &said, false);
+                if win.get_screen() == crate::screen::SETTINGS {
+                    crate::show_settings(&win, st, phone);
+                }
+            });
+        });
+    });
+    Ok(())
+}
+
 fn keep_maps(maps: &plenty_sync::maptiles::Maps) {
     if let Ok(mut m) = MAPS.lock() {
         *m = Some(maps.clone());
@@ -1026,8 +1302,60 @@ fn other_sync_here(
     ran
 }
 
+/// The household's photos, kept on this phone: only the changed ones come down, and gone ones go
+/// (`people_photos::to_fetch` and `to_forget`, against the hashes kept in `photos.json`).
+fn photos_down(c: &Client, dir: &std::path::Path) {
+    use plenty_sync::people_photos as pp;
+    if !c.hello().map(|h| pp::has_photos(&h)).unwrap_or(false) {
+        return;
+    }
+    let Ok(list) = pp::list(c) else { return };
+    let kept = dir.join("photos.json");
+    let mut have: std::collections::HashMap<String, String> = std::fs::read(&kept)
+        .ok()
+        .and_then(|b| serde_json::from_slice(&b).ok())
+        .unwrap_or_default();
+    let _ = std::fs::create_dir_all(dir);
+    for person in pp::to_forget(&have, &list) {
+        let _ = std::fs::remove_file(dir.join(format!("{person}.jpg")));
+        have.remove(&person);
+    }
+    for person in pp::to_fetch(&have, &list) {
+        if let Ok(bytes) = pp::get(c, &person) {
+            if std::fs::write(dir.join(format!("{person}.jpg")), &bytes).is_ok() {
+                if let Some(s) = list.iter().find(|s| s.person == person) {
+                    have.insert(person.clone(), s.hash.clone());
+                }
+            }
+        }
+    }
+    if let Ok(b) = serde_json::to_vec(&have) {
+        let _ = std::fs::write(&kept, b);
+    }
+}
+
+/// What notifications show on a locked phone (Settings › Notifications › On the lock screen).
+fn lock_words(id: &str) {
+    plenty_shell::lockscreen::set_lock_screen(plenty_shell::lockscreen::from_setting(
+        id,
+        &w("app_name"),
+        &w("fd_lock_words"),
+    ));
+}
+
+/// The privacy round (Plenty Core 0.33.0): Find goes online and shares files (exports), so every online piece.
+fn privacy_on(p: &ShellPhone, shared: &plenty_ui::shared::Shared) -> Option<String> {
+    plenty_shell::privacy_round::start(p.files(), plenty_shell::privacy_round::online_pieces(true));
+    plenty_shell::privacy_round::apply(shared)
+}
+
 /// Background work: sharing (the service's job), Plenty Connect's sync, the nightly clean-up.
 fn background_hook(job: &str, p: &ShellPhone) -> bool {
+    // the privacy round and the lock screen's words before a background job (it may show notifications)
+    if let Some(k) = kept(p) {
+        let _ = privacy_on(p, &plenty_ui::shared::Shared::from_prefs(&k.state.shared));
+        lock_words(&k.text("notify.lock_screen"));
+    }
     if job == plenty_shell::tracking::JOB {
         sharing_loop(p);
         return true;
@@ -1042,6 +1370,7 @@ fn background_hook(job: &str, p: &ShellPhone) -> bool {
     if job.starts_with(jobs::SYNC) {
         if let Some(c) = client(p).filter(|c| c.is_joined()) {
             let _ = find_logic::sync::round(&c, &mut k, &android);
+            photos_down(&c, &k.dir().join("photos"));
         }
     }
     if job.starts_with(jobs::TIDY) {

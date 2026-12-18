@@ -78,6 +78,7 @@ keys! {
     "notify.maps" => true, false;
     "notify.drives" => true, false;
     "notify.looked" => false, false;
+    "notify.lock_screen" => "everything", false;
 }
 
 /// A key's default.
