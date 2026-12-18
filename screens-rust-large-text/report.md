@@ -2,7 +2,9 @@
 
 ## Problems
 
-None.
+- large-text: the walk didn't come back to Settings (it ended on another app)
+
+The app's language: en-AU.
 
 ## large-text
 
@@ -10,77 +12,98 @@ None.
 - `002.png` large-text: first open 2
 - `003.png` large-text: first open 3
 - `004.png` large-text: first open 4
-- `005.png` large-text: main screen
-- `006.png` large-text: Settings
-- `007.png` large-text: Settings › Plenty Connect
+- `005.png` large-text: first open 5
+- `006.png` large-text: main screen
+- `007.png` large-text: the People tab
+  - People tab: pictured
+- `008.png` large-text: the Places tab
+  - Places tab: pictured
+- `009.png` large-text: Settings
+- `010.png` large-text: Settings › Plenty Connect
   - Plenty Connect: opened Plenty Connect
-- `008.png` large-text: Settings › Plenty Connect › Paste a join link (over the page)
+- `011.png` large-text: Settings › Plenty Connect › Paste a join link (over the page)
   - Paste a join link: opened a dialog
-- `009.png` large-text: Settings › Other ways to sync
+- `012.png` large-text: Settings › Other ways to sync
   - Other ways to sync: opened Other ways to sync
-  - Sync with another device, Off: did nothing on screen
-- `010.png` large-text: Settings › Your data
+- `013.png` large-text: Settings › Other ways to sync › Sync with another device, Off
+  - Sync with another device, Off: opened Sync with another device
+- `014.png` large-text: Settings › Other ways to sync › Sync with another device, Off › Pair a device
+  - Pair a device: opened Pair a device
+- `015.png` large-text: Settings › Your data
   - Your data: opened Your data
   - Choose what to export: opened another app or Android's own screen
   - Choose what to import: opened another app or Android's own screen
-- `011.png` large-text: Settings › Your data › Transfer between devices
+- `016.png` large-text: Settings › Your data › Transfer between devices
   - Transfer between devices: opened Move your data
-  - Save to a folder: did nothing on screen
-  - Share: did nothing on screen
-  - Send to a device nearby: did nothing on screen
+  - Save to a folder: opened another app or Android's own screen
+  - Share: opened another app or Android's own screen
+- `017.png` large-text: Settings › Your data › Transfer between devices › Send to a device nearby
+  - Send to a device nearby: opened Send to a device nearby
   - From a file: opened another app or Android's own screen
   - Scan another device's code: did nothing on screen
   - What's stored: did nothing on screen
   - Backups: did nothing on screen
-- `012.png` large-text: Settings › Recycle bin
+- `018.png` large-text: Settings › Recycle bin
   - Recycle bin: opened Recycle bin
-- `013.png` large-text: Settings › Recycle bin › Use the recycle bin (switched)
+- `019.png` large-text: Settings › Recycle bin › Use the recycle bin (switched)
   - Use the recycle bin: switched on, then back
-- `014.png` large-text: Settings › Sharing my location
+- `020.png` large-text: Settings › Sharing my location
   - Sharing my location: opened Sharing my location
-- `015.png` large-text: Settings › Sharing my location › Share my location (switched)
+- `021.png` large-text: Settings › Sharing my location › Share my location. Nothing is shared until you join Plenty Connect (switched)
+  - Share my location. Nothing is shared until you join Plenty Connect: switched on, then back
+- `022.png` large-text: Settings › Sharing my location › Share my location (switched)
   - Share my location: switched on, then back
-- `016.png` large-text: Settings › Sharing my location › Who can see me
+- `023.png` large-text: Settings › Sharing my location › Who can see me
   - Who can see me: opened Who can see me
-- `017.png` large-text: Settings › Sharing my location › Who can see me › New people in Family see me. Anyone who joins later starts with everything (switched)
+- `024.png` large-text: Settings › Sharing my location › Who can see me › New people in Family see me. Anyone who joins later starts with everything (switched)
   - New people in Family see me. Anyone who joins later starts with everything: switched (no change shown), then back
-- `018.png` large-text: Settings › Sharing my location › Who can see me › New people in Family see me (switched)
+- `025.png` large-text: Settings › Sharing my location › Who can see me › New people in Family see me (switched)
   - New people in Family see me: switched (no change shown), then back
-- `019.png` large-text: Settings › Sharing my location › Pause sharing, Off. For a time, or until a time (over the page)
+- `026.png` large-text: Settings › Sharing my location › Pause sharing, Off. For a time, or until a time (over the page)
   - Pause sharing, Off. For a time, or until a time: opened a dialog
-- `020.png` large-text: Settings › Sharing my location › Show only my area. A 2 km circle instead of the exact spot, for up to 6 hours
+- `027.png` large-text: Settings › Sharing my location › Show only my area. A 2 km circle instead of the exact spot, for up to 6 hours
   - Show only my area. A 2 km circle instead of the exact spot, for up to 6 hours: opened Show only my area
-  - 1 km: did nothing on screen
-  - 2 km: did nothing on screen
-  - 5 km: did nothing on screen
-  - 10 km: did nothing on screen
-  - 1 h: did nothing on screen
-  - 3 h: did nothing on screen
-- `021.png` large-text: Settings › Sharing my location › Show only my area. A 2 km circle instead of the exact spot, for up to 6 hours › 6 h (over the page)
-  - 6 h: changed the page
-- `022.png` large-text: Settings › Sharing my location › Show only my area. A 2 km circle instead of the exact spot, for up to 6 hours › Show only my area. 10 km · 6 h (over the page)
-  - Show only my area. 10 km · 6 h: changed the page
-- `023.png` large-text: Settings › Sharing my location › Share for a while. Needs Plenty Connect: there's nobody to tell yet
+- `028.png` large-text: Settings › Sharing my location › Show only my area. A 2 km circle instead of the exact spot, for up to 6 hours › 1 km (switched)
+  - 1 km: switched on, then back
+- `029.png` large-text: Settings › Sharing my location › Show only my area. A 2 km circle instead of the exact spot, for up to 6 hours › 2 km (switched)
+  - 2 km: switched (no change shown), then back
+- `030.png` large-text: Settings › Sharing my location › Show only my area. A 2 km circle instead of the exact spot, for up to 6 hours › 5 km (switched)
+  - 5 km: switched on, then back
+- `031.png` large-text: Settings › Sharing my location › Show only my area. A 2 km circle instead of the exact spot, for up to 6 hours › 10 km (switched)
+  - 10 km: switched on, then back
+- `032.png` large-text: Settings › Sharing my location › Show only my area. A 2 km circle instead of the exact spot, for up to 6 hours › 1 h (switched)
+  - 1 h: switched on, then back
+- `033.png` large-text: Settings › Sharing my location › Show only my area. A 2 km circle instead of the exact spot, for up to 6 hours › 3 h (switched)
+  - 3 h: switched (no change shown), then back
+- `034.png` large-text: Settings › Sharing my location › Show only my area. A 2 km circle instead of the exact spot, for up to 6 hours › 6 h (switched)
+  - 6 h: switched on, then back
+- `035.png` large-text: Settings › Sharing my location › Show only my area. A 2 km circle instead of the exact spot, for up to 6 hours › Show only my area · 2 km for 3 h (over the page)
+  - Show only my area · 2 km for 3 h: changed the page
+- `036.png` large-text: Settings › Sharing my location › Share for a while. Needs Plenty Connect: there's nobody to tell yet
   - Share for a while. Needs Plenty Connect: there's nobody to tell yet: opened Share for a while
-  - When someone's watching, Every 5 sec: did nothing on screen
-- `024.png` large-text: Settings › Sharing my location › When driving, Every 15 sec (over the page)
+- `037.png` large-text: Settings › Sharing my location › When driving, Every 15 sec (over the page)
   - When driving, Every 15 sec: opened a dialog
-- `025.png` large-text: Settings › Sharing my location › When walking, Every minute or 100 m (over the page)
+- `038.png` large-text: Settings › Sharing my location › When walking, Every minute or 100 m (over the page)
   - When walking, Every minute or 100 m: opened a dialog
-  - When still, GPS off until you move: did nothing on screen
-  - Slow down when the battery is low, Below 15%: did nothing on screen
-- `026.png` large-text: Settings › Sharing my location › Share my battery level (switched)
+- `039.png` large-text: Settings › Sharing my location › Slow down when the battery is low, Below 15% (over the page)
+  - Slow down when the battery is low, Below 15%: opened a dialog
+- `040.png` large-text: Settings › Sharing my location › Share my battery level (switched)
   - Share my battery level: switched on, then back
-  - Battery use this week, Shows here after a few days. Measured on this phone: did nothing on screen
+  - If Android keeps stopping Find: opened another app or Android's own screen
+- `041.png` large-text: Settings › Sharing my location › Show who looked at me. And let others see when you look at them (switched)
+  - Show who looked at me. And let others see when you look at them: switched on, then back
+- `042.png` large-text: Settings › Sharing my location › Show who looked at me (switched)
+  - Show who looked at me: switched on, then back
   - Driving and safety: did nothing on screen
-- `027.png` large-text: Settings › Location history
+- `043.png` large-text: Settings › Location history
   - Location history: opened Location history
-- `028.png` large-text: Settings › Location history › Keep location history (switched)
+- `044.png` large-text: Settings › Location history › Keep location history (switched)
   - Keep location history: switched on, then back
-- `029.png` large-text: Settings › Location history › Keep it for a number of days, 30 days
+- `045.png` large-text: Settings › Location history › Keep it for a number of days, 30 days
   - Keep it for a number of days, 30 days: opened Keep history for
-- `030.png` large-text: Settings › Location history › Keep it for a number of days, 30 days › Save (back to Location history)
+- `046.png` large-text: Settings › Location history › Keep it for a number of days, 30 days › Save (back to Location history)
   - Save: closed Keep history for, back to Location history
   - (opened Keep history for again to carry on)
-  - (came back to Keep history for, not Location history)
-  - (came back to Keep history for, not Settings)
+- `047.png` large-text: Settings › Location history › Export my history. GPX, KML or CSV (over the page)
+  - Export my history. GPX, KML or CSV: changed the page
+  - (came back to , not Settings)
