@@ -1,32 +1,32 @@
 # screens-rust-dark: success
 
-- commit: 7e3e1a28a867f0ba133c65bdedd6b68c428a5024
+- commit: 085172605ee9470f172d77c24ae847a2b94c9fe2
 - ref: rust
-- run: https://github.com/plentysoftware/plenty-find/actions/runs/50046757196
-- time: 2026-12-17T12:27:57Z
+- run: https://github.com/plentysoftware/plenty-find/actions/runs/50244520559
+- time: 2026-12-18T08:00:03Z
 
 ## Errors
 ```
 ```
 ## End of the log
 ```
+
+> Task :shell-map:compileDebugKotlin NO-SOURCE
+> Task :shell:bundleLibCompileToJarDebug
+> Task :shell-map:compileDebugJavaWithJavac
+> Task :shell-map:bundleLibCompileToJarDebug
+> Task :app:mergeDebugAssets
 > Task :app:compileDebugKotlin NO-SOURCE
 > Task :app:compileDebugJavaWithJavac
-> Task :app:generateDebugAssets UP-TO-DATE
-> Task :shell:generateDebugAssets UP-TO-DATE
-> Task :shell:mergeDebugAssets
-> Task :shell-map:generateDebugAssets UP-TO-DATE
-> Task :shell-map:mergeDebugAssets
-> Task :app:mergeDebugAssets
 > Task :app:compressDebugAssets
 > Task :app:generateDebugGlobalSynthetics
 > Task :app:compressDebugJavaRes NO-SOURCE
 > Task :shell:compressDebugJavaRes NO-SOURCE
 > Task :shell-map:compressDebugJavaRes NO-SOURCE
-> Task :app:desugarDebugFileDependencies
-> Task :shell-map:bundleLibRuntimeToDirDebug
-> Task :app:checkDebugDuplicateClasses
 > Task :app:mergeDebugJavaResource
+> Task :app:desugarDebugFileDependencies
+> Task :app:checkDebugDuplicateClasses
+> Task :shell-map:bundleLibRuntimeToDirDebug
 > Task :shell:bundleLibRuntimeToDirDebug
 > Task :shell:writeDebugAarMetadata
 > Task :shell-map:writeDebugAarMetadata
@@ -36,14 +36,15 @@
 > Task :app:createDebugCompatibleScreenManifests
 > Task :app:extractDeepLinksDebug
 > Task :shell:extractDeepLinksDebug
+> Task :app:mergeDebugResources
+> Task :shell-map:extractDeepLinksDebug
+> Task :shell-map:processDebugManifest
 
 > Task :shell:processDebugManifest
 /home/runner/work/plenty-find/plenty-find/plenty-core/crates/plenty-shell/android/src/main/AndroidManifest.xml:95:9-96:96 Warning:
 	activity#com.journeyapps.barcodescanner.CaptureActivity@android:screenOrientation was tagged at AndroidManifest.xml:95 to replace other declarations but no other declaration present
 
-> Task :shell-map:extractDeepLinksDebug
-> Task :shell-map:processDebugManifest
-> Task :app:mergeDebugResources
+> Task :shell:mapDebugSourceSetPaths
 
 > Task :app:processDebugMainManifest
 /home/runner/work/plenty-find/plenty-find/android/app/src/main/AndroidManifest.xml:32:37-70 Warning:
@@ -61,7 +62,6 @@ The AGP Upgrade Assistant can remove the attribute from the AndroidManifest.xml 
 	uses-permission#android.permission.READ_CONTACTS was tagged at AndroidManifest.xml:0 to remove other declarations but no other declaration present
 
 > Task :app:processDebugManifest
-> Task :shell:mapDebugSourceSetPaths
 > Task :app:processDebugManifestForPackage
 > Task :shell:compileDebugLibraryResources
 > Task :shell-map:mapDebugSourceSetPaths
@@ -85,23 +85,22 @@ Unable to strip the following libraries, packaging them as they are: libmaplibre
 > Task :app:validateSigningDebug
 > Task :app:writeDebugAppMetadata
 > Task :app:writeDebugSigningConfigVersions
+> Task :app:mergeLibDexDebug
 > Task :shell:checkDebugAarMetadata
 > Task :shell:stripDebugDebugSymbols NO-SOURCE
 > Task :shell:copyDebugJniLibsProjectAndLocalJars
-> Task :app:mergeLibDexDebug
 > Task :shell:extractDebugAnnotations
 > Task :shell:extractDeepLinksForAarDebug
 > Task :shell:mergeDebugGeneratedProguardFiles
 > Task :shell:mergeDebugConsumerProguardFiles
 > Task :shell:prepareDebugArtProfile
 > Task :shell:prepareLintJarForPublish
+> Task :shell-map:stripDebugDebugSymbols NO-SOURCE
 > Task :shell:mergeDebugJavaResource
+> Task :shell-map:checkDebugAarMetadata
 > Task :shell:syncDebugLibJars
 > Task :shell:bundleDebugAar
 > Task :shell:assembleDebug
-> Task :shell-map:stripDebugDebugSymbols NO-SOURCE
-> Task :shell-map:checkDebugAarMetadata
-> Task :shell-map:copyDebugJniLibsProjectAndLocalJars
 > Task :shell-map:extractDebugAnnotations
 > Task :shell-map:extractDeepLinksForAarDebug
 > Task :shell-map:mergeDebugGeneratedProguardFiles
@@ -109,13 +108,14 @@ Unable to strip the following libraries, packaging them as they are: libmaplibre
 > Task :shell-map:prepareDebugArtProfile
 > Task :shell-map:mergeDebugJavaResource
 > Task :shell-map:prepareLintJarForPublish
+> Task :shell-map:copyDebugJniLibsProjectAndLocalJars
 > Task :shell-map:syncDebugLibJars
 > Task :shell-map:bundleDebugAar
 > Task :shell-map:assembleDebug
 > Task :app:packageDebug
 > Task :app:createDebugApkListingFileRedirect
 > Task :app:assembleDebug
-gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run_5-1797508586097.json
+gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run_5-1797577374177.json
 
 [Incubating] Problems report is available at: file:///home/runner/work/plenty-find/plenty-find/android/build/reports/problems/problems-report.html
 
@@ -129,5 +129,5 @@ BUILD SUCCESSFUL in 22s
 91 actionable tasks: 91 executed
 Consider enabling configuration cache to speed up this build: https://docs.gradle.org/9.8.2/userguide/configuration_cache_enabling.html
 made-up person seeded and screenshots allowed (files/rust: 2 files)
-84 screenshots, 0 problems: out/report.md
+137 screenshots, 0 problems: out/report.md
 ```
