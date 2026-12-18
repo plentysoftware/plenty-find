@@ -1,6 +1,7 @@
 # Plenty Find: status
 
 ## 0.22.0 ready (18 Dec 2026, the alignment round): on Plenty Core 0.32.0, not released (the main session releases)
+- **Paused (18 Dec, heat):** 3e0209b pushed (Export with nothing kept as a dialog); its Build 50254515469 and Screens 50254515470 were queued. 0851726: Build 50244520548 green; Screens 50244520559 green on five screens, large text red on Export my history's passing message (fixed in 3e0209b). Next: watch 3e0209b's runs to green.
 - **Version** 0.22.0, VERSION_CODE 2 (APKs 21, 22, 23). Submodule at Core `origin/main` 43bf3ad (0.32.0's content; the
   `v0.32.0` tag is the same code). Release note `.github/release-note.md` written for Declan's users.
 - **Core 0.32.0 moves:** `Tapped::Move` answered in `more_pages::moved` (Save to a folder through `save_file`, Share,
