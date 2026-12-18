@@ -1,133 +1,133 @@
 # screens-rust-sideways: failure
 
-- commit: 2fac9b3f10663b2df1e6bf53330575332d01944c
+- commit: 9cc433106456ded1380a1527e26b05f43af01782
 - ref: rust
-- run: https://github.com/plentysoftware/plenty-find/actions/runs/50375845909
-- time: 2026-12-18T22:22:02Z
+- run: https://github.com/plentysoftware/plenty-find/actions/runs/50407319250
+- time: 2026-12-18T23:58:04Z
 
 ## Errors
 ```
 ```
 ## End of the log
 ```
-walk: sideways: Settings › Sharing my location › Share for a while. Needs Plenty Connect: there's nobody to tell yet
-walk: sideways: Settings › Sharing my location › When driving, Every 15 sec
-walk: sideways: Settings › Sharing my location › When walking, Every minute or 100 m
-walk: sideways: Settings › Sharing my location › Slow down when the battery is low, Below 15%
-walk: sideways: Settings › Sharing my location › Share my battery level
-walk: sideways: Settings › Sharing my location › If Android keeps stopping Find
-walk: sideways: Settings › Sharing my location › Show who looked at me. And let others see when you look at them
-walk: sideways: Settings › Sharing my location › Show who looked at me
-walk: sideways: Settings › Driving and safety
-walk: sideways: Settings › Driving and safety › Notice drives. Starts when you're moving faster than 25 km/h
-walk: sideways: Settings › Driving and safety › Notice drives
-walk: sideways: Settings › Driving and safety › Show my speed on the map
-walk: sideways: Settings › Driving and safety › Keep drive details, Same as history
-walk: sideways: Settings › Driving and safety › Who sees my drives and reports
-walk: sideways: Settings › Driving and safety › Time to answer, 60 seconds
-walk: sideways: Settings › Driving and safety › Who's told, Everyone who sees you
-walk: sideways: Settings › Driving and safety › Fast driving, Over 110 km/h
-walk: sideways: Settings › Driving and safety › Hard braking and fast starts
-walk: sideways: Settings › Driving and safety › Phone in use while moving. Only when the screen is unlocked while you're driving
-walk: sideways: Settings › Driving and safety › Phone in use while moving
-walk: sideways: Settings › Driving and safety › Weekly drive summary
-walk: sideways: Settings › Driving and safety › Try Are you OK?
-walk: sideways: Settings › Location history
-walk: sideways: Settings › Location history › Keep location history
-walk: sideways: Settings › Location history › Keep it for a number of days, 30 days
-walk: sideways: Settings › Location history › Keep it for a number of days, 30 days › Save
-walk: sideways: Settings › Location history › Export my history. GPX, KML or CSV
-PROBLEM: sideways: Settings › Location history › Export my history. GPX, KML or CSV: the walk lost its place: the app went away (closed, or another app came in front) (picture 064.png)
-RECOVERED: sideways: back on Settings › Location history, Export my history. GPX, KML or CSV skipped, carrying on
-walk: sideways: Settings › Places and alerts
-walk: sideways: Settings › Maps
-walk: sideways: Settings › Maps › Download copies only on Wi-Fi
-walk: sideways: Settings › Maps › Ask before using mobile data
-walk: sideways: Settings › Maps › Map style, Dark with the theme
-walk: sideways: Settings › Maps › When the server can't be reached, Use OpenFreeMap
-walk: sideways: Settings › Check-ins and help
-walk: sideways: Settings › Check-ins and help › Check-in messages, I'm here, On my way home, Running late, Pick me up
-walk: sideways: Settings › Check-ins and help › Check-in messages, I'm here, On my way home, Running late, Pick me up › Save
-walk: sideways: Settings › Check-ins and help › Your number, Not added
-walk: sideways: Settings › Check-ins and help › Ask someone to check in. Needs Plenty Connect: there's nobody to tell yet
-walk: sideways: Settings › Check-ins and help › Ask someone to check in
-walk: sideways: Settings › Check-ins and help › Help button. Needs Plenty Connect: there's nobody to tell yet
-walk: sideways: Settings › Check-ins and help › Help button
-walk: sideways: Settings › Check-ins and help › Hold for, 3 seconds
-walk: sideways: Settings › Check-ins and help › Help goes to, Everyone who sees you
-walk: sideways: Settings › Check-ins and help › Live location after help, 1 h
-walk: sideways: Settings › Check-ins and help › Get help
-walk: sideways: Settings › Check-ins and help › Medical notes for family, Off
-walk: sideways: Settings › Check-ins and help › Medical notes for family, Off › Save
-walk: sideways: Settings › Notifications
-walk: sideways: Settings › Notifications › Sharing your location, Always on
-walk: sideways: Settings › Notifications › Find isn't working properly
-walk: sideways: Settings › Notifications › Arrivals and leaving
-walk: sideways: Settings › Notifications › Check-ins
-walk: sideways: Settings › Notifications › Low battery
-walk: sideways: Settings › Notifications › Phone went quiet
-walk: sideways: Settings › Notifications › Maps for a new country
-walk: sideways: Settings › Notifications › Drive reports
-walk: sideways: Settings › Notifications › Someone looked at you
-walk: sideways: Settings › Notifications › On the lock screen, Everything
-walk: sideways: Settings › Notifications › Android's notification settings
-walk: sideways: Settings › Permissions
-walk: sideways: Settings › Permissions › Turn on location, Allowed
-walk: sideways: Settings › Permissions › Location all the time, Not allowed
-walk: sideways: Settings › Permissions › Precise location, Allowed
-walk: sideways: Settings › Permissions › Battery optimisation, Not allowed
-walk: sideways: Settings › Permissions › Notifications, Allowed
-walk: sideways: Settings › Permissions › App permissions
-walk: sideways: Settings › Make it yours
-walk: sideways: Settings › Accessibility
-walk: sideways: Settings › Accessibility › Text size, Normal
-walk: sideways: Settings › Accessibility › Bold text. Heavier letters everywhere, easier to read.
-walk: sideways: Settings › Accessibility › Bold text
-walk: sideways: Settings › Accessibility › High contrast
-walk: sideways: Settings › Accessibility › Easier reading spacing. More space between letters and lines. Can help with dyslexia.
-walk: sideways: Settings › Accessibility › Easier reading spacing
-walk: sideways: Settings › Accessibility › Show ticks on switches
-walk: sideways: Settings › Accessibility › Bigger buttons. Every button, tab and row at least finger-sized.
-walk: sideways: Settings › Accessibility › Bigger buttons
-walk: sideways: Settings › Accessibility › No swiping. Nothing happens by swiping; use the buttons instead.
-walk: sideways: Settings › Accessibility › No swiping
-walk: sideways: Settings › Accessibility › Less motion
-walk: sideways: Settings › Accessibility › Messages stay longer. Short messages at the bottom of the screen stay longer.
-walk: sideways: Settings › Accessibility › Messages stay longer
-walk: sideways: Settings › Accessibility › Phone's accessibility settings
-walk: sideways: Settings › Language and region
-walk: sideways: Settings › Language and region › Language, English
-walk: sideways: Settings › Language and region › Region, As the phone: Australia
-walk: sideways: Settings › Language and region › Format
-walk: sideways: Settings › Language and region › Format › Units, Region default: Metric
-walk: sideways: Settings › Language and region › Format › Temperature, Region default: Celsius (°C)
-walk: sideways: Settings › Language and region › Format › Currency, Region default: AUD
-walk: sideways: Settings › Language and region › Format › Thousands marks, $1,234.00
-walk: sideways: Settings › Language and region › Format › Energy, Region default: Kilojoules (kJ)
-walk: sideways: Settings › Language and region › Format › Date format, Region default: 18/12/2026
-walk: sideways: Settings › Language and region › Format › Time format, Region default: 12-hour
-walk: sideways: Settings › Language and region › Format › First day of the week, Region default: Monday
-walk: sideways: Settings › Format
-walk: sideways: Settings › Privacy and security
-walk: sideways: Settings › Privacy and security › App lock, Off
-walk: sideways: Settings › Privacy and security › Hide from screenshots
-walk: sideways: Settings › Privacy and security › Offline mode
-walk: sideways: Settings › Privacy and security › Use a proxy or Tor, Off
-walk: sideways: Settings › Privacy and security › What this app sent. Nothing this month
-walk: sideways: Settings › Privacy and security › Share privately
-walk: sideways: Settings › Privacy and security › Plain file names
-walk: sideways: Settings › Help
-walk: sideways: Settings › Help › Who can see where I am?
-walk: sideways: Settings › Help › Does it use a lot of battery?
-walk: sideways: Settings › Help › Where does my location go?
-walk: sideways: Settings › Help › Is it really free? What's the catch?
-walk: sideways: Settings › Help › Do I need a server or an account?
-walk: sideways: Settings › Help › How do I keep my things safe?
-walk: sideways: Settings › Help › How do I get updates?
-walk: sideways: Settings › Help › More help on the web
-walk: sideways: Settings › About
-walk: sideways: Settings › Plenty Software
-128 screenshots, 1 problems: out/report.md
-Every problem found (1, each printed as PROBLEM when found):
-  1. sideways: Settings › Location history › Export my history. GPX, KML or CSV: the walk lost its place: the app went away (closed, or another app came in front) (picture 064.png)
+Note: Some input files use or override a deprecated API.
+Note: Recompile with -Xlint:deprecation for details.
+
+> Task :shell-map:compileDebugKotlin NO-SOURCE
+> Task :shell:bundleLibCompileToJarDebug
+> Task :shell-map:compileDebugJavaWithJavac
+> Task :shell-map:bundleLibCompileToJarDebug
+> Task :app:mergeDebugAssets
+> Task :app:compileDebugKotlin NO-SOURCE
+> Task :app:compileDebugJavaWithJavac
+> Task :app:compressDebugAssets
+> Task :app:generateDebugGlobalSynthetics
+> Task :app:compressDebugJavaRes NO-SOURCE
+> Task :shell:compressDebugJavaRes NO-SOURCE
+> Task :shell-map:compressDebugJavaRes NO-SOURCE
+> Task :app:mergeDebugJavaResource
+> Task :app:desugarDebugFileDependencies
+> Task :app:checkDebugDuplicateClasses
+> Task :shell-map:bundleLibRuntimeToDirDebug
+> Task :shell:bundleLibRuntimeToDirDebug
+> Task :shell:writeDebugAarMetadata
+> Task :shell-map:writeDebugAarMetadata
+> Task :app:checkDebugAarMetadata
+> Task :app:mapDebugSourceSetPaths
+> Task :app:compileDebugNavigationResources
+> Task :app:createDebugCompatibleScreenManifests
+> Task :app:extractDeepLinksDebug
+> Task :shell:extractDeepLinksDebug
+
+> Task :shell:processDebugManifest
+/home/runner/work/plenty-find/plenty-find/plenty-core/crates/plenty-shell/android/src/main/AndroidManifest.xml:108:9-109:96 Warning:
+	activity#com.journeyapps.barcodescanner.CaptureActivity@android:screenOrientation was tagged at AndroidManifest.xml:108 to replace other declarations but no other declaration present
+
+> Task :shell-map:extractDeepLinksDebug
+> Task :shell-map:processDebugManifest
+> Task :app:mergeDebugResources
+
+> Task :app:processDebugMainManifest
+/home/runner/work/plenty-find/plenty-find/android/app/src/main/AndroidManifest.xml:32:37-70 Warning:
+	android:extractNativeLibs should not be specified in this source AndroidManifest.xml file. See https://d.android.com/guide/topics/manifest/application-element#extractNativeLibs for more information.
+The AGP Upgrade Assistant can remove the attribute from the AndroidManifest.xml file and update the build file accordingly. See https://d.android.com/studio/build/agp-upgrade-assistant for more information.
+/home/runner/work/plenty-find/plenty-find/android/app/src/debug/AndroidManifest.xml Warning:
+	uses-permission#android.permission.RECORD_AUDIO was tagged at AndroidManifest.xml:0 to remove other declarations but no other declaration present
+/home/runner/work/plenty-find/plenty-find/android/app/src/debug/AndroidManifest.xml Warning:
+	uses-permission#android.permission.READ_EXTERNAL_STORAGE was tagged at AndroidManifest.xml:0 to remove other declarations but no other declaration present
+/home/runner/work/plenty-find/plenty-find/android/app/src/debug/AndroidManifest.xml Warning:
+	uses-permission#android.permission.ACTIVITY_RECOGNITION was tagged at AndroidManifest.xml:0 to remove other declarations but no other declaration present
+/home/runner/work/plenty-find/plenty-find/android/app/src/debug/AndroidManifest.xml Warning:
+	uses-permission#android.permission.CALL_PHONE was tagged at AndroidManifest.xml:0 to remove other declarations but no other declaration present
+/home/runner/work/plenty-find/plenty-find/android/app/src/debug/AndroidManifest.xml Warning:
+	uses-permission#android.permission.READ_CONTACTS was tagged at AndroidManifest.xml:0 to remove other declarations but no other declaration present
+
+> Task :app:processDebugManifest
+> Task :shell:mapDebugSourceSetPaths
+> Task :app:processDebugManifestForPackage
+> Task :shell:compileDebugLibraryResources
+> Task :shell-map:mapDebugSourceSetPaths
+> Task :shell-map:compileDebugLibraryResources
+> Task :app:mergeDebugJniLibFolders
+> Task :shell:mergeDebugJniLibFolders
+> Task :shell:mergeDebugNativeLibs NO-SOURCE
+> Task :shell:copyDebugJniLibsProjectOnly
+> Task :shell-map:mergeDebugJniLibFolders
+> Task :shell-map:mergeDebugNativeLibs NO-SOURCE
+> Task :shell-map:copyDebugJniLibsProjectOnly
+> Task :app:mergeLibDexDebug
+> Task :app:validateSigningDebug
+> Task :app:writeDebugAppMetadata
+> Task :app:writeDebugSigningConfigVersions
+> Task :app:mergeDebugNativeLibs
+> Task :shell:checkDebugAarMetadata
+> Task :shell:stripDebugDebugSymbols NO-SOURCE
+> Task :app:processDebugResources
+> Task :shell:copyDebugJniLibsProjectAndLocalJars
+
+> Task :app:stripDebugDebugSymbols
+Unable to strip the following libraries, packaging them as they are: libmaplibre.so, libplenty_find.so. Run with --info option to learn more.
+
+> Task :app:dexBuilderDebug
+> Task :app:mergeProjectDexDebug
+> Task :shell:extractDebugAnnotations
+> Task :shell:extractDeepLinksForAarDebug
+> Task :shell:mergeDebugGeneratedProguardFiles
+> Task :shell:mergeDebugConsumerProguardFiles
+> Task :shell:prepareDebugArtProfile
+> Task :shell:prepareLintJarForPublish
+> Task :shell:mergeDebugJavaResource
+> Task :shell:syncDebugLibJars
+> Task :shell:bundleDebugAar
+> Task :shell:assembleDebug
+> Task :shell-map:checkDebugAarMetadata
+> Task :shell-map:stripDebugDebugSymbols NO-SOURCE
+> Task :shell-map:copyDebugJniLibsProjectAndLocalJars
+> Task :shell-map:extractDebugAnnotations
+> Task :shell-map:extractDeepLinksForAarDebug
+> Task :shell-map:mergeDebugGeneratedProguardFiles
+> Task :shell-map:mergeDebugConsumerProguardFiles
+> Task :shell-map:prepareDebugArtProfile
+> Task :shell-map:prepareLintJarForPublish
+> Task :shell-map:mergeDebugJavaResource
+> Task :shell-map:syncDebugLibJars
+> Task :shell-map:bundleDebugAar
+> Task :shell-map:assembleDebug
+> Task :app:mergeExtDexDebug
+> Task :app:packageDebug
+> Task :app:createDebugApkListingFileRedirect
+> Task :app:assembleDebug
+gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run_5-1797635479998.json
+
+[Incubating] Problems report is available at: file:///home/runner/work/plenty-find/plenty-find/android/build/reports/problems/problems-report.html
+
+Deprecated Gradle features were used in this build, making it incompatible with Gradle 10.
+
+You can use '--warning-mode all' to show the individual deprecation warnings and determine if they come from your own scripts or plugins.
+
+For more on this, please refer to https://docs.gradle.org/9.8.2/userguide/command_line_interface.html#sec:command_line_warnings in the Gradle documentation.
+
+BUILD SUCCESSFUL in 26s
+91 actionable tasks: 91 executed
+Consider enabling configuration cache to speed up this build: https://docs.gradle.org/9.8.2/userguide/configuration_cache_enabling.html
 ```
