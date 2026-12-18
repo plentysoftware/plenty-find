@@ -107,7 +107,8 @@ pub fn round(client: &Client, k: &mut Kept, phone: &dyn Phone) -> Result<(usize,
         k.state.me = me;
     }
     let prefix = client.prefix().unwrap_or_default();
-    let engine = Engine::new(client, &Source(&k.store));
+    let source = Source(&k.store);
+    let engine = Engine::new(client, &source);
     engine
         .ready_to_push(
             plenty_store::rekey::due(&k.store, find::model::COLLECTION, &prefix),
