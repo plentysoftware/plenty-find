@@ -140,7 +140,7 @@ The app's language: en-AU.
   - Save: closed Keep history for, back to Location history
   - (opened Keep history for again to carry on)
 - `065.png` tablet: Settings › Location history › Export my history. GPX, KML or CSV (over the page)
-  - Export my history. GPX, KML or CSV: changed the page
+  - Export my history. GPX, KML or CSV: opened a dialog
 - `066.png` tablet: Settings › Places and alerts
   - Places and alerts: opened Places and alerts
 - `067.png` tablet: Settings › Places and alerts › Wait before telling, 2 minutes. Stops alerts when someone just drives past (over the page)
@@ -176,6 +176,7 @@ The app's language: en-AU.
 - `082.png` tablet: Settings › Check-ins and help › Check-in messages, I'm here, On my way home, Running late, Pick me up › Save (back to Check-ins and help)
   - Save: closed Check-in messages, back to Check-ins and help
   - (opened Check-in messages again to carry on)
+  - (asked whether to save the changes: left without saving)
 - `083.png` tablet: Settings › Check-ins and help › Your number, Not added
   - Your number, Not added: opened Your number
 - `084.png` tablet: Settings › Check-ins and help › Your number, Not added › Save (back to Check-ins and help)
@@ -275,44 +276,31 @@ The app's language: en-AU.
 - `126.png` tablet: Settings › Accessibility › Messages stay longer (switched)
   - Messages stay longer: switched on, then back
   - Phone's accessibility settings: did nothing on screen
-- `127.png` tablet: Settings › Language and region
-  - Language and region: opened Language and region
-- `128.png` tablet: Settings › Language and region › Language, English (over the page)
-  - Language, English: opened a dialog
-- `129.png` tablet: Settings › Language and region › Region, As the phone: Australia (a list of 14)
-  - Region, As the phone: Australia: opened a list of 14 choices
-- `130.png` tablet: Settings › Language and region › Format
+  - Language and region: did nothing on screen
+- `127.png` tablet: Settings › Format
   - Format: opened Format
-- `131.png` tablet: Settings › Language and region › Format › Units, Region default: Metric (over the page)
+- `128.png` tablet: Settings › Format › Units, Region default: Metric (over the page)
   - Units, Region default: Metric: opened a dialog
-- `132.png` tablet: Settings › Language and region › Format › Temperature, Region default: Celsius (°C) (over the page)
+- `129.png` tablet: Settings › Format › Temperature, Region default: Celsius (°C) (over the page)
   - Temperature, Region default: Celsius (°C): opened a dialog
-- `133.png` tablet: Settings › Language and region › Format › Currency, Region default: AUD (a list of 14)
+- `130.png` tablet: Settings › Format › Currency, Region default: AUD (a list of 14)
   - Currency, Region default: AUD: opened a list of 14 choices
-- `134.png` tablet: Settings › Language and region › Format › Thousands marks, $1,234.00 (over the page)
+- `131.png` tablet: Settings › Format › Thousands marks, $1,234.00 (over the page)
   - Thousands marks, $1,234.00: opened a dialog
-- `135.png` tablet: Settings › Language and region › Format › Energy, Region default: Kilojoules (kJ) (over the page)
+- `132.png` tablet: Settings › Format › Energy, Region default: Kilojoules (kJ) (over the page)
   - Energy, Region default: Kilojoules (kJ): opened a dialog
-- `136.png` tablet: Settings › Language and region › Format › Date format, Region default: 18/12/2026 (a list of 10)
+- `133.png` tablet: Settings › Format › Date format, Region default: 18/12/2026 (a list of 10)
   - Date format, Region default: 18/12/2026: opened a list of 10 choices
-- `137.png` tablet: Settings › Language and region › Format › Time format, Region default: 12-hour (over the page)
+- `134.png` tablet: Settings › Format › Time format, Region default: 12-hour (over the page)
   - Time format, Region default: 12-hour: opened a dialog
-- `138.png` tablet: Settings › Language and region › Format › First day of the week, Region default: Monday (over the page)
+- `135.png` tablet: Settings › Format › First day of the week, Region default: Monday (over the page)
   - First day of the week, Region default: Monday: opened a dialog
-- `139.png` tablet: Settings › Format
-  - Format: opened Format
-- `140.png` tablet: Settings › Privacy and security
+- `136.png` tablet: Settings › Privacy and security
   - Privacy and security: opened Privacy and security
-- `141.png` tablet: Settings › Privacy and security › App lock, Off (a list of 16)
+- `137.png` tablet: Settings › Privacy and security › App lock, Off (a list of 16)
   - App lock, Off: opened a list of 16 choices
-- `142.png` tablet: Settings › Privacy and security › Hide from screenshots (switched)
+- `138.png` tablet: Settings › Privacy and security › Hide from screenshots (switched)
   - Hide from screenshots: switched on, then back
   - Help: opened another app or Android's own screen
-- `143.png` tablet: Settings › About
-  - About: opened About
-  - App version, 0.22.0: did nothing on screen
-  - Core version, 0.31.2: did nothing on screen
-  - Made by, Plenty Software: opened another app or Android's own screen
-  - What's new: did nothing on screen
-  - Privacy: opened another app or Android's own screen
-  - Plenty Software: did nothing on screen
+  - About: did nothing on screen
+  - Plenty Software: opened another app or Android's own screen
