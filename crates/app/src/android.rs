@@ -813,8 +813,11 @@ fn copy_path(p: &ShellPhone, code: &str) -> Option<PathBuf> {
     data_dir(p).map(|d| d.join("maps").join(format!("{code}.pmtiles")))
 }
 
-/// The copy being fetched now: (country, bytes so far, the whole size), and its Stop.
-static COPYING: Mutex<Option<(String, u64, u64, Arc<AtomicBool>)>> = Mutex::new(None);
+/// A copy being fetched: (country, bytes so far, the whole size, its Stop).
+type Copying = (String, u64, u64, Arc<std::sync::atomic::AtomicBool>);
+
+/// The copy being fetched now.
+static COPYING: Mutex<Option<Copying>> = Mutex::new(None);
 
 /// Starts (or carries on) fetching a country's map from the household's server, away from the screen.
 fn copy_start(p: &'static ShellPhone, code: &str) -> Result<(), String> {

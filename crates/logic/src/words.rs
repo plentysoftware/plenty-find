@@ -23,7 +23,7 @@ pub fn get(key: &str) -> Option<&'static str> {
         "fd_s1_title" => "Everyone in %1$s can see you",
         "fd_s1_line" => "Find is a family app, so you start out sharing everything with everyone in your household. You can turn off anything, for anyone, in Settings.",
         "fd_s1_card" => "Where you are, live · Where you've been today and before · Your drives, speed and drive reports · Your phone's battery",
-        "fd_continue" => "Continue",
+        "fd_continue" => "Next",
         "fd_change_in_settings" => "Change this in Settings",
         "fd_s2_title" => "Let Find use your location",
         "fd_s2_line" => "Plenty Find needs your location all the time to share it with your family and to tell them when you arrive and leave.",
