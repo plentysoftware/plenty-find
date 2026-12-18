@@ -258,7 +258,13 @@ pub fn own_page(id: &str, k: &Kept, people: &People, joined: bool) -> Option<Pag
                         )
                         .lined("30, 60, 90 or 365 days, a number you type, or Until I delete it"),
                         make::action("Keep it for a number of days", None, "keep_typed", Some(&keep.line()), false),
-                        make::action("Export my history", None, "export_history", None, false).lined("GPX, KML or CSV"),
+                        // nothing kept yet: a line that says so, not a button that can only say so (its message, then dialog, took
+                        // the screens walk out of the app at large text and sideways)
+                        if crate::more::days_kept(k) == 0 {
+                            make::note("Export my history (GPX, KML or CSV): nothing to export yet. Find keeps where you've been once location is on.")
+                        } else {
+                            make::action("Export my history", None, "export_history", None, false).lined("GPX, KML or CSV")
+                        },
                         make::action("Delete history", None, "delete_history", None, true),
                         make::note("Anything older than you keep is cleared by itself each night. Deleted history waits in the recycle bin for 30 days."),
                     ],
