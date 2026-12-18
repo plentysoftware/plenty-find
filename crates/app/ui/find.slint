@@ -127,6 +127,8 @@ component PageItems inherits VerticalLayout {
         }
         if it.kind == 4: Button { label: it.title; main: true; clicked => { root.tapped(it.id); } }
         if it.kind == 5: Button { label: it.title; tonal: true; clicked => { root.tapped(it.id); } }
+        // a chip that is picked or not (Show only my area's sizes and times)
+        if it.kind == 9: HorizontalLayout { alignment: start; Chip { label: it.title; chosen: it.value == "on"; clicked => { root.tapped(it.id); } } }
         if it.kind == 8: HorizontalLayout {
             alignment: center;
             Image { source: root.qr; width: 240px; height: 240px; image-rendering: pixelated; accessible-label: it.title; }
@@ -282,6 +284,7 @@ export component FindWindow inherits PlentyWindow {
     in property <bool> fm-map;
     callback fm-text(int, string);
     callback fm-chip(int, int);
+    callback fm-choose(int);
     callback fm-switch(int, bool);
     callback fm-save();
     callback form-back();
@@ -386,13 +389,8 @@ export component FindWindow inherits PlentyWindow {
             moved(dx, dy) => { root.map-moved(dx, dy); }
             zoomed(f, x, y) => { root.map-zoomed(f, x + self.absolute-position.x, y + self.absolute-position.y); }
             tapped(x, y) => { root.map-tapped(x + self.absolute-position.x, y + self.absolute-position.y); }
+            // Check in is the header's button only: a floating one sat on top of Centre on me (the phone check, 18 Dec)
             locate => { root.map-locate(); }
-            MainAction {
-                x: parent.width - self.width - 16px;
-                y: parent.height - self.height - 16px;
-                label: root.w-check-in;
-                clicked => { root.check-in(); }
-            }
         }
         // the people panel: three stops (0 opening, 1 up, 2 down)
         if root.tab == 0 && root.panel-stop != 2: Rectangle {
@@ -575,6 +573,9 @@ export component FindWindow inherits PlentyWindow {
             VerticalLayout {
                 padding: 16px;
                 spacing: 12px;
+                // the problem first, where it's seen (at the end of a long form it was below the screen: Save seemed to do
+                // nothing, the phone check of 18 Dec)
+                if root.fm-problem != "": Text { text: root.fm-problem; color: PlentyTheme.danger; font-size: 0.929rem; wrap: word-wrap; accessible-live-region: polite; }
                 for f[i] in root.fm-fields: VerticalLayout {
                     spacing: 6px;
                     if f.kind == 0 || f.kind == 1: TextBox {
@@ -584,15 +585,12 @@ export component FindWindow inherits PlentyWindow {
                         input-type: f.kind == 1 ? InputType.decimal : InputType.text;
                         edited(t) => { root.fm-text(i, t); }
                     }
-                    if f.kind == 2: Text { text: f.label; color: PlentyTheme.text; font-size: 1.071rem; font-weight: 600; }
-                    if f.kind == 2: VerticalLayout {
-                        spacing: 6px;
-                        for o[j] in f.options: Chip { label: o; chosen: f.chosen == j; clicked => { root.fm-chip(i, j); } }
-                    }
+                    // a choice is one row with what's chosen, opening the choices (a column of full-width chips made Add a
+                    // place run far below Save: the phone check of 18 Dec)
+                    if f.kind == 2: Row { label: f.label; value: f.options[f.chosen]; opens: true; clicked => { root.fm-choose(i); } }
                     if f.kind == 3: SwitchRow { label: f.label; on: f.value == "on"; toggled(on) => { root.fm-switch(i, on); } }
                     if f.kind == 4: Text { text: f.label; color: PlentyTheme.quiet; font-size: 0.929rem; wrap: word-wrap; }
                 }
-                if root.fm-problem != "": Text { text: root.fm-problem; color: PlentyTheme.danger; font-size: 0.929rem; wrap: word-wrap; }
             }
         }
         }

@@ -4,7 +4,7 @@
 
 use std::path::PathBuf;
 use std::rc::Rc;
-use std::sync::atomic::{AtomicBool, Ordering};
+use std::sync::atomic::{AtomicBool, AtomicI64, Ordering};
 use std::sync::{Arc, Mutex, OnceLock};
 
 use find::health::Need;
@@ -26,6 +26,10 @@ static SHARING: AtomicBool = AtomicBool::new(false);
 static LISTENING: AtomicBool = AtomicBool::new(false);
 /// Watches heard from the live channel, for the sharing loop: until (ms).
 static WATCHED: Mutex<i64> = Mutex::new(0);
+
+/// How long Find has wanted a fix (moving, or someone watching) without getting one, in ms; 0 when it isn't waiting
+/// (the No GPS strip, handover Pic 14).
+static GPS_WAIT: AtomicI64 = AtomicI64::new(0);
 
 /// The household server's country maps and the map token, as last heard (for the map's style).
 static MAPS: Mutex<Option<plenty_sync::maptiles::Maps>> = Mutex::new(None);
@@ -548,6 +552,47 @@ impl crate::AppPhone for Android<'static> {
     fn backup_to_folder(&self, k: &Kept, tree: &str) -> Result<(), String> {
         backup_to_tree(self.0, k, tree)
     }
+    fn save_file(
+        &self,
+        name: &str,
+        mime: &str,
+        bytes: Vec<u8>,
+        then: Box<dyn FnOnce(bool) + Send>,
+    ) {
+        let p: &'static ShellPhone = self.0;
+        let _ =
+            plenty_shell::files::pick(
+                p,
+                &plenty_shell::files::Pick::Create(mime.into(), name.into()),
+                move |got| {
+                    then(got.is_some_and(|address| {
+                        plenty_shell::files::write(p, &address, &bytes).is_ok()
+                    }))
+                },
+            );
+    }
+    fn no_fix_ms(&self) -> i64 {
+        GPS_WAIT.load(Ordering::Relaxed)
+    }
+    fn test_build(&self) -> bool {
+        plenty_shell::phone::package(self.0).is_some_and(|p| p.ends_with(".debug"))
+    }
+    fn test_crash(&self, wait_s: i64) {
+        if !self.test_build() {
+            return;
+        }
+        let p: &'static ShellPhone = self.0;
+        let now = crate::now_ms();
+        let wait = wait_s.clamp(10, 300) * 1000;
+        if let Ok(mut x) = crate::extra::CRASH.lock() {
+            *x = Some((now, now + wait));
+        }
+        let _ = plenty_shell::ring::start(p, &crash_ring(now, now));
+    }
+    fn nearby(&self) -> Option<(String, String)> {
+        let host = plenty_shell::net::local_address(self.0)?.to_string();
+        Some((host, plenty_shell::phone::package(self.0)?))
+    }
     fn pick_file(&self, mime: &str, then: Box<dyn FnOnce(Option<Vec<u8>>) + Send>) {
         let p: &'static ShellPhone = self.0;
         let _ = plenty_shell::files::pick(
@@ -561,7 +606,7 @@ impl crate::AppPhone for Android<'static> {
             },
         );
     }
-    fn map_style(&self, dark: bool) -> String {
+    fn map_style(&self, dark: bool, fallback: bool) -> String {
         // the household's server first, when it has a country ready and the map token still works
         let base = client(self.0)
             .filter(|c| c.is_joined())
@@ -574,7 +619,12 @@ impl crate::AppPhone for Android<'static> {
                 }
             }
         }
-        plenty_ui::pins::style(&plenty_ui::pins::Tiles::OpenFreeMap, dark)
+        // Settings › Maps › When the server can't be reached: Show nothing is honoured (OpenFreeMap was always used)
+        if fallback {
+            plenty_ui::pins::style(&plenty_ui::pins::Tiles::OpenFreeMap, dark)
+        } else {
+            String::new()
+        }
     }
     fn share_text(&self, text: &str) {
         let _ = plenty_shell::files::share_text(self.0, &w("app_name"), text);
@@ -666,6 +716,9 @@ fn sharing_loop(shell: &ShellPhone) {
         let mut uses = plenty_shell::presence::Uses::default();
         let mut presence_on = false;
         let mut ticks: u64 = 0;
+        let mut moving = false;
+        let mut wanting_since = 0i64;
+        let mut last_fix_at = crate::now_ms();
         listen(p);
         while plenty_shell::tracking::is_on(p) {
             ticks += 1;
@@ -711,6 +764,22 @@ fn sharing_loop(shell: &ShellPhone) {
                 }
             }
             let found = round.run(&mut k, &android, &heard);
+            if heard.iter().any(|h| matches!(h, Heard::Fix(_))) {
+                last_fix_at = now;
+            }
+            if let Some(m) = found.mode {
+                moving = m != find::track::Mode::Still;
+            }
+            let watched = WATCHED.lock().map(|u| *u > now).unwrap_or(false);
+            if moving || watched {
+                if wanting_since == 0 {
+                    wanting_since = now;
+                }
+                GPS_WAIT.store(now - last_fix_at.max(wanting_since), Ordering::Relaxed);
+            } else {
+                wanting_since = 0;
+                GPS_WAIT.store(0, Ordering::Relaxed);
+            }
             if let Some(c) = found.crash {
                 // Are you OK?: it rings (the plain screen before the first unlock, Find's own after); the family is
                 // told only if nobody answers in time
@@ -833,6 +902,7 @@ fn sharing_loop(shell: &ShellPhone) {
             std::thread::sleep(std::time::Duration::from_secs(5));
         }
         let _ = plenty_shell::presence::stop(p);
+        GPS_WAIT.store(0, Ordering::Relaxed);
         SHARING.store(false, Ordering::SeqCst);
     });
 }

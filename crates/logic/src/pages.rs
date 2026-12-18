@@ -106,7 +106,13 @@ pub fn own_page(id: &str, k: &Kept, people: &People, joined: bool) -> Option<Pag
                 make::section(
                     None,
                     vec![
-                        make::toggle("Share my location", None, "sharing.on", k.on("sharing.on"), None),
+                        // without a server it says nothing is shared yet (it read as on and sharing: the phone check of 18 Dec)
+                        if joined {
+                            make::toggle("Share my location", None, "sharing.on", k.on("sharing.on"), None)
+                        } else {
+                            make::toggle("Share my location", None, "sharing.on", k.on("sharing.on"), None)
+                                .lined(&w("fd_sharing_alone"))
+                        },
                         make::opens(&w("fd_set_who"), "eye", WHO),
                         make::action("Pause sharing", None, "pause_menu", Some(&pause_value(k)), false)
                             .lined("For a time, or until a time"),
@@ -118,7 +124,7 @@ pub fn own_page(id: &str, k: &Kept, people: &People, joined: bool) -> Option<Pag
                 make::section(
                     Some("How often"),
                     vec![
-                        make::action("When someone's watching", Some("Only while someone has you open. Stops 10 minutes after they close it."), "noop", Some("Every 5 sec"), false),
+                        make::note("When someone's watching: every 5 sec. Only while someone has you open; it stops 10 minutes after they close it."),
                         make::choice("When driving", None, "rate.driving", opts(&[(10, "Every 10 sec"), (15, "Every 15 sec"), (30, "Every 30 sec")]), int(k, "rate.driving")),
                         make::choice(
                             "When walking",
@@ -127,7 +133,7 @@ pub fn own_page(id: &str, k: &Kept, people: &People, joined: bool) -> Option<Pag
                             opts(&[(60, "Every minute or 100 m"), (120, "Every 2 min or 200 m"), (300, "Every 5 min or 500 m")]),
                             int(k, "rate.walking"),
                         ),
-                        make::action("When still", None, "noop", Some("GPS off until you move"), false),
+                        make::note("When still: GPS is off until you move."),
                     ],
                 ),
                 make::section(
@@ -141,8 +147,7 @@ pub fn own_page(id: &str, k: &Kept, people: &People, joined: bool) -> Option<Pag
                             int(k, "battery.slow_below"),
                         ),
                         make::toggle("Share my battery level", None, "sharing.battery", k.on("sharing.battery"), None),
-                        make::action("Battery use this week", None, "noop", Some("Shows here after a few days"), false)
-                            .lined("Measured on this phone"),
+                        make::note("Battery use this week: measured on this phone, and shown here after a few days."),
                         make::action("If Android keeps stopping Find", None, "battery_guide", None, false),
                     ],
                 ),
@@ -311,7 +316,7 @@ pub fn own_page(id: &str, k: &Kept, people: &People, joined: bool) -> Option<Pag
                         .state
                         .countries
                         .iter()
-                        .map(|c| make::action(&c.1, Some(&crate::more::countries_line(c, here)), "noop", None, false))
+                        .map(|c| make::note(&format!("{}: {}", c.1, crate::more::countries_line(c, here))))
                         .collect();
                     if rows.is_empty() && joined {
                         rows.push(make::note("No countries yet. When you open Find in a country, the server is asked for its map."));
@@ -385,7 +390,7 @@ pub fn own_page(id: &str, k: &Kept, people: &People, joined: bool) -> Option<Pag
                 make::section(
                     Some("In an emergency"),
                     vec![
-                        make::action("Emergency number", None, "noop", Some("000"), false),
+                        make::note("Emergency number: 000. Get help's Call button rings it; nothing is called by itself."),
                         make::action("Medical notes for family", Some("Shown to your family with a help or crash alert. Plain text only, not medical advice."), "help_notes", Some(if k.text("help.notes").is_empty() { "Off" } else { "On" }), false),
                     ],
                 ),

@@ -173,6 +173,7 @@ pub(crate) fn open_form(win: &FindWindow, st: &mut Ui, phone: &dyn AppPhone, kin
             .map(|x| (x.key.to_string(), x.value.to_string(), 0))
             .collect(),
         changed: false,
+        id: String::new(),
     };
     win.set_fm_map(false);
     win.set_fm_title(title.into());

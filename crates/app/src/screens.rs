@@ -53,6 +53,10 @@ pub enum PageKind {
     Travel(String),
     /// Other ways to sync's pairing code: the link as a QR code for the other phone to scan.
     PairCode(String),
+    /// A saved place (its id): what it is, Change and Delete.
+    Place(String),
+    /// Transfer between devices' Send to a device nearby: the offer's link as a QR code for the other device.
+    Nearby(String),
 }
 
 /// The form on screen 8.
@@ -64,6 +68,8 @@ pub struct Form {
     pub fields: Vec<(String, String, usize)>,
     /// Changed since it opened.
     pub changed: bool,
+    /// The place being changed ("" for a new one).
+    pub id: String,
 }
 
 /// Takes the map away when leaving the Map tab.
@@ -115,13 +121,12 @@ fn show_strip(win: &FindWindow, st: &Ui, phone: &dyn AppPhone) -> Vec<Need> {
     } else {
         0
     };
-    // No GPS needs to know Find wants a fix (moving or watched), which only the sharing service knows: held for the
-    // service to say, so 0 here
+    // No GPS: the sharing service says how long Find has wanted a fix (moving or watched) without one
     let s = strip(
         &missing,
         joined(st, phone) || !st.k.state.phone_only,
         offline_ms,
-        0,
+        phone.no_fix_ms(),
         st.k.state.ok_offline,
         st.k.state.ok_no_gps,
     );
@@ -171,15 +176,24 @@ pub(crate) fn show_tab(win: &FindWindow, st: &mut Ui, phone: &dyn AppPhone) {
     let is_joined = joined(st, phone);
     match t {
         tab::MAP => {
-            let title = if is_joined {
+            // the tab's name as its title (Standard §5.1); who's shown leads the line under it, and a tap on the title
+            // still opens Switch to
+            let group = if is_joined {
                 w("fd_family")
             } else {
                 w("fd_just_you")
             };
-            win.set_tab_title(title.into());
+            win.set_tab_title(w("fd_tab_map").into());
             let cant_see = missing.iter().any(|n| n.hides_me());
             let (line, dot) = views::status(&st.k, is_joined, false, cant_see, None, phone.now());
-            win.set_tab_status(line.into());
+            win.set_tab_status(
+                if line.is_empty() {
+                    group
+                } else {
+                    format!("{group} · {line}")
+                }
+                .into(),
+            );
             win.set_status_dot(dot.is_some());
             win.set_status_dot_good(dot == Some(true));
             show_map(win, st, phone);
@@ -243,7 +257,8 @@ pub(crate) fn show_tab(win: &FindWindow, st: &mut Ui, phone: &dyn AppPhone) {
                 ));
             }
             v.push(Item::row("me", &w("fd_your_day"), "", ""));
-            if !is_joined {
+            // the strip above already says it unless this phone chose to work alone (it said it twice)
+            if !is_joined && st.k.state.phone_only {
                 v.push(Item::warning(
                     "join",
                     &w("fd_no_server_title"),
@@ -283,15 +298,38 @@ pub(crate) fn show_tab(win: &FindWindow, st: &mut Ui, phone: &dyn AppPhone) {
     }
 }
 
+/// Whether the map is drawn dark: Settings › Maps › Map style (with the theme, always dark, always light).
+pub(crate) fn map_dark(st: &Ui, phone: &dyn AppPhone) -> bool {
+    match st.k.text("maps.style").as_str() {
+        "dark" => true,
+        "light" => false,
+        _ => phone.phone_dark(),
+    }
+}
+
+/// Where the map opens without a fix yet: the whole of the phone's country (Australia's middle), else the world.
+fn no_fix_view(phone: &dyn AppPhone) -> ((f64, f64), f64) {
+    match phone.country().as_str() {
+        "AU" => ((-26.0, 134.0), 3.3),
+        "NZ" => ((-41.0, 173.0), 4.5),
+        "GB" => ((54.0, -2.5), 4.8),
+        "IE" => ((53.4, -8.0), 5.8),
+        "US" => ((39.5, -98.5), 3.0),
+        "CA" => ((57.0, -96.0), 2.6),
+        _ => ((20.0, 0.0), 1.2),
+    }
+}
+
 fn show_map(win: &FindWindow, st: &mut Ui, phone: &dyn AppPhone) {
-    let here = act::here(&st.k)
-        .map(|p| (p.lat, p.lon))
-        .unwrap_or((-35.23, 149.22));
+    let (here, zoom) = match act::here(&st.k) {
+        Some(p) => ((p.lat, p.lon), 13.0),
+        None => no_fix_view(phone),
+    };
     if !st.map_open {
-        let style = phone.map_style(phone.phone_dark() || st.k.text("maps.style") == "dark");
+        let style = phone.map_style(map_dark(st, phone), st.k.on("maps.fallback"));
         win.set_map_credit(plenty_ui::pins::credit(&plenty_ui::pins::Tiles::OpenFreeMap).into());
         if !style.is_empty() {
-            phone.map_open(&style, here, 13.0);
+            phone.map_open(&style, here, zoom);
             st.map_open = true;
         }
     }
@@ -516,6 +554,19 @@ pub(crate) fn show_page(win: &FindWindow, st: &mut Ui, phone: &dyn AppPhone) {
             ];
             (w("plenty_sync_pair_title"), v)
         }
+        PageKind::Place(id) => place_page(&st.k, &id),
+        PageKind::Nearby(link) => {
+            win.set_pg_qr(crate::extra::qr_image(&link));
+            let v = vec![
+                Item::note(&fill("plenty_move_nearby_hint", &[&w("app_home_name")])),
+                Item {
+                    kind: 8,
+                    title: w("plenty_move_nearby_qr"),
+                    ..Item::default()
+                },
+            ];
+            (w("plenty_move_nearby"), v)
+        }
         PageKind::Person(id, name) => {
             let card = st
                 .people
@@ -584,16 +635,23 @@ pub(crate) fn show_page(win: &FindWindow, st: &mut Ui, phone: &dyn AppPhone) {
                     .last_fix
                     .map(|(_, _, _, a)| a.round().to_string())
                     .unwrap_or_else(|| "?".into());
-            let mut v = vec![Item::note(&fill("fd_youre_here", &[&acc]))];
-            for (i, m) in find_logic::pages::checkin_messages(&st.k)
-                .iter()
-                .enumerate()
-            {
-                v.push(Item::button(&format!("checkin:{i}"), m));
-            }
-            v.push(Item::note(&fill("fd_send_to", &[&w("fd_family")])));
-            if !is_joined {
+            let mut v = vec![Item::note(&if acc == "?" {
+                w("fd_where_unknown")
+            } else {
+                fill("fd_youre_here", &[&acc])
+            })];
+            if is_joined {
+                for (i, m) in find_logic::pages::checkin_messages(&st.k)
+                    .iter()
+                    .enumerate()
+                {
+                    v.push(Item::button(&format!("checkin:{i}"), m));
+                }
+                v.push(Item::note(&fill("fd_send_to", &[&w("fd_family")])));
+            } else {
+                // no one to tell: the way to join, not message buttons that look live (the phone check of 18 Dec)
                 v.push(Item::note(&w("fd_needs_server")));
+                v.push(Item::main("join", &w("fd_join_connect")));
             }
             (w("fd_check_in"), v)
         }
@@ -604,12 +662,13 @@ pub(crate) fn show_page(win: &FindWindow, st: &mut Ui, phone: &dyn AppPhone) {
             ];
             // a size and a time are picked (the picked one filled in), then Show only my area starts it
             let (km_now, h_now) = st.area_pick;
-            let pick = |id: String, t: String, on: bool| {
-                if on {
-                    Item::main(&id, &t)
-                } else {
-                    Item::button(&id, &t)
-                }
+            // chips that say which is picked, also to a screen reader (two button styles said nothing: the phone check)
+            let pick = |id: String, t: String, on: bool| Item {
+                kind: 9,
+                id,
+                title: t,
+                value: if on { "on".into() } else { String::new() },
+                ..Item::default()
             };
             for km in find::area::SIZES_KM {
                 v.push(pick(
@@ -622,11 +681,9 @@ pub(crate) fn show_page(win: &FindWindow, st: &mut Ui, phone: &dyn AppPhone) {
             for h in find::area::HOURS {
                 v.push(pick(format!("area_h:{h}"), format!("{h} h"), h == h_now));
             }
-            v.push(Item::row(
+            v.push(Item::main(
                 "area_go",
-                &w("fd_show_area"),
-                &format!("{km_now} km · {h_now} h"),
-                "",
+                &format!("{} · {km_now} km for {h_now} h", w("fd_show_area")),
             ));
             if act::area(&st.k, now).is_some() {
                 v.push(Item::button("area_stop", "Stop showing only my area"));
@@ -753,7 +810,14 @@ pub(crate) fn show_page(win: &FindWindow, st: &mut Ui, phone: &dyn AppPhone) {
         }
         PageKind::Who(id, name) => (name.clone(), crate::who_items(st, &id, &name)),
         PageKind::More => {
+            // Pause sharing (also the tile) is here as well as on People and in Settings › Sharing
+            let pause = if act::paused(&st.k, now) {
+                Item::row("more:resume", &w("fd_resume"), "", "")
+            } else {
+                Item::row("more:pause", &w("fd_pause_sharing"), "", "")
+            };
             let v = vec![
+                pause,
                 Item::row("more:switch", &w("fd_switch_to"), "", ""),
                 Item::row("more:area", &w("fd_show_area"), "", ""),
                 Item::row("more:help", &w("fd_get_help"), "", ""),
@@ -770,7 +834,10 @@ pub(crate) fn show_page(win: &FindWindow, st: &mut Ui, phone: &dyn AppPhone) {
 
 /// Back from a page.
 pub(crate) fn page_back(win: &FindWindow, st: &mut Ui, phone: &dyn AppPhone) {
-    let was_who = matches!(st.page, PageKind::Who(..) | PageKind::PairCode(_));
+    let was_who = matches!(
+        st.page,
+        PageKind::Who(..) | PageKind::PairCode(_) | PageKind::Nearby(_)
+    );
     if matches!(st.page, PageKind::PairCode(_)) {
         // nobody can use the code once it's closed
         crate::more_pages::code_closed();
@@ -812,6 +879,16 @@ pub(crate) fn page_tapped(win: &FindWindow, st: &mut Ui, phone: &dyn AppPhone, i
             crate::extra::call_or_message(win, st, phone, &pid, &name, false)
         }
         (PageKind::AreYouOk(_), x) => crate::extra::are_you_ok_tapped(win, st, phone, x),
+        (PageKind::Place(pid), "place_change") => edit_place(win, st, phone, &pid),
+        (PageKind::Place(pid), "place_delete") => {
+            st.asking = format!("delete_place:{pid}");
+            win.set_ask_title(w("fd_place_delete").into());
+            win.set_ask_text(w("fd_place_delete_text").into());
+            win.set_ask_yes(w("fd_delete").into());
+            win.set_ask_no(w("cancel").into());
+            win.set_ask_danger(true);
+            win.set_dialog(9);
+        }
         (PageKind::ShareLink, x) => crate::extra::share_tapped(win, st, phone, x),
         (PageKind::Travel(_), "travel_no") => page_back(win, st, phone),
         (PageKind::Person(..), "tell_home" | "tell_battery") => {
@@ -937,6 +1014,11 @@ pub(crate) fn page_tapped(win: &FindWindow, st: &mut Ui, phone: &dyn AppPhone, i
             win.set_ask_danger(true);
             win.set_dialog(9);
         }
+        (PageKind::More, "more:pause") => item_tapped(win, st, phone, "pause"),
+        (PageKind::More, "more:resume") => {
+            act::pause(&mut st.k, phone, 0);
+            show_page(win, st, phone);
+        }
         (PageKind::More, "more:switch") => open_page(win, st, phone, PageKind::SwitchTo),
         (PageKind::More, "more:area") => open_page(win, st, phone, PageKind::Area),
         (PageKind::More, "more:help") => open_page(win, st, phone, PageKind::Help),
@@ -944,6 +1026,7 @@ pub(crate) fn page_tapped(win: &FindWindow, st: &mut Ui, phone: &dyn AppPhone, i
             let me = st.k.state.me.clone();
             open_page(win, st, phone, PageKind::Day(me, w("fd_you"), 0));
         }
+        (PageKind::CheckIn, "join") => crate::settings_action(win, st, phone, "paste"),
         _ => {}
     }
 }
@@ -1014,15 +1097,10 @@ pub(crate) fn item_tapped(win: &FindWindow, st: &mut Ui, phone: &dyn AppPhone, i
             let me = st.k.state.me.clone();
             open_page(win, st, phone, PageKind::Day(me, w("fd_you"), 0));
         }
+        // a place opens its own page (Change, Delete); a tap went straight to "Delete it?" before (the phone check)
         p if p.starts_with("place:") => {
             let pid = p.trim_start_matches("place:").to_string();
-            st.asking = format!("delete_place:{pid}");
-            win.set_ask_title("This place".into());
-            win.set_ask_text("Delete it? It waits in the recycle bin for 30 days.".into());
-            win.set_ask_yes("Delete".into());
-            win.set_ask_no(w("cancel").into());
-            win.set_ask_danger(true);
-            win.set_dialog(9);
+            open_page(win, st, phone, PageKind::Place(pid));
         }
         _ => {}
     }
@@ -1034,11 +1112,31 @@ pub(crate) fn chose(win: &FindWindow, st: &mut Ui, phone: &dyn AppPhone, i: i32)
     if i < 0 {
         return;
     }
+    if let Some(f) = what.strip_prefix("form:") {
+        if let Ok(f) = f.parse::<usize>() {
+            form_set(win, st, f, None, Some(i as usize));
+        }
+        return;
+    }
     match what.as_str() {
+        "map_style" => {
+            let v = ["theme", "dark", "light"]
+                .get(i as usize)
+                .copied()
+                .unwrap_or("theme");
+            st.k.set("maps.style", serde_json::Value::String(v.into()));
+            let _ = st.k.save();
+            close_map(st, phone);
+            show_tab(win, st, phone);
+        }
         "pause" => {
             let hours = [1, 2, 4, 8].get(i as usize).copied().unwrap_or(1);
             act::pause(&mut st.k, phone, phone.now() + hours * 3_600_000);
-            show_tab(win, st, phone);
+            if win.get_screen() == screen::PAGE {
+                show_page(win, st, phone);
+            } else {
+                show_tab(win, st, phone);
+            }
         }
         "export_history" => crate::extra::export(win, st, phone, i as usize),
         "delete_history" => {
@@ -1084,6 +1182,11 @@ pub(crate) fn asked(win: &FindWindow, st: &mut Ui, phone: &dyn AppPhone, yes: bo
             if st.k.bin(&id, phone.now()).is_ok() {
                 st.undo = Some(id);
                 say(win, "Deleted", true);
+            }
+            if matches!(st.page, PageKind::Place(_)) {
+                st.page = PageKind::None;
+                st.back_to.clear();
+                win.set_screen(screen::TABS);
             }
             show_tab(win, st, phone);
         }
@@ -1177,10 +1280,19 @@ fn show_step(win: &FindWindow, st: &mut Ui, phone: &dyn AppPhone) {
                 w("fd_change_in_settings"),
             )
         }
+        // without a server, Not connected comes first and step 1 (everyone can see you) is skipped: "1 of 2", "2 of 2"
         2 => (
-            w("fd_step2"),
+            w(if phone.joined() {
+                "fd_step2"
+            } else {
+                "fd_step1_of2"
+            }),
             w("fd_s2_title"),
-            w("fd_s2_line"),
+            w(if phone.joined() {
+                "fd_s2_line"
+            } else {
+                "fd_s2_line_alone"
+            }),
             vec![Item::note(&w("fd_s2_steps")), Item::note(&w("fd_s2_note"))],
             w("fd_allow_location"),
             w("fd_not_now"),
@@ -1193,7 +1305,7 @@ fn show_step(win: &FindWindow, st: &mut Ui, phone: &dyn AppPhone) {
                 format!("{} · {}", w("fd_crash_line"), w("fd_needs_server"))
             };
             (
-                w("fd_step3"),
+                w(if joined { "fd_step3" } else { "fd_step2_of2" }),
                 w("fd_s3_title"),
                 String::new(),
                 vec![
@@ -1290,6 +1402,7 @@ pub(crate) fn open_form(win: &FindWindow, st: &mut Ui, phone: &dyn AppPhone, kin
         kind: kind.into(),
         fields: Vec::new(),
         changed: false,
+        id: String::new(),
     };
     let mut f: Vec<FormField> = Vec::new();
     let text = |key: &str, label: &str| FormField {
@@ -1320,12 +1433,13 @@ pub(crate) fn open_form(win: &FindWindow, st: &mut Ui, phone: &dyn AppPhone, kin
     };
     win.set_fm_map(kind == "place");
     if kind == "place" {
-        let at = act::here(&st.k)
-            .map(|p| (p.lat, p.lon))
-            .unwrap_or((-35.23, 149.22));
-        let style = phone.map_style(phone.phone_dark() || st.k.text("maps.style") == "dark");
+        let (at, zoom) = match act::here(&st.k) {
+            Some(p) => ((p.lat, p.lon), 16.0),
+            None => no_fix_view(phone),
+        };
+        let style = phone.map_style(map_dark(st, phone), st.k.on("maps.fallback"));
         if !style.is_empty() {
-            phone.map_open(&style, at, 16.0);
+            phone.map_open(&style, at, zoom);
             st.map_open = true;
         }
         st.pin = Some(at);
@@ -1460,7 +1574,7 @@ pub(crate) fn save_form(win: &FindWindow, st: &mut Ui, phone: &dyn AppPhone) {
             };
             let sizes = [50.0, 150.0, 300.0, 500.0, 1000.0];
             let form = act::PlaceForm {
-                id: None,
+                id: (!st.form.id.is_empty()).then(|| st.form.id.clone()),
                 name: name.clone(),
                 kind: find::places::Kind::ALL
                     .get(field(st, "kind").map_or(0, |f| f.2))
@@ -1502,8 +1616,158 @@ pub(crate) fn save_form(win: &FindWindow, st: &mut Ui, phone: &dyn AppPhone) {
             win.set_screen(screen::TABS);
             show_tab(win, st, phone);
         }
-        Err(e) => win.set_fm_problem(e.into()),
+        Err(e) => {
+            say(win, &e, false);
+            win.set_fm_problem(e.into());
+        }
     }
+}
+
+/// A form's choice row tapped: its choices in the choice dialog (`chose` takes the answer as `form:<row>`).
+pub(crate) fn form_choose(win: &FindWindow, st: &mut Ui, i: usize) {
+    let fields = win.get_fm_fields();
+    let Some(row) = slint::Model::row_data(&fields, i) else {
+        return;
+    };
+    st.choosing = format!("form:{i}");
+    win.set_choice_title(row.label.clone());
+    win.set_choice_options(row.options.clone());
+    win.set_choice_index(row.chosen);
+    win.set_dialog(1);
+}
+
+/// A place's own page: what it is, who's told, and Change and Delete.
+fn place_page(k: &find_logic::keep::Kept, id: &str) -> (String, Vec<Item>) {
+    let Some(r) = k.one(id) else {
+        return (w("fd_tab_places"), vec![Item::note(&w("fd_place_gone"))]);
+    };
+    let name = r.str("name").unwrap_or_default().to_string();
+    let kind = r
+        .fields
+        .get("kind_of")
+        .and_then(|v| serde_json::from_value::<find::places::Kind>(v.clone()).ok())
+        .unwrap_or_default();
+    let radius = r.num("radius_m").unwrap_or(150.0);
+    let size = if radius >= 1000.0 {
+        format!("{:.0} km", radius / 1000.0)
+    } else {
+        format!("{radius:.0} m")
+    };
+    let family = r.str("owner") == Some("household");
+    let on = |what: &str| {
+        r.fields
+            .get("alerts")
+            .and_then(serde_json::Value::as_array)
+            .is_some_and(|a| {
+                a.iter()
+                    .any(|x| x.get("on").and_then(serde_json::Value::as_str) == Some(what))
+            })
+    };
+    let told = match (on("arrive"), on("leave")) {
+        (true, true) => w("fd_told_both"),
+        (true, false) => w("fd_told_arrive"),
+        (false, true) => w("fd_told_leave"),
+        _ => w("fd_told_none"),
+    };
+    let v = vec![
+        Item::row("", &w("fd_kind"), "", kind.word()),
+        Item::row("", &w("fd_size"), "", &size),
+        Item::row(
+            "",
+            &w("fd_whose"),
+            "",
+            &w(if family { "fd_familys" } else { "fd_mine" }),
+        ),
+        Item::row("", &w("fd_tell_me_when"), "", &told),
+        Item::row(
+            "place_change",
+            &w("fd_place_change"),
+            &w("fd_place_change_line"),
+            "",
+        ),
+        Item::row(
+            "place_delete",
+            &w("fd_place_delete"),
+            &w("fd_place_delete_line"),
+            "",
+        ),
+    ];
+    (name, v)
+}
+
+/// Change a saved place: Add a place's form with what it has, the map at the place (its pin is the map's middle).
+fn edit_place(win: &FindWindow, st: &mut Ui, phone: &dyn AppPhone, id: &str) {
+    let Some(r) = st.k.one(id) else { return };
+    open_form(win, st, phone, "place");
+    st.form.id = id.to_string();
+    win.set_fm_title(w("fd_place_change").into());
+    if let (Some(lat), Some(lon)) = (r.num("lat"), r.num("lon")) {
+        st.pin = Some((lat, lon));
+        if st.map_open {
+            phone.map_go((lat, lon), 16.0);
+        }
+    }
+    let kind = r
+        .fields
+        .get("kind_of")
+        .and_then(|v| serde_json::from_value::<find::places::Kind>(v.clone()).ok())
+        .unwrap_or_default();
+    let kind_i = find::places::Kind::ALL
+        .iter()
+        .position(|k| *k == kind)
+        .unwrap_or(0);
+    let radius = r.num("radius_m").unwrap_or(150.0);
+    let size_i = [50.0, 150.0, 300.0, 500.0, 1000.0]
+        .iter()
+        .position(|s| (*s - radius).abs() < 1.0)
+        .unwrap_or(1);
+    let whose_i = usize::from(r.str("owner") != Some("household"));
+    let on = |what: &str| {
+        r.fields
+            .get("alerts")
+            .and_then(serde_json::Value::as_array)
+            .is_some_and(|a| {
+                a.iter()
+                    .any(|x| x.get("on").and_then(serde_json::Value::as_str) == Some(what))
+            })
+    };
+    let flag = |b: bool| if b { "on".to_string() } else { String::new() };
+    let set: Vec<(&str, Option<String>, Option<usize>)> = vec![
+        (
+            "name",
+            Some(r.str("name").unwrap_or_default().to_string()),
+            None,
+        ),
+        ("kind", None, Some(kind_i)),
+        ("size", None, Some(size_i)),
+        ("whose", None, Some(whose_i)),
+        ("arrives", Some(flag(on("arrive"))), None),
+        ("leaves", Some(flag(on("leave"))), None),
+    ];
+    let fields = win.get_fm_fields();
+    for (key, text, chosen) in set {
+        let Some(i) = st.form.fields.iter().position(|f| f.0 == key) else {
+            continue;
+        };
+        if let Some(f) = st.form.fields.get_mut(i) {
+            if let Some(t) = &text {
+                f.1 = t.clone();
+            }
+            if let Some(c) = chosen {
+                f.2 = c;
+            }
+        }
+        if let Some(mut row) = slint::Model::row_data(&fields, i) {
+            if let Some(t) = text {
+                row.value = t.into();
+            }
+            if let Some(c) = chosen {
+                row.chosen = c as i32;
+            }
+            slint::Model::set_row_data(&fields, i, row);
+        }
+    }
+    st.form.changed = false;
 }
 
 /// Back from a form: "Save your changes?" when something changed.

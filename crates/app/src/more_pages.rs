@@ -165,11 +165,135 @@ pub(crate) fn action(win: &FindWindow, st: &mut Ui, phone: &dyn AppPhone, id: &s
         "leave" | "leave_all" => leave_ask(win, st, id == "leave_all"),
         "backup_now" => back_up_now(win, st, phone),
         "backup_folder" | "choose_folder" => pick_backup_folder(phone),
-        "bring_back" | "choose_import" | "move_from_file" => pick_backup(phone),
-        "choose_export" | "move_share" => share_backup(win, st, phone),
+        "bring_back" | "choose_import" => pick_backup(phone),
+        "choose_export" => share_backup(win, st, phone),
         _ => return false,
     }
     true
+}
+
+/// Transfer between devices' buttons and Your data's What's stored (Plenty Core 0.32.0's `Tapped::Move`): each one
+/// does what it says (they did nothing before: the alignment findings, 17 Dec 2026).
+pub(crate) fn moved(
+    win: &FindWindow,
+    st: &mut Ui,
+    phone: &dyn AppPhone,
+    m: plenty_ui::transfer::Move,
+) {
+    use plenty_ui::transfer::Move;
+    match m {
+        Move::Save => save_everything(win, st, phone),
+        Move::Share => share_backup(win, st, phone),
+        Move::Nearby => send_nearby(win, st, phone),
+        Move::FromFile => pick_backup(phone),
+        Move::Scan => scan_nearby(phone),
+        Move::WhatsStored => whats_stored(win, st, phone),
+    }
+}
+
+/// Save to a folder: the Export everything file, where the person chooses.
+fn save_everything(win: &FindWindow, st: &Ui, phone: &dyn AppPhone) {
+    match find_logic::data::backup(&st.k, phone) {
+        Ok(zip) => phone.save_file(
+            &find_logic::data::backup_name(phone),
+            "application/zip",
+            zip,
+            Box::new(|ok| {
+                later(move |win, _st, _phone| {
+                    if ok {
+                        say(win, &w("fd_move_saved"), false);
+                    }
+                });
+            }),
+        ),
+        Err(e) => say(win, &e, false),
+    }
+}
+
+/// Send to a device nearby: everything offered once over the Wi-Fi, its code on a page for the other device to scan.
+/// The page closes itself once the other device has it.
+fn send_nearby(win: &FindWindow, st: &mut Ui, phone: &dyn AppPhone) {
+    let Some((host, package)) = phone.nearby() else {
+        say(win, &w("plenty_move_no_wifi"), false);
+        return;
+    };
+    let zip = match find_logic::data::backup(&st.k, phone) {
+        Ok(z) => z,
+        Err(e) => {
+            say(win, &e, false);
+            return;
+        }
+    };
+    match find_logic::plenty_backup::lan::send(&host, &package, &w("app_home_name"), zip) {
+        Ok((offer, sender)) => {
+            screens::open_page(win, st, phone, PageKind::Nearby(offer.link()));
+            std::thread::spawn(move || {
+                let sent = sender.join().unwrap_or(false);
+                later(move |win, st, phone| {
+                    if matches!(st.page, PageKind::Nearby(_)) {
+                        screens::page_back(win, st, phone);
+                    }
+                    if sent {
+                        say(win, &w("plenty_move_nearby_done"), false);
+                    }
+                });
+            });
+        }
+        Err(_) => say(win, &w("plenty_move_no_wifi"), false),
+    }
+}
+
+/// Scan another device's code: what it offers, fetched over the Wi-Fi and brought in as a backup file would be.
+fn scan_nearby(phone: &dyn AppPhone) {
+    phone.scan_code(
+        &w("plenty_move_scan"),
+        Box::new(|code| {
+            let Some(code) = code else { return };
+            later(move |win, _st, _phone| {
+                let Some(offer) = find_logic::plenty_backup::lan::Offer::parse(code.trim()) else {
+                    say(win, &w("fd_move_failed"), false);
+                    return;
+                };
+                say(win, &w("fd_move_receiving"), false);
+                std::thread::spawn(move || {
+                    let mut got = Vec::new();
+                    let ok = find_logic::plenty_backup::lan::receive(&offer, &mut got).is_ok();
+                    later(move |win, st, phone| {
+                        if ok && !got.is_empty() {
+                            bring_back(win, st, phone, &got);
+                        } else {
+                            say(win, &w("fd_move_failed"), false);
+                        }
+                    });
+                });
+            });
+        }),
+    );
+}
+
+/// What's stored: how many places, groups, check-ins and days of history Find keeps, and the space it takes.
+fn whats_stored(win: &FindWindow, st: &mut Ui, phone: &dyn AppPhone) {
+    use find::model::Kind;
+    let n = |k: Kind| st.k.all(k).len().to_string();
+    // history comes in batches (`<person>.h.<day>.<n>`): count the days
+    let days: std::collections::BTreeSet<String> =
+        st.k.all(Kind::History)
+            .into_iter()
+            .filter_map(|r| {
+                let (who, rest) = r.id.split_once(".h.")?;
+                Some(format!("{who}.{}", rest.split('.').next()?))
+            })
+            .collect();
+    let own = vec![
+        fill("fd_stored_places", &[&n(Kind::Place)]),
+        fill("fd_stored_groups", &[&n(Kind::Group)]),
+        fill("fd_stored_history", &[&days.len().to_string()]),
+        fill("fd_stored_drives", &[&n(Kind::Drive)]),
+        fill("fd_stored_bin", &[&st.k.in_bin().len().to_string()]),
+    ];
+    let dir = phone.data_dir();
+    let (title, text) = plenty_ui::transfer::whats_stored(dir.as_deref(), &own);
+    ask(win, st, "stored", &title, &text, &w("ok"), "", false);
 }
 
 /// A question on Find's dialog, answered in [`asked`].
@@ -202,6 +326,7 @@ pub(crate) fn asked(phone: &dyn AppPhone, about: &str, yes: bool) -> bool {
             }
         }
         "pair" => pair_answered(yes),
+        "stored" => {}
         _ => return false,
     }
     true
