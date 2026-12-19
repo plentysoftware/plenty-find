@@ -49,8 +49,8 @@ The app's language: en-AU.
 - `022.png` tablet: Settings › Backups
   - Backups: opened Backups
   - Backup folder, Not chosen: opened another app or Android's own screen
-- `023.png` tablet: Settings › Backups › Back up now, 8 minutes ago (over the page)
-  - Back up now, 8 minutes ago: changed the page
+- `023.png` tablet: Settings › Backups › Back up now, 7 minutes ago (over the page)
+  - Back up now, 7 minutes ago: changed the page
 - `024.png` tablet: Settings › Backups › Back up now, just now (over the page)
   - Back up now, just now: changed the page
   - Bring a backup back in: opened another app or Android's own screen
