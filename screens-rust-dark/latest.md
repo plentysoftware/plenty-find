@@ -1,17 +1,15 @@
 # screens-rust-dark: success
 
-- commit: 9cc433106456ded1380a1527e26b05f43af01782
+- commit: 4f55bc3a0d974676c9f16456cc48abc99ea2214f
 - ref: rust
-- run: https://github.com/plentysoftware/plenty-find/actions/runs/50407319250
-- time: 2026-12-19T00:55:39Z
+- run: https://github.com/plentysoftware/plenty-find/actions/runs/50440666685
+- time: 2026-12-19T05:06:29Z
 
 ## Errors
 ```
 ```
 ## End of the log
 ```
-walk: dark: Settings › Driving and safety › Keep drive details, Same as history
-walk: dark: Settings › Driving and safety › Who sees my drives and reports
 walk: dark: Settings › Driving and safety › Time to answer, 60 seconds
 walk: dark: Settings › Driving and safety › Who's told, Everyone who sees you
 walk: dark: Settings › Driving and safety › Fast driving, Over 110 km/h
@@ -34,10 +32,6 @@ walk: dark: Settings › Places and alerts › Someone's phone went quiet, After
 walk: dark: Settings › Places and alerts › Suggest places. Find notices where you spend time and offers to save it. Worked out on this phone
 walk: dark: Settings › Places and alerts › Suggest places
 walk: dark: Settings › Maps
-walk: dark: Settings › Maps › Download copies only on Wi-Fi
-walk: dark: Settings › Maps › Ask before using mobile data
-walk: dark: Settings › Maps › Map style, Dark with the theme
-walk: dark: Settings › Maps › When the server can't be reached, Use OpenFreeMap
 walk: dark: Settings › Check-ins and help
 walk: dark: Settings › Check-ins and help › Check-in messages, I'm here, On my way home, Running late, Pick me up
 walk: dark: Settings › Check-ins and help › Check-in messages, I'm here, On my way home, Running late, Pick me up › Save
@@ -128,6 +122,12 @@ walk: dark: Settings › Help › How do I keep my things safe?
 walk: dark: Settings › Help › How do I get updates?
 walk: dark: Settings › Help › More help on the web
 walk: dark: Settings › About
+walk: dark: Settings › About › App version, 0.22.0
+walk: dark: Settings › About › Core version, 0.33.0
+walk: dark: Settings › About › Made by, Plenty Software
+walk: dark: Settings › About › What's new
+walk: dark: Settings › About › This copy isn't signed with Plenty Software's key. It may be a test copy, or it may have been changed. Get the app from the Plenty Apps repository in F-Droid to be sure.
+walk: dark: Settings › About › Privacy
 walk: dark: Settings › Plenty Software
-150 screenshots, 0 problems: out/report.md
+145 screenshots, 0 problems: out/report.md
 ```
