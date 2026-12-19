@@ -625,6 +625,9 @@ export component FindWindow inherits PlentyWindow {
             width: parent.width;
             height: parent.height;
             VerticalLayout {
+                // the fields at their own height: a one-field form (Keep history for) stretched its box over the whole
+                // page at large text, and a swipe to scroll it landed in the box and brought the keyboard up (19 Dec 2026)
+                alignment: start;
                 padding: 16px;
                 spacing: 12px;
                 // the problem first, where it's seen (at the end of a long form it was below the screen: Save seemed to do
