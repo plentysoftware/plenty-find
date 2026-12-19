@@ -1,6 +1,14 @@
 # Plenty Find: status
 
-## 0.22.0 ready (18 Dec 2026, the alignment round): on Plenty Core 0.32.0, not released (the main session releases)
+## 0.22.0 released (19 Dec 2026)
+
+- **Released:** https://github.com/plentysoftware/plenty-find/releases/tag/v0.22.0 (pre-release, beta), from `main` d469a01, Release run 50453087396, on Plenty Core 0.33.0 (b75dbcd).
+- **Signing:** all three APKs (arm64, armv7, x86_64) checked with `apksigner verify --print-certs`: SHA-256 `1a5e1a45d5a311f2806e65d273ced968aea737f7d70c9c5c8eb4bfe62a45d83b`, the family key.
+- **F-Droid:** plenty-fdroid repo.yml 50454794276 green; https://apps.plentysoftware.org/repo/index-v1.json lists 0.22.0.
+- **Website:** plentysoftware.org deploy.yml 50457546982 green; plentysoftware.org/apps/find/ shows 0.22.0.
+- **Old releases:** none deleted; 0.1.0 kept as the fallback. Tags kept.
+
+## 0.22.0 ready (18 Dec 2026, the alignment round): on Plenty Core 0.33.0 in the end, released 19 Dec (above)
 - **On Plenty Core 0.33.0 (19 Dec):** submodule at v0.33.0 (b75dbcd). Join through Core's one flow (links opened from outside too; the first steps' button says Next, as the family's first opens); Help and Send feedback pages; the privacy round; ChoiceDialog; lock-screen words (Settings › Notifications › On the lock screen); **people photos** (Settings › Check-ins and help › Your photo, the household's photos on People and the panel); **a country's map kept on the phone** (Settings › Maps › On this phone, carries on, honours Wi-Fi only and Ask before mobile data); **two columns** (a person or a place beside the list); Export my history with nothing kept is a line, not a button. Household check added. Forms keep their fields at their own height (the one-field Keep history for box filled the page at large text and the walk lost its place). One debug key. Runs: **all green at 4f55bc3** (Build 50440666639, Screens 50440666685, Household 50440666593). Ready to release; the main session pushes it to `main`.
 - **Paused (18 Dec, heat):** 3e0209b pushed (Export with nothing kept as a dialog); its Build 50254515469 and Screens 50254515470 were queued. 0851726: Build 50244520548 green; Screens 50244520559 green on five screens, large text red on Export my history's passing message (fixed in 3e0209b). Next: watch 3e0209b's runs to green.
 - **Version** 0.22.0, VERSION_CODE 2 (APKs 21, 22, 23). Submodule at Core `origin/main` 43bf3ad (0.32.0's content; the
