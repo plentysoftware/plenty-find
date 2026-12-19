@@ -1,20 +1,15 @@
 # household-rust: success
 
-- commit: 2fac9b3f10663b2df1e6bf53330575332d01944c
+- commit: 9cc433106456ded1380a1527e26b05f43af01782
 - ref: rust
-- run: https://github.com/plentysoftware/plenty-find/actions/runs/50375846064
-- time: 2026-12-18T22:15:50Z
+- run: https://github.com/plentysoftware/plenty-find/actions/runs/50407319356
+- time: 2026-12-19T01:27:33Z
 
 ## Errors
 ```
 ```
 ## End of the log
 ```
-walk: normal: Settings › Driving and safety › Time to answer, 60 seconds
-walk: normal: Settings › Driving and safety › Who's told, Everyone who sees you
-walk: normal: Settings › Driving and safety › Fast driving, Over 110 km/h
-walk: normal: Settings › Driving and safety › Hard braking and fast starts
-walk: normal: Settings › Driving and safety › Phone in use while moving. Only when the screen is unlocked while you're driving
 walk: normal: Settings › Driving and safety › Phone in use while moving
 walk: normal: Settings › Driving and safety › Weekly drive summary
 walk: normal: Settings › Driving and safety › Try Are you OK?
@@ -22,7 +17,6 @@ walk: normal: Settings › Location history
 walk: normal: Settings › Location history › Keep location history
 walk: normal: Settings › Location history › Keep it for a number of days, 30 days
 walk: normal: Settings › Location history › Keep it for a number of days, 30 days › Save
-walk: normal: Settings › Location history › Export my history. GPX, KML or CSV
 walk: normal: Settings › Places and alerts
 walk: normal: Settings › Places and alerts › Wait before telling, 2 minutes. Stops alerts when someone just drives past
 walk: normal: Settings › Places and alerts › Quiet hours, 10 pm – 6 am
@@ -106,7 +100,7 @@ walk: normal: Settings › Language and region › Format › Temperature, Regio
 walk: normal: Settings › Language and region › Format › Currency, Region default: AUD
 walk: normal: Settings › Language and region › Format › Thousands marks, $1,234.00
 walk: normal: Settings › Language and region › Format › Energy, Region default: Kilojoules (kJ)
-walk: normal: Settings › Language and region › Format › Date format, Region default: 18/12/2026
+walk: normal: Settings › Language and region › Format › Date format, Region default: 19/12/2026
 walk: normal: Settings › Language and region › Format › Time format, Region default: 12-hour
 walk: normal: Settings › Language and region › Format › First day of the week, Region default: Monday
 walk: normal: Settings › Format
@@ -128,6 +122,12 @@ walk: normal: Settings › Help › How do I keep my things safe?
 walk: normal: Settings › Help › How do I get updates?
 walk: normal: Settings › Help › More help on the web
 walk: normal: Settings › About
+walk: normal: Settings › About › App version, 0.22.0
+walk: normal: Settings › About › Core version, 0.33.0
+walk: normal: Settings › About › Made by, Plenty Software
+walk: normal: Settings › About › What's new
+walk: normal: Settings › About › This copy isn't signed with Plenty Software's key. It may be a test copy, or it may have been changed. Get the app from the Plenty Apps repository in F-Droid to be sure.
+walk: normal: Settings › About › Privacy
 walk: normal: Settings › Plenty Software
-148 screenshots, 0 problems: out-reinstall/report.md
+150 screenshots, 0 problems: out-reinstall/report.md
 ```
