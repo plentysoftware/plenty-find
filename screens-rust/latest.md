@@ -1,18 +1,15 @@
 # screens-rust: success
 
-- commit: 2fac9b3f10663b2df1e6bf53330575332d01944c
+- commit: 9cc433106456ded1380a1527e26b05f43af01782
 - ref: rust
-- run: https://github.com/plentysoftware/plenty-find/actions/runs/50375845909
-- time: 2026-12-18T22:45:21Z
+- run: https://github.com/plentysoftware/plenty-find/actions/runs/50407319250
+- time: 2026-12-19T01:14:18Z
 
 ## Errors
 ```
 ```
 ## End of the log
 ```
-walk: normal: Settings › Driving and safety › Who's told, Everyone who sees you
-walk: normal: Settings › Driving and safety › Fast driving, Over 110 km/h
-walk: normal: Settings › Driving and safety › Hard braking and fast starts
 walk: normal: Settings › Driving and safety › Phone in use while moving. Only when the screen is unlocked while you're driving
 walk: normal: Settings › Driving and safety › Phone in use while moving
 walk: normal: Settings › Driving and safety › Weekly drive summary
@@ -21,7 +18,6 @@ walk: normal: Settings › Location history
 walk: normal: Settings › Location history › Keep location history
 walk: normal: Settings › Location history › Keep it for a number of days, 30 days
 walk: normal: Settings › Location history › Keep it for a number of days, 30 days › Save
-walk: normal: Settings › Location history › Export my history. GPX, KML or CSV
 walk: normal: Settings › Places and alerts
 walk: normal: Settings › Places and alerts › Wait before telling, 2 minutes. Stops alerts when someone just drives past
 walk: normal: Settings › Places and alerts › Quiet hours, 10 pm – 6 am
@@ -32,6 +28,10 @@ walk: normal: Settings › Places and alerts › Someone's phone went quiet, Aft
 walk: normal: Settings › Places and alerts › Suggest places. Find notices where you spend time and offers to save it. Worked out on this phone
 walk: normal: Settings › Places and alerts › Suggest places
 walk: normal: Settings › Maps
+walk: normal: Settings › Maps › Download copies only on Wi-Fi
+walk: normal: Settings › Maps › Ask before using mobile data
+walk: normal: Settings › Maps › Map style, Dark with the theme
+walk: normal: Settings › Maps › When the server can't be reached, Use OpenFreeMap
 walk: normal: Settings › Check-ins and help
 walk: normal: Settings › Check-ins and help › Check-in messages, I'm here, On my way home, Running late, Pick me up
 walk: normal: Settings › Check-ins and help › Check-in messages, I'm here, On my way home, Running late, Pick me up › Save
@@ -100,7 +100,7 @@ walk: normal: Settings › Language and region › Format › Temperature, Regio
 walk: normal: Settings › Language and region › Format › Currency, Region default: AUD
 walk: normal: Settings › Language and region › Format › Thousands marks, $1,234.00
 walk: normal: Settings › Language and region › Format › Energy, Region default: Kilojoules (kJ)
-walk: normal: Settings › Language and region › Format › Date format, Region default: 18/12/2026
+walk: normal: Settings › Language and region › Format › Date format, Region default: 19/12/2026
 walk: normal: Settings › Language and region › Format › Time format, Region default: 12-hour
 walk: normal: Settings › Language and region › Format › First day of the week, Region default: Monday
 walk: normal: Settings › Format
@@ -129,5 +129,5 @@ walk: normal: Settings › About › What's new
 walk: normal: Settings › About › This copy isn't signed with Plenty Software's key. It may be a test copy, or it may have been changed. Get the app from the Plenty Apps repository in F-Droid to be sure.
 walk: normal: Settings › About › Privacy
 walk: normal: Settings › Plenty Software
-147 screenshots, 0 problems: out/report.md
+151 screenshots, 0 problems: out/report.md
 ```
