@@ -1,15 +1,19 @@
 # screens-rust: success
 
-- commit: 9cc433106456ded1380a1527e26b05f43af01782
+- commit: 4f55bc3a0d974676c9f16456cc48abc99ea2214f
 - ref: rust
-- run: https://github.com/plentysoftware/plenty-find/actions/runs/50407319250
-- time: 2026-12-19T01:14:18Z
+- run: https://github.com/plentysoftware/plenty-find/actions/runs/50440666685
+- time: 2026-12-19T05:07:36Z
 
 ## Errors
 ```
 ```
 ## End of the log
 ```
+walk: normal: Settings › Driving and safety › Time to answer, 60 seconds
+walk: normal: Settings › Driving and safety › Who's told, Everyone who sees you
+walk: normal: Settings › Driving and safety › Fast driving, Over 110 km/h
+walk: normal: Settings › Driving and safety › Hard braking and fast starts
 walk: normal: Settings › Driving and safety › Phone in use while moving. Only when the screen is unlocked while you're driving
 walk: normal: Settings › Driving and safety › Phone in use while moving
 walk: normal: Settings › Driving and safety › Weekly drive summary
@@ -28,10 +32,6 @@ walk: normal: Settings › Places and alerts › Someone's phone went quiet, Aft
 walk: normal: Settings › Places and alerts › Suggest places. Find notices where you spend time and offers to save it. Worked out on this phone
 walk: normal: Settings › Places and alerts › Suggest places
 walk: normal: Settings › Maps
-walk: normal: Settings › Maps › Download copies only on Wi-Fi
-walk: normal: Settings › Maps › Ask before using mobile data
-walk: normal: Settings › Maps › Map style, Dark with the theme
-walk: normal: Settings › Maps › When the server can't be reached, Use OpenFreeMap
 walk: normal: Settings › Check-ins and help
 walk: normal: Settings › Check-ins and help › Check-in messages, I'm here, On my way home, Running late, Pick me up
 walk: normal: Settings › Check-ins and help › Check-in messages, I'm here, On my way home, Running late, Pick me up › Save
@@ -129,5 +129,5 @@ walk: normal: Settings › About › What's new
 walk: normal: Settings › About › This copy isn't signed with Plenty Software's key. It may be a test copy, or it may have been changed. Get the app from the Plenty Apps repository in F-Droid to be sure.
 walk: normal: Settings › About › Privacy
 walk: normal: Settings › Plenty Software
-151 screenshots, 0 problems: out/report.md
+146 screenshots, 0 problems: out/report.md
 ```

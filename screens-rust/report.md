@@ -49,8 +49,8 @@ The app's language: en-AU.
 - `022.png` normal: Settings › Backups
   - Backups: opened Backups
   - Backup folder, Not chosen: opened another app or Android's own screen
-- `023.png` normal: Settings › Backups › Back up now, 9 minutes ago (over the page)
-  - Back up now, 9 minutes ago: changed the page
+- `023.png` normal: Settings › Backups › Back up now, 8 minutes ago (over the page)
+  - Back up now, 8 minutes ago: changed the page
 - `024.png` normal: Settings › Backups › Back up now, just now (over the page)
   - Back up now, just now: changed the page
   - Bring a backup back in: opened another app or Android's own screen
@@ -158,72 +158,63 @@ The app's language: en-AU.
   - Suggest places. Find notices where you spend time and offers to save it. Worked out on this phone: switched on, then back
 - `074.png` normal: Settings › Places and alerts › Suggest places (switched)
   - Suggest places: switched on, then back
-- `075.png` normal: Settings › Maps
-  - Maps: opened Maps
-- `076.png` normal: Settings › Maps › Download copies only on Wi-Fi (switched)
-  - Download copies only on Wi-Fi: switched on, then back
-- `077.png` normal: Settings › Maps › Ask before using mobile data (switched)
-  - Ask before using mobile data: switched on, then back
-- `078.png` normal: Settings › Maps › Map style, Dark with the theme (over the page)
-  - Map style, Dark with the theme: opened a dialog
-- `079.png` normal: Settings › Maps › When the server can't be reached, Use OpenFreeMap (over the page)
-  - When the server can't be reached, Use OpenFreeMap: opened a dialog
-- `080.png` normal: Settings › Check-ins and help
+  - Maps: did nothing on screen
+- `075.png` normal: Settings › Check-ins and help
   - Check-ins and help: opened Check-ins and help
-- `081.png` normal: Settings › Check-ins and help › Check-in messages, I'm here, On my way home, Running late, Pick me up
+- `076.png` normal: Settings › Check-ins and help › Check-in messages, I'm here, On my way home, Running late, Pick me up
   - Check-in messages, I'm here, On my way home, Running late, Pick me up: opened Check-in messages
-- `082.png` normal: Settings › Check-ins and help › Check-in messages, I'm here, On my way home, Running late, Pick me up › Save (back to Check-ins and help)
+- `077.png` normal: Settings › Check-ins and help › Check-in messages, I'm here, On my way home, Running late, Pick me up › Save (back to Check-ins and help)
   - Save: closed Check-in messages, back to Check-ins and help
   - (opened Check-in messages again to carry on)
-- `083.png` normal: Settings › Check-ins and help › Your number, Not added
+- `078.png` normal: Settings › Check-ins and help › Your number, Not added
   - Your number, Not added: opened Your number
-- `084.png` normal: Settings › Check-ins and help › Your number, Not added › Save (back to Check-ins and help)
+- `079.png` normal: Settings › Check-ins and help › Your number, Not added › Save (back to Check-ins and help)
   - Save: closed Your number, back to Check-ins and help
   - (opened Your number again to carry on)
-- `085.png` normal: Settings › Check-ins and help › Ask someone to check in. Needs Plenty Connect: there's nobody to tell yet (switched)
+- `080.png` normal: Settings › Check-ins and help › Ask someone to check in. Needs Plenty Connect: there's nobody to tell yet (switched)
   - Ask someone to check in. Needs Plenty Connect: there's nobody to tell yet: switched on, then back
-- `086.png` normal: Settings › Check-ins and help › Ask someone to check in (switched)
+- `081.png` normal: Settings › Check-ins and help › Ask someone to check in (switched)
   - Ask someone to check in: switched on, then back
-- `087.png` normal: Settings › Check-ins and help › Help button. Needs Plenty Connect: there's nobody to tell yet (switched)
+- `082.png` normal: Settings › Check-ins and help › Help button. Needs Plenty Connect: there's nobody to tell yet (switched)
   - Help button. Needs Plenty Connect: there's nobody to tell yet: switched (no change shown), then back
-- `088.png` normal: Settings › Check-ins and help › Help button (switched)
+- `083.png` normal: Settings › Check-ins and help › Help button (switched)
   - Help button: switched (no change shown), then back
-- `089.png` normal: Settings › Check-ins and help › Hold for, 3 seconds (over the page)
+- `084.png` normal: Settings › Check-ins and help › Hold for, 3 seconds (over the page)
   - Hold for, 3 seconds: opened a dialog
-- `090.png` normal: Settings › Check-ins and help › Help goes to, Everyone who sees you (over the page)
+- `085.png` normal: Settings › Check-ins and help › Help goes to, Everyone who sees you (over the page)
   - Help goes to, Everyone who sees you: opened a dialog
-- `091.png` normal: Settings › Check-ins and help › Live location after help, 1 h (over the page)
+- `086.png` normal: Settings › Check-ins and help › Live location after help, 1 h (over the page)
   - Live location after help, 1 h: opened a dialog
-- `092.png` normal: Settings › Check-ins and help › Get help
+- `087.png` normal: Settings › Check-ins and help › Get help
   - Get help: opened Get help
-- `093.png` normal: Settings › Check-ins and help › Medical notes for family, Off
+- `088.png` normal: Settings › Check-ins and help › Medical notes for family, Off
   - Medical notes for family, Off: opened Medical notes for family
-- `094.png` normal: Settings › Check-ins and help › Medical notes for family, Off › Save (back to Check-ins and help)
+- `089.png` normal: Settings › Check-ins and help › Medical notes for family, Off › Save (back to Check-ins and help)
   - Save: closed Medical notes for family, back to Check-ins and help
   - (opened Medical notes for family again to carry on)
-- `095.png` normal: Settings › Notifications
+- `090.png` normal: Settings › Notifications
   - Notifications: opened Notifications
   - Sharing your location, Always on: opened another app or Android's own screen
-- `096.png` normal: Settings › Notifications › Find isn't working properly (switched)
+- `091.png` normal: Settings › Notifications › Find isn't working properly (switched)
   - Find isn't working properly: switched on, then back
-- `097.png` normal: Settings › Notifications › Arrivals and leaving (switched)
+- `092.png` normal: Settings › Notifications › Arrivals and leaving (switched)
   - Arrivals and leaving: switched on, then back
-- `098.png` normal: Settings › Notifications › Check-ins (switched)
+- `093.png` normal: Settings › Notifications › Check-ins (switched)
   - Check-ins: switched on, then back
-- `099.png` normal: Settings › Notifications › Low battery (switched)
+- `094.png` normal: Settings › Notifications › Low battery (switched)
   - Low battery: switched (no change shown), then back
-- `100.png` normal: Settings › Notifications › Phone went quiet (switched)
+- `095.png` normal: Settings › Notifications › Phone went quiet (switched)
   - Phone went quiet: switched on, then back
-- `101.png` normal: Settings › Notifications › Maps for a new country (switched)
+- `096.png` normal: Settings › Notifications › Maps for a new country (switched)
   - Maps for a new country: switched on, then back
-- `102.png` normal: Settings › Notifications › Drive reports (switched)
+- `097.png` normal: Settings › Notifications › Drive reports (switched)
   - Drive reports: switched on, then back
-- `103.png` normal: Settings › Notifications › Someone looked at you (switched)
+- `098.png` normal: Settings › Notifications › Someone looked at you (switched)
   - Someone looked at you: switched (no change shown), then back
-- `104.png` normal: Settings › Notifications › On the lock screen, Everything (over the page)
+- `099.png` normal: Settings › Notifications › On the lock screen, Everything (over the page)
   - On the lock screen, Everything: opened a dialog
   - Android's notification settings: opened another app or Android's own screen
-- `105.png` normal: Settings › Permissions
+- `100.png` normal: Settings › Permissions
   - Permissions: opened Permissions
   - Turn on location, Allowed: opened another app or Android's own screen
   - Location all the time, Not allowed: opened another app or Android's own screen
@@ -231,97 +222,97 @@ The app's language: en-AU.
   - Battery optimisation, Not allowed: opened another app or Android's own screen
   - Notifications, Allowed: did nothing on screen
   - App permissions: opened another app or Android's own screen
-- `106.png` normal: Settings › Make it yours
+- `101.png` normal: Settings › Make it yours
   - Make it yours: opened Make it yours
-- `107.png` normal: Settings › Make it yours › Theme, True black (over the page)
+- `102.png` normal: Settings › Make it yours › Theme, True black (over the page)
   - Theme, True black: opened a dialog
   - App colour: did nothing on screen
-- `108.png` normal: Settings › Make it yours › Accent (a list of 10)
+- `103.png` normal: Settings › Make it yours › Accent (a list of 10)
   - Accent: opened a list of 10 choices
-- `109.png` normal: Settings › Make it yours › Same colours in every Plenty app (switched)
+- `104.png` normal: Settings › Make it yours › Same colours in every Plenty app (switched)
   - Same colours in every Plenty app: switched on, then back
-- `110.png` normal: Settings › Make it yours › Style, Plenty (over the page)
+- `105.png` normal: Settings › Make it yours › Style, Plenty (over the page)
   - Style, Plenty: opened a dialog
-- `111.png` normal: Settings › Make it yours › Corners, Round (over the page)
+- `106.png` normal: Settings › Make it yours › Corners, Round (over the page)
   - Corners, Round: opened a dialog
-- `112.png` normal: Settings › Make it yours › Spacing, Normal (over the page)
+- `107.png` normal: Settings › Make it yours › Spacing, Normal (over the page)
   - Spacing, Normal: opened a dialog
-- `113.png` normal: Settings › Make it yours › Names under the tabs, Always (over the page)
+- `108.png` normal: Settings › Make it yours › Names under the tabs, Always (over the page)
   - Names under the tabs, Always: opened a dialog
-- `114.png` normal: Settings › Accessibility
+- `109.png` normal: Settings › Accessibility
   - Accessibility: opened Accessibility
-- `115.png` normal: Settings › Accessibility › Text size, Normal (over the page)
+- `110.png` normal: Settings › Accessibility › Text size, Normal (over the page)
   - Text size, Normal: opened a dialog
-- `116.png` normal: Settings › Accessibility › Bold text. Heavier letters everywhere, easier to read. (switched)
+- `111.png` normal: Settings › Accessibility › Bold text. Heavier letters everywhere, easier to read. (switched)
   - Bold text. Heavier letters everywhere, easier to read.: switched on, then back
-- `117.png` normal: Settings › Accessibility › Bold text (switched)
+- `112.png` normal: Settings › Accessibility › Bold text (switched)
   - Bold text: switched on, then back
-- `118.png` normal: Settings › Accessibility › High contrast (switched)
+- `113.png` normal: Settings › Accessibility › High contrast (switched)
   - High contrast: switched on, then back
-- `119.png` normal: Settings › Accessibility › Easier reading spacing. More space between letters and lines. Can help with dyslexia. (switched)
+- `114.png` normal: Settings › Accessibility › Easier reading spacing. More space between letters and lines. Can help with dyslexia. (switched)
   - Easier reading spacing. More space between letters and lines. Can help with dyslexia.: switched on, then back
-- `120.png` normal: Settings › Accessibility › Easier reading spacing (switched)
+- `115.png` normal: Settings › Accessibility › Easier reading spacing (switched)
   - Easier reading spacing: switched on, then back
-- `121.png` normal: Settings › Accessibility › Show ticks on switches (switched)
+- `116.png` normal: Settings › Accessibility › Show ticks on switches (switched)
   - Show ticks on switches: switched on, then back
-- `122.png` normal: Settings › Accessibility › Bigger buttons. Every button, tab and row at least finger-sized. (switched)
+- `117.png` normal: Settings › Accessibility › Bigger buttons. Every button, tab and row at least finger-sized. (switched)
   - Bigger buttons. Every button, tab and row at least finger-sized.: switched on, then back
-- `123.png` normal: Settings › Accessibility › Bigger buttons (switched)
+- `118.png` normal: Settings › Accessibility › Bigger buttons (switched)
   - Bigger buttons: switched on, then back
-- `124.png` normal: Settings › Accessibility › No swiping. Nothing happens by swiping; use the buttons instead. (switched)
+- `119.png` normal: Settings › Accessibility › No swiping. Nothing happens by swiping; use the buttons instead. (switched)
   - No swiping. Nothing happens by swiping; use the buttons instead.: switched on, then back
-- `125.png` normal: Settings › Accessibility › No swiping (switched)
+- `120.png` normal: Settings › Accessibility › No swiping (switched)
   - No swiping: switched on, then back
-- `126.png` normal: Settings › Accessibility › Less motion (switched)
+- `121.png` normal: Settings › Accessibility › Less motion (switched)
   - Less motion: switched on, then back
-- `127.png` normal: Settings › Accessibility › Messages stay longer. Short messages at the bottom of the screen stay longer. (switched)
+- `122.png` normal: Settings › Accessibility › Messages stay longer. Short messages at the bottom of the screen stay longer. (switched)
   - Messages stay longer. Short messages at the bottom of the screen stay longer.: switched on, then back
-- `128.png` normal: Settings › Accessibility › Messages stay longer (switched)
+- `123.png` normal: Settings › Accessibility › Messages stay longer (switched)
   - Messages stay longer: switched on, then back
   - Phone's accessibility settings: did nothing on screen
-- `129.png` normal: Settings › Language and region
+- `124.png` normal: Settings › Language and region
   - Language and region: opened Language and region
-- `130.png` normal: Settings › Language and region › Language, English (over the page)
+- `125.png` normal: Settings › Language and region › Language, English (over the page)
   - Language, English: opened a dialog
-- `131.png` normal: Settings › Language and region › Region, As the phone: Australia (over the page)
+- `126.png` normal: Settings › Language and region › Region, As the phone: Australia (over the page)
   - Region, As the phone: Australia: opened a dialog
-- `132.png` normal: Settings › Language and region › Format
+- `127.png` normal: Settings › Language and region › Format
   - Format: opened Format
-- `133.png` normal: Settings › Language and region › Format › Units, Region default: Metric (over the page)
+- `128.png` normal: Settings › Language and region › Format › Units, Region default: Metric (over the page)
   - Units, Region default: Metric: opened a dialog
-- `134.png` normal: Settings › Language and region › Format › Temperature, Region default: Celsius (°C) (over the page)
+- `129.png` normal: Settings › Language and region › Format › Temperature, Region default: Celsius (°C) (over the page)
   - Temperature, Region default: Celsius (°C): opened a dialog
-- `135.png` normal: Settings › Language and region › Format › Currency, Region default: AUD (over the page)
+- `130.png` normal: Settings › Language and region › Format › Currency, Region default: AUD (over the page)
   - Currency, Region default: AUD: opened a dialog
-- `136.png` normal: Settings › Language and region › Format › Thousands marks, $1,234.00 (over the page)
+- `131.png` normal: Settings › Language and region › Format › Thousands marks, $1,234.00 (over the page)
   - Thousands marks, $1,234.00: opened a dialog
-- `137.png` normal: Settings › Language and region › Format › Energy, Region default: Kilojoules (kJ) (over the page)
+- `132.png` normal: Settings › Language and region › Format › Energy, Region default: Kilojoules (kJ) (over the page)
   - Energy, Region default: Kilojoules (kJ): opened a dialog
-- `138.png` normal: Settings › Language and region › Format › Date format, Region default: 19/12/2026 (over the page)
+- `133.png` normal: Settings › Language and region › Format › Date format, Region default: 19/12/2026 (over the page)
   - Date format, Region default: 19/12/2026: opened a dialog
-- `139.png` normal: Settings › Language and region › Format › Time format, Region default: 12-hour (over the page)
+- `134.png` normal: Settings › Language and region › Format › Time format, Region default: 12-hour (over the page)
   - Time format, Region default: 12-hour: opened a dialog
-- `140.png` normal: Settings › Language and region › Format › First day of the week, Region default: Monday (over the page)
+- `135.png` normal: Settings › Language and region › Format › First day of the week, Region default: Monday (over the page)
   - First day of the week, Region default: Monday: opened a dialog
-- `141.png` normal: Settings › Format
+- `136.png` normal: Settings › Format
   - Format: opened Format
-- `142.png` normal: Settings › Privacy and security
+- `137.png` normal: Settings › Privacy and security
   - Privacy and security: opened Privacy and security
-- `143.png` normal: Settings › Privacy and security › App lock, Off (a list of 16)
+- `138.png` normal: Settings › Privacy and security › App lock, Off (a list of 16)
   - App lock, Off: opened a list of 16 choices
-- `144.png` normal: Settings › Privacy and security › Hide from screenshots (switched)
+- `139.png` normal: Settings › Privacy and security › Hide from screenshots (switched)
   - Hide from screenshots: switched on, then back
-- `145.png` normal: Settings › Privacy and security › Offline mode (switched)
+- `140.png` normal: Settings › Privacy and security › Offline mode (switched)
   - Offline mode: switched on, then back
-- `146.png` normal: Settings › Privacy and security › Use a proxy or Tor, Off (over the page)
+- `141.png` normal: Settings › Privacy and security › Use a proxy or Tor, Off (over the page)
   - Use a proxy or Tor, Off: opened a dialog
-- `147.png` normal: Settings › Privacy and security › What this app sent. Nothing this month
+- `142.png` normal: Settings › Privacy and security › What this app sent. Nothing this month
   - What this app sent. Nothing this month: opened What this app sent
-- `148.png` normal: Settings › Privacy and security › Share privately (switched)
+- `143.png` normal: Settings › Privacy and security › Share privately (switched)
   - Share privately: switched on, then back
-- `149.png` normal: Settings › Privacy and security › Plain file names (switched)
+- `144.png` normal: Settings › Privacy and security › Plain file names (switched)
   - Plain file names: switched on, then back
-- `150.png` normal: Settings › Help
+- `145.png` normal: Settings › Help
   - Help: opened Help
   - Who can see where I am?: did nothing on screen
   - Does it use a lot of battery?: did nothing on screen
@@ -331,7 +322,7 @@ The app's language: en-AU.
   - How do I keep my things safe?: did nothing on screen
   - How do I get updates?: did nothing on screen
   - More help on the web: opened another app or Android's own screen
-- `151.png` normal: Settings › About
+- `146.png` normal: Settings › About
   - About: opened About
   - App version, 0.22.0: did nothing on screen
   - Core version, 0.33.0: did nothing on screen
