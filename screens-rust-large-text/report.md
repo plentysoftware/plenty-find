@@ -2,7 +2,7 @@
 
 ## Problems
 
-- large-text: Settings › Location history: the walk lost its place: the app went away (closed, or another app came in front) (picture 049.png)
+- large-text: Settings › Location history: the walk lost its place: the app went away (closed, or another app came in front) (picture 050.png)
 
 The app's language: en-AU.
 
@@ -82,41 +82,41 @@ The app's language: en-AU.
   - 6 h: switched on, then back
 - `038.png` large-text: Settings › Sharing my location › Show only my area. A 2 km circle instead of the exact spot, for up to 6 hours › Show only my area · 2 km for 3 h (over the page)
   - Show only my area · 2 km for 3 h: changed the page
-  - Share for a while. Needs Plenty Connect: there's nobody to tell yet: did nothing on screen
-- `039.png` large-text: Settings › Sharing my location › When driving, Every 15 sec (over the page)
+- `039.png` large-text: Settings › Sharing my location › Share for a while. Needs Plenty Connect: there's nobody to tell yet
+  - Share for a while. Needs Plenty Connect: there's nobody to tell yet: opened Share for a while
+- `040.png` large-text: Settings › Sharing my location › When driving, Every 15 sec (over the page)
   - When driving, Every 15 sec: opened a dialog
-- `040.png` large-text: Settings › Sharing my location › When walking, Every minute or 100 m (over the page)
+- `041.png` large-text: Settings › Sharing my location › When walking, Every minute or 100 m (over the page)
   - When walking, Every minute or 100 m: opened a dialog
-- `041.png` large-text: Settings › Sharing my location › Slow down when the battery is low, Below 15% (over the page)
+- `042.png` large-text: Settings › Sharing my location › Slow down when the battery is low, Below 15% (over the page)
   - Slow down when the battery is low, Below 15%: opened a dialog
-- `042.png` large-text: Settings › Sharing my location › Share my battery level (switched)
+- `043.png` large-text: Settings › Sharing my location › Share my battery level (switched)
   - Share my battery level: switched on, then back
   - If Android keeps stopping Find: opened another app or Android's own screen
-- `043.png` large-text: Settings › Sharing my location › Show who looked at me. And let others see when you look at them (switched)
-  - Show who looked at me. And let others see when you look at them: switched (no change shown), then back
-- `044.png` large-text: Settings › Sharing my location › Show who looked at me (switched)
-  - Show who looked at me: switched (no change shown), then back
+- `044.png` large-text: Settings › Sharing my location › Show who looked at me. And let others see when you look at them (switched)
+  - Show who looked at me. And let others see when you look at them: switched on, then back
+- `045.png` large-text: Settings › Sharing my location › Show who looked at me (switched)
+  - Show who looked at me: switched on, then back
   - Driving and safety: did nothing on screen
-- `045.png` large-text: Settings › Location history
+- `046.png` large-text: Settings › Location history
   - Location history: opened Location history
-- `046.png` large-text: Settings › Location history › Keep location history (switched)
+- `047.png` large-text: Settings › Location history › Keep location history (switched)
   - Keep location history: switched on, then back
-- `047.png` large-text: Settings › Location history › Keep it for a number of days, 30 days
+- `048.png` large-text: Settings › Location history › Keep it for a number of days, 30 days
   - Keep it for a number of days, 30 days: opened Keep history for
-- `048.png` large-text: Settings › Location history › Keep it for a number of days, 30 days › Save (back to Location history)
+- `049.png` large-text: Settings › Location history › Keep it for a number of days, 30 days › Save (back to Location history)
   - Save: closed Keep history for, back to Location history
   - (opened Keep history for again to carry on)
   - (came back to another app, not Settings)
-  - PROBLEM: large-text: Settings › Location history: the walk lost its place: the app went away (closed, or another app came in front) (picture 049.png)
+  - PROBLEM: large-text: Settings › Location history: the walk lost its place: the app went away (closed, or another app came in front) (picture 050.png)
   - (brought the app back to Settings, Location history skipped: carrying on)
-- `050.png` large-text: Settings › Places and alerts
+- `051.png` large-text: Settings › Places and alerts
   - Places and alerts: opened Places and alerts
-- `051.png` large-text: Settings › Places and alerts › Wait before telling, 2 minutes. Stops alerts when someone just drives past (over the page)
+- `052.png` large-text: Settings › Places and alerts › Wait before telling, 2 minutes. Stops alerts when someone just drives past (over the page)
   - Wait before telling, 2 minutes. Stops alerts when someone just drives past: opened a dialog
-- `052.png` large-text: Settings › Places and alerts › Quiet hours, 10 pm – 6 am (over the page)
+- `053.png` large-text: Settings › Places and alerts › Quiet hours, 10 pm – 6 am (over the page)
   - Quiet hours, 10 pm – 6 am: opened a dialog
-- `053.png` large-text: Settings › Places and alerts › Low battery alerts, 15%. Needs Plenty Connect: there's nobody to tell yet (over the page)
-  - Low battery alerts, 15%. Needs Plenty Connect: there's nobody to tell yet: opened a dialog
+  - Low battery alerts, 15%. Needs Plenty Connect: there's nobody to tell yet: did nothing on screen
 - `054.png` large-text: Settings › Places and alerts › Someone stopped sharing. Needs Plenty Connect: there's nobody to tell yet (switched)
   - Someone stopped sharing. Needs Plenty Connect: there's nobody to tell yet: switched on, then back
 - `055.png` large-text: Settings › Places and alerts › Someone stopped sharing (switched)
@@ -160,41 +160,40 @@ The app's language: en-AU.
   - Help button: switched (no change shown), then back
 - `073.png` large-text: Settings › Check-ins and help › Hold for, 3 seconds (over the page)
   - Hold for, 3 seconds: opened a dialog
-- `074.png` large-text: Settings › Check-ins and help › Help goes to, Everyone who sees you (over the page)
-  - Help goes to, Everyone who sees you: opened a dialog
-- `075.png` large-text: Settings › Check-ins and help › Live location after help, 1 h (over the page)
+  - Help goes to, Everyone who sees you: did nothing on screen
+- `074.png` large-text: Settings › Check-ins and help › Live location after help, 1 h (over the page)
   - Live location after help, 1 h: opened a dialog
-- `076.png` large-text: Settings › Check-ins and help › Get help
+- `075.png` large-text: Settings › Check-ins and help › Get help
   - Get help: opened Get help
-- `077.png` large-text: Settings › Check-ins and help › Medical notes for family, Off
+- `076.png` large-text: Settings › Check-ins and help › Medical notes for family, Off
   - Medical notes for family, Off: opened Medical notes for family
-- `078.png` large-text: Settings › Check-ins and help › Medical notes for family, Off › Save (back to Check-ins and help)
+- `077.png` large-text: Settings › Check-ins and help › Medical notes for family, Off › Save (back to Check-ins and help)
   - Save: closed Medical notes for family, back to Check-ins and help
   - (opened Medical notes for family again to carry on)
   - (asked whether to save the changes: left without saving)
-- `079.png` large-text: Settings › Notifications
+- `078.png` large-text: Settings › Notifications
   - Notifications: opened Notifications
   - Sharing your location, Always on: opened another app or Android's own screen
-- `080.png` large-text: Settings › Notifications › Find isn't working properly (switched)
+- `079.png` large-text: Settings › Notifications › Find isn't working properly (switched)
   - Find isn't working properly: switched on, then back
-- `081.png` large-text: Settings › Notifications › Arrivals and leaving (switched)
+- `080.png` large-text: Settings › Notifications › Arrivals and leaving (switched)
   - Arrivals and leaving: switched on, then back
-- `082.png` large-text: Settings › Notifications › Check-ins (switched)
+- `081.png` large-text: Settings › Notifications › Check-ins (switched)
   - Check-ins: switched on, then back
-- `083.png` large-text: Settings › Notifications › Low battery (switched)
+- `082.png` large-text: Settings › Notifications › Low battery (switched)
   - Low battery: switched on, then back
-- `084.png` large-text: Settings › Notifications › Phone went quiet (switched)
+- `083.png` large-text: Settings › Notifications › Phone went quiet (switched)
   - Phone went quiet: switched on, then back
-- `085.png` large-text: Settings › Notifications › Maps for a new country (switched)
+- `084.png` large-text: Settings › Notifications › Maps for a new country (switched)
   - Maps for a new country: switched (no change shown), then back
-- `086.png` large-text: Settings › Notifications › Drive reports (switched)
+- `085.png` large-text: Settings › Notifications › Drive reports (switched)
   - Drive reports: switched on, then back
-- `087.png` large-text: Settings › Notifications › Someone looked at you (switched)
+- `086.png` large-text: Settings › Notifications › Someone looked at you (switched)
   - Someone looked at you: switched on, then back
-- `088.png` large-text: Settings › Notifications › On the lock screen, Everything (over the page)
+- `087.png` large-text: Settings › Notifications › On the lock screen, Everything (over the page)
   - On the lock screen, Everything: opened a dialog
   - Android's notification settings: opened another app or Android's own screen
-- `089.png` large-text: Settings › Permissions
+- `088.png` large-text: Settings › Permissions
   - Permissions: opened Permissions
   - Turn on location, Allowed: opened another app or Android's own screen
   - Location all the time, Not allowed: opened another app or Android's own screen
@@ -202,96 +201,96 @@ The app's language: en-AU.
   - Battery optimisation, Not allowed: opened another app or Android's own screen
   - Notifications, Allowed: did nothing on screen
   - App permissions: opened another app or Android's own screen
-- `090.png` large-text: Settings › Make it yours
+- `089.png` large-text: Settings › Make it yours
   - Make it yours: opened Make it yours
   - Theme, True black: did nothing on screen
-- `091.png` large-text: Settings › Make it yours › App colour (a list of 10)
+- `090.png` large-text: Settings › Make it yours › App colour (a list of 10)
   - App colour: opened a list of 10 choices
-- `092.png` large-text: Settings › Make it yours › Accent (a list of 10)
+- `091.png` large-text: Settings › Make it yours › Accent (a list of 10)
   - Accent: opened a list of 10 choices
-- `093.png` large-text: Settings › Make it yours › Same colours in every Plenty app (switched)
-  - Same colours in every Plenty app: switched (no change shown), then back
-- `094.png` large-text: Settings › Make it yours › Style, Plenty (over the page)
+- `092.png` large-text: Settings › Make it yours › Same colours in every Plenty app (switched)
+  - Same colours in every Plenty app: switched on, then back
+- `093.png` large-text: Settings › Make it yours › Style, Plenty (over the page)
   - Style, Plenty: opened a dialog
-- `095.png` large-text: Settings › Make it yours › Corners, Round (over the page)
+- `094.png` large-text: Settings › Make it yours › Corners, Round (over the page)
   - Corners, Round: opened a dialog
   - Spacing, Normal: did nothing on screen
-- `096.png` large-text: Settings › Make it yours › Names under the tabs, Always (over the page)
+- `095.png` large-text: Settings › Make it yours › Names under the tabs, Always (over the page)
   - Names under the tabs, Always: opened a dialog
-- `097.png` large-text: Settings › Accessibility
+- `096.png` large-text: Settings › Accessibility
   - Accessibility: opened Accessibility
-- `098.png` large-text: Settings › Accessibility › Text size, Normal (over the page)
+- `097.png` large-text: Settings › Accessibility › Text size, Normal (over the page)
   - Text size, Normal: opened a dialog
-- `099.png` large-text: Settings › Accessibility › Bold text. Heavier letters everywhere, easier to read. (switched)
+- `098.png` large-text: Settings › Accessibility › Bold text. Heavier letters everywhere, easier to read. (switched)
   - Bold text. Heavier letters everywhere, easier to read.: switched on, then back
-- `100.png` large-text: Settings › Accessibility › Bold text (switched)
+- `099.png` large-text: Settings › Accessibility › Bold text (switched)
   - Bold text: switched on, then back
-- `101.png` large-text: Settings › Accessibility › High contrast (switched)
+- `100.png` large-text: Settings › Accessibility › High contrast (switched)
   - High contrast: switched on, then back
-- `102.png` large-text: Settings › Accessibility › Easier reading spacing. More space between letters and lines. Can help with dyslexia. (switched)
+- `101.png` large-text: Settings › Accessibility › Easier reading spacing. More space between letters and lines. Can help with dyslexia. (switched)
   - Easier reading spacing. More space between letters and lines. Can help with dyslexia.: switched on, then back
-- `103.png` large-text: Settings › Accessibility › Easier reading spacing (switched)
+- `102.png` large-text: Settings › Accessibility › Easier reading spacing (switched)
   - Easier reading spacing: switched on, then back
-- `104.png` large-text: Settings › Accessibility › Show ticks on switches (switched)
+- `103.png` large-text: Settings › Accessibility › Show ticks on switches (switched)
   - Show ticks on switches: switched on, then back
-- `105.png` large-text: Settings › Accessibility › Bigger buttons. Every button, tab and row at least finger-sized. (switched)
+- `104.png` large-text: Settings › Accessibility › Bigger buttons. Every button, tab and row at least finger-sized. (switched)
   - Bigger buttons. Every button, tab and row at least finger-sized.: switched on, then back
-- `106.png` large-text: Settings › Accessibility › Bigger buttons (switched)
+- `105.png` large-text: Settings › Accessibility › Bigger buttons (switched)
   - Bigger buttons: switched on, then back
-- `107.png` large-text: Settings › Accessibility › No swiping. Nothing happens by swiping; use the buttons instead. (switched)
+- `106.png` large-text: Settings › Accessibility › No swiping. Nothing happens by swiping; use the buttons instead. (switched)
   - No swiping. Nothing happens by swiping; use the buttons instead.: switched on, then back
-- `108.png` large-text: Settings › Accessibility › No swiping (switched)
+- `107.png` large-text: Settings › Accessibility › No swiping (switched)
   - No swiping: switched on, then back
-- `109.png` large-text: Settings › Accessibility › Less motion (switched)
+- `108.png` large-text: Settings › Accessibility › Less motion (switched)
   - Less motion: switched on, then back
-- `110.png` large-text: Settings › Accessibility › Messages stay longer. Short messages at the bottom of the screen stay longer. (switched)
+- `109.png` large-text: Settings › Accessibility › Messages stay longer. Short messages at the bottom of the screen stay longer. (switched)
   - Messages stay longer. Short messages at the bottom of the screen stay longer.: switched on, then back
-- `111.png` large-text: Settings › Accessibility › Messages stay longer (switched)
+- `110.png` large-text: Settings › Accessibility › Messages stay longer (switched)
   - Messages stay longer: switched on, then back
   - Phone's accessibility settings: did nothing on screen
-- `112.png` large-text: Settings › Language and region
+- `111.png` large-text: Settings › Language and region
   - Language and region: opened Language and region
-- `113.png` large-text: Settings › Language and region › Language, English (over the page)
+- `112.png` large-text: Settings › Language and region › Language, English (over the page)
   - Language, English: opened a dialog
-- `114.png` large-text: Settings › Language and region › Region, As the phone: Australia (over the page)
+- `113.png` large-text: Settings › Language and region › Region, As the phone: Australia (over the page)
   - Region, As the phone: Australia: opened a dialog
-- `115.png` large-text: Settings › Language and region › Format
+- `114.png` large-text: Settings › Language and region › Format
   - Format: opened Format
-- `116.png` large-text: Settings › Language and region › Format › Units, Region default: Metric (over the page)
+- `115.png` large-text: Settings › Language and region › Format › Units, Region default: Metric (over the page)
   - Units, Region default: Metric: opened a dialog
-- `117.png` large-text: Settings › Language and region › Format › Temperature, Region default: Celsius (°C) (over the page)
+- `116.png` large-text: Settings › Language and region › Format › Temperature, Region default: Celsius (°C) (over the page)
   - Temperature, Region default: Celsius (°C): opened a dialog
-- `118.png` large-text: Settings › Language and region › Format › Currency, Region default: AUD (over the page)
+- `117.png` large-text: Settings › Language and region › Format › Currency, Region default: AUD (over the page)
   - Currency, Region default: AUD: opened a dialog
-- `119.png` large-text: Settings › Language and region › Format › Thousands marks, $1,234.00 (over the page)
+- `118.png` large-text: Settings › Language and region › Format › Thousands marks, $1,234.00 (over the page)
   - Thousands marks, $1,234.00: opened a dialog
-- `120.png` large-text: Settings › Language and region › Format › Energy, Region default: Kilojoules (kJ) (over the page)
+- `119.png` large-text: Settings › Language and region › Format › Energy, Region default: Kilojoules (kJ) (over the page)
   - Energy, Region default: Kilojoules (kJ): opened a dialog
-- `121.png` large-text: Settings › Language and region › Format › Date format, Region default: 19/12/2026 (over the page)
+- `120.png` large-text: Settings › Language and region › Format › Date format, Region default: 19/12/2026 (over the page)
   - Date format, Region default: 19/12/2026: opened a dialog
-- `122.png` large-text: Settings › Language and region › Format › Time format, Region default: 12-hour (over the page)
+- `121.png` large-text: Settings › Language and region › Format › Time format, Region default: 12-hour (over the page)
   - Time format, Region default: 12-hour: opened a dialog
-- `123.png` large-text: Settings › Language and region › Format › First day of the week, Region default: Monday (over the page)
+- `122.png` large-text: Settings › Language and region › Format › First day of the week, Region default: Monday (over the page)
   - First day of the week, Region default: Monday: opened a dialog
-- `124.png` large-text: Settings › Format
+- `123.png` large-text: Settings › Format
   - Format: opened Format
-- `125.png` large-text: Settings › Privacy and security
+- `124.png` large-text: Settings › Privacy and security
   - Privacy and security: opened Privacy and security
-- `126.png` large-text: Settings › Privacy and security › App lock, Off (a list of 16)
+- `125.png` large-text: Settings › Privacy and security › App lock, Off (a list of 16)
   - App lock, Off: opened a list of 16 choices
-- `127.png` large-text: Settings › Privacy and security › Hide from screenshots (switched)
+- `126.png` large-text: Settings › Privacy and security › Hide from screenshots (switched)
   - Hide from screenshots: switched on, then back
-- `128.png` large-text: Settings › Privacy and security › Offline mode (switched)
+- `127.png` large-text: Settings › Privacy and security › Offline mode (switched)
   - Offline mode: switched on, then back
-- `129.png` large-text: Settings › Privacy and security › Use a proxy or Tor, Off (over the page)
+- `128.png` large-text: Settings › Privacy and security › Use a proxy or Tor, Off (over the page)
   - Use a proxy or Tor, Off: opened a dialog
-- `130.png` large-text: Settings › Privacy and security › What this app sent. Nothing this month
+- `129.png` large-text: Settings › Privacy and security › What this app sent. Nothing this month
   - What this app sent. Nothing this month: opened What this app sent
-- `131.png` large-text: Settings › Privacy and security › Share privately (switched)
+- `130.png` large-text: Settings › Privacy and security › Share privately (switched)
   - Share privately: switched on, then back
-- `132.png` large-text: Settings › Privacy and security › Plain file names (switched)
+- `131.png` large-text: Settings › Privacy and security › Plain file names (switched)
   - Plain file names: switched on, then back
-- `133.png` large-text: Settings › Help
+- `132.png` large-text: Settings › Help
   - Help: opened Help
   - Who can see where I am?: did nothing on screen
   - Does it use a lot of battery?: did nothing on screen
@@ -301,7 +300,7 @@ The app's language: en-AU.
   - How do I keep my things safe?: did nothing on screen
   - How do I get updates?: did nothing on screen
   - More help on the web: opened another app or Android's own screen
-- `134.png` large-text: Settings › About
+- `133.png` large-text: Settings › About
   - About: opened About
   - App version, 0.22.0: did nothing on screen
   - Core version, 0.33.0: did nothing on screen

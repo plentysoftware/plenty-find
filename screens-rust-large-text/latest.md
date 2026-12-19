@@ -3,7 +3,7 @@
 - commit: 9cc433106456ded1380a1527e26b05f43af01782
 - ref: rust
 - run: https://github.com/plentysoftware/plenty-find/actions/runs/50407319250
-- time: 2026-12-19T00:41:02Z
+- time: 2026-12-19T03:32:31Z
 
 ## Errors
 ```
@@ -14,7 +14,7 @@ walk: large-text: Settings › Location history
 walk: large-text: Settings › Location history › Keep location history
 walk: large-text: Settings › Location history › Keep it for a number of days, 30 days
 walk: large-text: Settings › Location history › Keep it for a number of days, 30 days › Save
-PROBLEM: large-text: Settings › Location history: the walk lost its place: the app went away (closed, or another app came in front) (picture 049.png)
+PROBLEM: large-text: Settings › Location history: the walk lost its place: the app went away (closed, or another app came in front) (picture 050.png)
 RECOVERED: large-text: back on Settings, Location history skipped, carrying on
 walk: large-text: Settings › Places and alerts
 walk: large-text: Settings › Places and alerts › Wait before telling, 2 minutes. Stops alerts when someone just drives past
@@ -127,7 +127,7 @@ walk: large-text: Settings › About › What's new
 walk: large-text: Settings › About › This copy isn't signed with Plenty Software's key. It may be a test copy, or it may have been changed. Get the app from the Plenty Apps repository in F-Droid to be sure.
 walk: large-text: Settings › About › Privacy
 walk: large-text: Settings › Plenty Software
-134 screenshots, 1 problems: out/report.md
+133 screenshots, 1 problems: out/report.md
 Every problem found (1, each printed as PROBLEM when found):
-  1. large-text: Settings › Location history: the walk lost its place: the app went away (closed, or another app came in front) (picture 049.png)
+  1. large-text: Settings › Location history: the walk lost its place: the app went away (closed, or another app came in front) (picture 050.png)
 ```
