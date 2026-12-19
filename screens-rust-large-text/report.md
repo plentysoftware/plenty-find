@@ -2,7 +2,7 @@
 
 ## Problems
 
-- large-text: Settings › Location history: the walk lost its place: the app went away (closed, or another app came in front) (picture 050.png)
+None.
 
 The app's language: en-AU.
 
@@ -40,7 +40,7 @@ The app's language: en-AU.
 - `019.png` large-text: Settings › Your data › Transfer between devices
   - Transfer between devices: opened Move your data
   - Save to a folder: opened another app or Android's own screen
-  - Share: did nothing on screen
+  - Share: opened another app or Android's own screen
 - `020.png` large-text: Settings › Your data › Transfer between devices › Send to a device nearby
   - Send to a device nearby: opened Send to a device nearby
   - From a file: opened another app or Android's own screen
@@ -94,7 +94,7 @@ The app's language: en-AU.
   - Share my battery level: switched on, then back
   - If Android keeps stopping Find: opened another app or Android's own screen
 - `044.png` large-text: Settings › Sharing my location › Show who looked at me. And let others see when you look at them (switched)
-  - Show who looked at me. And let others see when you look at them: switched on, then back
+  - Show who looked at me. And let others see when you look at them: switched (no change shown), then back
 - `045.png` large-text: Settings › Sharing my location › Show who looked at me (switched)
   - Show who looked at me: switched on, then back
   - Driving and safety: did nothing on screen
@@ -107,16 +107,14 @@ The app's language: en-AU.
 - `049.png` large-text: Settings › Location history › Keep it for a number of days, 30 days › Save (back to Location history)
   - Save: closed Keep history for, back to Location history
   - (opened Keep history for again to carry on)
-  - (came back to another app, not Settings)
-  - PROBLEM: large-text: Settings › Location history: the walk lost its place: the app went away (closed, or another app came in front) (picture 050.png)
-  - (brought the app back to Settings, Location history skipped: carrying on)
-- `051.png` large-text: Settings › Places and alerts
+- `050.png` large-text: Settings › Places and alerts
   - Places and alerts: opened Places and alerts
-- `052.png` large-text: Settings › Places and alerts › Wait before telling, 2 minutes. Stops alerts when someone just drives past (over the page)
+- `051.png` large-text: Settings › Places and alerts › Wait before telling, 2 minutes. Stops alerts when someone just drives past (over the page)
   - Wait before telling, 2 minutes. Stops alerts when someone just drives past: opened a dialog
-- `053.png` large-text: Settings › Places and alerts › Quiet hours, 10 pm – 6 am (over the page)
+- `052.png` large-text: Settings › Places and alerts › Quiet hours, 10 pm – 6 am (over the page)
   - Quiet hours, 10 pm – 6 am: opened a dialog
-  - Low battery alerts, 15%. Needs Plenty Connect: there's nobody to tell yet: did nothing on screen
+- `053.png` large-text: Settings › Places and alerts › Low battery alerts, 15%. Needs Plenty Connect: there's nobody to tell yet (over the page)
+  - Low battery alerts, 15%. Needs Plenty Connect: there's nobody to tell yet: opened a dialog
 - `054.png` large-text: Settings › Places and alerts › Someone stopped sharing. Needs Plenty Connect: there's nobody to tell yet (switched)
   - Someone stopped sharing. Needs Plenty Connect: there's nobody to tell yet: switched on, then back
 - `055.png` large-text: Settings › Places and alerts › Someone stopped sharing (switched)
@@ -149,7 +147,6 @@ The app's language: en-AU.
 - `068.png` large-text: Settings › Check-ins and help › Your number, Not added › Save (back to Check-ins and help)
   - Save: closed Your number, back to Check-ins and help
   - (opened Your number again to carry on)
-  - (asked whether to save the changes: left without saving)
 - `069.png` large-text: Settings › Check-ins and help › Ask someone to check in. Needs Plenty Connect: there's nobody to tell yet (switched)
   - Ask someone to check in. Needs Plenty Connect: there's nobody to tell yet: switched on, then back
 - `070.png` large-text: Settings › Check-ins and help › Ask someone to check in (switched)
