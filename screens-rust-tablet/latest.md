@@ -1,15 +1,16 @@
 # screens-rust-tablet: success
 
-- commit: 2fac9b3f10663b2df1e6bf53330575332d01944c
+- commit: 9cc433106456ded1380a1527e26b05f43af01782
 - ref: rust
-- run: https://github.com/plentysoftware/plenty-find/actions/runs/50375845909
-- time: 2026-12-18T22:01:19Z
+- run: https://github.com/plentysoftware/plenty-find/actions/runs/50407319250
+- time: 2026-12-19T01:01:05Z
 
 ## Errors
 ```
 ```
 ## End of the log
 ```
+walk: tablet: Settings › Driving and safety › Show my speed on the map
 walk: tablet: Settings › Driving and safety › Keep drive details, Same as history
 walk: tablet: Settings › Driving and safety › Who sees my drives and reports
 walk: tablet: Settings › Driving and safety › Time to answer, 60 seconds
@@ -24,7 +25,6 @@ walk: tablet: Settings › Location history
 walk: tablet: Settings › Location history › Keep location history
 walk: tablet: Settings › Location history › Keep it for a number of days, 30 days
 walk: tablet: Settings › Location history › Keep it for a number of days, 30 days › Save
-walk: tablet: Settings › Location history › Export my history. GPX, KML or CSV
 walk: tablet: Settings › Places and alerts
 walk: tablet: Settings › Places and alerts › Wait before telling, 2 minutes. Stops alerts when someone just drives past
 walk: tablet: Settings › Places and alerts › Quiet hours, 10 pm – 6 am
@@ -100,7 +100,7 @@ walk: tablet: Settings › Language and region › Format › Temperature, Regio
 walk: tablet: Settings › Language and region › Format › Currency, Region default: AUD
 walk: tablet: Settings › Language and region › Format › Thousands marks, $1,234.00
 walk: tablet: Settings › Language and region › Format › Energy, Region default: Kilojoules (kJ)
-walk: tablet: Settings › Language and region › Format › Date format, Region default: 18/12/2026
+walk: tablet: Settings › Language and region › Format › Date format, Region default: 19/12/2026
 walk: tablet: Settings › Language and region › Format › Time format, Region default: 12-hour
 walk: tablet: Settings › Language and region › Format › First day of the week, Region default: Monday
 walk: tablet: Settings › Format
