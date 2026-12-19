@@ -1,18 +1,15 @@
 # screens-rust-dark: success
 
-- commit: 2fac9b3f10663b2df1e6bf53330575332d01944c
+- commit: 9cc433106456ded1380a1527e26b05f43af01782
 - ref: rust
-- run: https://github.com/plentysoftware/plenty-find/actions/runs/50375845909
-- time: 2026-12-18T22:35:40Z
+- run: https://github.com/plentysoftware/plenty-find/actions/runs/50407319250
+- time: 2026-12-19T00:55:39Z
 
 ## Errors
 ```
 ```
 ## End of the log
 ```
-walk: dark: Settings › Driving and safety › Notice drives. Starts when you're moving faster than 25 km/h
-walk: dark: Settings › Driving and safety › Notice drives
-walk: dark: Settings › Driving and safety › Show my speed on the map
 walk: dark: Settings › Driving and safety › Keep drive details, Same as history
 walk: dark: Settings › Driving and safety › Who sees my drives and reports
 walk: dark: Settings › Driving and safety › Time to answer, 60 seconds
@@ -27,7 +24,6 @@ walk: dark: Settings › Location history
 walk: dark: Settings › Location history › Keep location history
 walk: dark: Settings › Location history › Keep it for a number of days, 30 days
 walk: dark: Settings › Location history › Keep it for a number of days, 30 days › Save
-walk: dark: Settings › Location history › Export my history. GPX, KML or CSV
 walk: dark: Settings › Places and alerts
 walk: dark: Settings › Places and alerts › Wait before telling, 2 minutes. Stops alerts when someone just drives past
 walk: dark: Settings › Places and alerts › Quiet hours, 10 pm – 6 am
@@ -38,6 +34,10 @@ walk: dark: Settings › Places and alerts › Someone's phone went quiet, After
 walk: dark: Settings › Places and alerts › Suggest places. Find notices where you spend time and offers to save it. Worked out on this phone
 walk: dark: Settings › Places and alerts › Suggest places
 walk: dark: Settings › Maps
+walk: dark: Settings › Maps › Download copies only on Wi-Fi
+walk: dark: Settings › Maps › Ask before using mobile data
+walk: dark: Settings › Maps › Map style, Dark with the theme
+walk: dark: Settings › Maps › When the server can't be reached, Use OpenFreeMap
 walk: dark: Settings › Check-ins and help
 walk: dark: Settings › Check-ins and help › Check-in messages, I'm here, On my way home, Running late, Pick me up
 walk: dark: Settings › Check-ins and help › Check-in messages, I'm here, On my way home, Running late, Pick me up › Save
@@ -106,7 +106,7 @@ walk: dark: Settings › Language and region › Format › Temperature, Region 
 walk: dark: Settings › Language and region › Format › Currency, Region default: AUD
 walk: dark: Settings › Language and region › Format › Thousands marks, $1,234.00
 walk: dark: Settings › Language and region › Format › Energy, Region default: Kilojoules (kJ)
-walk: dark: Settings › Language and region › Format › Date format, Region default: 18/12/2026
+walk: dark: Settings › Language and region › Format › Date format, Region default: 19/12/2026
 walk: dark: Settings › Language and region › Format › Time format, Region default: 12-hour
 walk: dark: Settings › Language and region › Format › First day of the week, Region default: Monday
 walk: dark: Settings › Format
@@ -129,5 +129,5 @@ walk: dark: Settings › Help › How do I get updates?
 walk: dark: Settings › Help › More help on the web
 walk: dark: Settings › About
 walk: dark: Settings › Plenty Software
-146 screenshots, 0 problems: out/report.md
+150 screenshots, 0 problems: out/report.md
 ```

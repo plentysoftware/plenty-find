@@ -140,83 +140,90 @@ The app's language: en-AU.
 - `065.png` dark: Settings › Location history › Keep it for a number of days, 30 days › Save (back to Location history)
   - Save: closed Keep history for, back to Location history
   - (opened Keep history for again to carry on)
-- `066.png` dark: Settings › Location history › Export my history. GPX, KML or CSV (over the page)
-  - Export my history. GPX, KML or CSV: opened a dialog
-- `067.png` dark: Settings › Places and alerts
+- `066.png` dark: Settings › Places and alerts
   - Places and alerts: opened Places and alerts
-- `068.png` dark: Settings › Places and alerts › Wait before telling, 2 minutes. Stops alerts when someone just drives past (over the page)
+- `067.png` dark: Settings › Places and alerts › Wait before telling, 2 minutes. Stops alerts when someone just drives past (over the page)
   - Wait before telling, 2 minutes. Stops alerts when someone just drives past: opened a dialog
-- `069.png` dark: Settings › Places and alerts › Quiet hours, 10 pm – 6 am (over the page)
+- `068.png` dark: Settings › Places and alerts › Quiet hours, 10 pm – 6 am (over the page)
   - Quiet hours, 10 pm – 6 am: opened a dialog
-- `070.png` dark: Settings › Places and alerts › Low battery alerts, 15%. Needs Plenty Connect: there's nobody to tell yet (over the page)
+- `069.png` dark: Settings › Places and alerts › Low battery alerts, 15%. Needs Plenty Connect: there's nobody to tell yet (over the page)
   - Low battery alerts, 15%. Needs Plenty Connect: there's nobody to tell yet: opened a dialog
-- `071.png` dark: Settings › Places and alerts › Someone stopped sharing. Needs Plenty Connect: there's nobody to tell yet (switched)
+- `070.png` dark: Settings › Places and alerts › Someone stopped sharing. Needs Plenty Connect: there's nobody to tell yet (switched)
   - Someone stopped sharing. Needs Plenty Connect: there's nobody to tell yet: switched on, then back
-- `072.png` dark: Settings › Places and alerts › Someone stopped sharing (switched)
+- `071.png` dark: Settings › Places and alerts › Someone stopped sharing (switched)
   - Someone stopped sharing: switched on, then back
-- `073.png` dark: Settings › Places and alerts › Someone's phone went quiet, After 2 hours. Needs Plenty Connect: there's nobody to tell yet (over the page)
+- `072.png` dark: Settings › Places and alerts › Someone's phone went quiet, After 2 hours. Needs Plenty Connect: there's nobody to tell yet (over the page)
   - Someone's phone went quiet, After 2 hours. Needs Plenty Connect: there's nobody to tell yet: opened a dialog
-- `074.png` dark: Settings › Places and alerts › Suggest places. Find notices where you spend time and offers to save it. Worked out on this phone (switched)
+- `073.png` dark: Settings › Places and alerts › Suggest places. Find notices where you spend time and offers to save it. Worked out on this phone (switched)
   - Suggest places. Find notices where you spend time and offers to save it. Worked out on this phone: switched on, then back
-- `075.png` dark: Settings › Places and alerts › Suggest places (switched)
+- `074.png` dark: Settings › Places and alerts › Suggest places (switched)
   - Suggest places: switched on, then back
-  - Maps: did nothing on screen
-- `076.png` dark: Settings › Check-ins and help
+- `075.png` dark: Settings › Maps
+  - Maps: opened Maps
+- `076.png` dark: Settings › Maps › Download copies only on Wi-Fi (switched)
+  - Download copies only on Wi-Fi: switched on, then back
+- `077.png` dark: Settings › Maps › Ask before using mobile data (switched)
+  - Ask before using mobile data: switched on, then back
+- `078.png` dark: Settings › Maps › Map style, Dark with the theme (over the page)
+  - Map style, Dark with the theme: opened a dialog
+- `079.png` dark: Settings › Maps › When the server can't be reached, Use OpenFreeMap (over the page)
+  - When the server can't be reached, Use OpenFreeMap: opened a dialog
+- `080.png` dark: Settings › Check-ins and help
   - Check-ins and help: opened Check-ins and help
-- `077.png` dark: Settings › Check-ins and help › Check-in messages, I'm here, On my way home, Running late, Pick me up
+- `081.png` dark: Settings › Check-ins and help › Check-in messages, I'm here, On my way home, Running late, Pick me up
   - Check-in messages, I'm here, On my way home, Running late, Pick me up: opened Check-in messages
-- `078.png` dark: Settings › Check-ins and help › Check-in messages, I'm here, On my way home, Running late, Pick me up › Save (back to Check-ins and help)
+- `082.png` dark: Settings › Check-ins and help › Check-in messages, I'm here, On my way home, Running late, Pick me up › Save (back to Check-ins and help)
   - Save: closed Check-in messages, back to Check-ins and help
   - (opened Check-in messages again to carry on)
-- `079.png` dark: Settings › Check-ins and help › Your number, Not added
+- `083.png` dark: Settings › Check-ins and help › Your number, Not added
   - Your number, Not added: opened Your number
-- `080.png` dark: Settings › Check-ins and help › Your number, Not added › Save (back to Check-ins and help)
+- `084.png` dark: Settings › Check-ins and help › Your number, Not added › Save (back to Check-ins and help)
   - Save: closed Your number, back to Check-ins and help
   - (opened Your number again to carry on)
-- `081.png` dark: Settings › Check-ins and help › Ask someone to check in. Needs Plenty Connect: there's nobody to tell yet (switched)
+- `085.png` dark: Settings › Check-ins and help › Ask someone to check in. Needs Plenty Connect: there's nobody to tell yet (switched)
   - Ask someone to check in. Needs Plenty Connect: there's nobody to tell yet: switched on, then back
-- `082.png` dark: Settings › Check-ins and help › Ask someone to check in (switched)
+- `086.png` dark: Settings › Check-ins and help › Ask someone to check in (switched)
   - Ask someone to check in: switched on, then back
-- `083.png` dark: Settings › Check-ins and help › Help button. Needs Plenty Connect: there's nobody to tell yet (switched)
+- `087.png` dark: Settings › Check-ins and help › Help button. Needs Plenty Connect: there's nobody to tell yet (switched)
   - Help button. Needs Plenty Connect: there's nobody to tell yet: switched (no change shown), then back
-- `084.png` dark: Settings › Check-ins and help › Help button (switched)
+- `088.png` dark: Settings › Check-ins and help › Help button (switched)
   - Help button: switched (no change shown), then back
-- `085.png` dark: Settings › Check-ins and help › Hold for, 3 seconds (over the page)
+- `089.png` dark: Settings › Check-ins and help › Hold for, 3 seconds (over the page)
   - Hold for, 3 seconds: opened a dialog
-- `086.png` dark: Settings › Check-ins and help › Help goes to, Everyone who sees you (over the page)
+- `090.png` dark: Settings › Check-ins and help › Help goes to, Everyone who sees you (over the page)
   - Help goes to, Everyone who sees you: opened a dialog
-- `087.png` dark: Settings › Check-ins and help › Live location after help, 1 h (over the page)
+- `091.png` dark: Settings › Check-ins and help › Live location after help, 1 h (over the page)
   - Live location after help, 1 h: opened a dialog
-- `088.png` dark: Settings › Check-ins and help › Get help
+- `092.png` dark: Settings › Check-ins and help › Get help
   - Get help: opened Get help
-- `089.png` dark: Settings › Check-ins and help › Medical notes for family, Off
+- `093.png` dark: Settings › Check-ins and help › Medical notes for family, Off
   - Medical notes for family, Off: opened Medical notes for family
-- `090.png` dark: Settings › Check-ins and help › Medical notes for family, Off › Save (back to Check-ins and help)
+- `094.png` dark: Settings › Check-ins and help › Medical notes for family, Off › Save (back to Check-ins and help)
   - Save: closed Medical notes for family, back to Check-ins and help
   - (opened Medical notes for family again to carry on)
-- `091.png` dark: Settings › Notifications
+- `095.png` dark: Settings › Notifications
   - Notifications: opened Notifications
   - Sharing your location, Always on: opened another app or Android's own screen
-- `092.png` dark: Settings › Notifications › Find isn't working properly (switched)
+- `096.png` dark: Settings › Notifications › Find isn't working properly (switched)
   - Find isn't working properly: switched on, then back
-- `093.png` dark: Settings › Notifications › Arrivals and leaving (switched)
+- `097.png` dark: Settings › Notifications › Arrivals and leaving (switched)
   - Arrivals and leaving: switched on, then back
-- `094.png` dark: Settings › Notifications › Check-ins (switched)
+- `098.png` dark: Settings › Notifications › Check-ins (switched)
   - Check-ins: switched on, then back
-- `095.png` dark: Settings › Notifications › Low battery (switched)
+- `099.png` dark: Settings › Notifications › Low battery (switched)
   - Low battery: switched (no change shown), then back
-- `096.png` dark: Settings › Notifications › Phone went quiet (switched)
+- `100.png` dark: Settings › Notifications › Phone went quiet (switched)
   - Phone went quiet: switched on, then back
-- `097.png` dark: Settings › Notifications › Maps for a new country (switched)
+- `101.png` dark: Settings › Notifications › Maps for a new country (switched)
   - Maps for a new country: switched on, then back
-- `098.png` dark: Settings › Notifications › Drive reports (switched)
+- `102.png` dark: Settings › Notifications › Drive reports (switched)
   - Drive reports: switched on, then back
-- `099.png` dark: Settings › Notifications › Someone looked at you (switched)
+- `103.png` dark: Settings › Notifications › Someone looked at you (switched)
   - Someone looked at you: switched (no change shown), then back
-- `100.png` dark: Settings › Notifications › On the lock screen, Everything (over the page)
+- `104.png` dark: Settings › Notifications › On the lock screen, Everything (over the page)
   - On the lock screen, Everything: opened a dialog
   - Android's notification settings: opened another app or Android's own screen
-- `101.png` dark: Settings › Permissions
+- `105.png` dark: Settings › Permissions
   - Permissions: opened Permissions
   - Turn on location, Allowed: opened another app or Android's own screen
   - Location all the time, Not allowed: opened another app or Android's own screen
@@ -224,97 +231,97 @@ The app's language: en-AU.
   - Battery optimisation, Not allowed: opened another app or Android's own screen
   - Notifications, Allowed: did nothing on screen
   - App permissions: opened another app or Android's own screen
-- `102.png` dark: Settings › Make it yours
+- `106.png` dark: Settings › Make it yours
   - Make it yours: opened Make it yours
-- `103.png` dark: Settings › Make it yours › Theme, True black (over the page)
+- `107.png` dark: Settings › Make it yours › Theme, True black (over the page)
   - Theme, True black: opened a dialog
   - App colour: did nothing on screen
-- `104.png` dark: Settings › Make it yours › Accent (a list of 10)
+- `108.png` dark: Settings › Make it yours › Accent (a list of 10)
   - Accent: opened a list of 10 choices
-- `105.png` dark: Settings › Make it yours › Same colours in every Plenty app (switched)
+- `109.png` dark: Settings › Make it yours › Same colours in every Plenty app (switched)
   - Same colours in every Plenty app: switched on, then back
-- `106.png` dark: Settings › Make it yours › Style, Plenty (over the page)
+- `110.png` dark: Settings › Make it yours › Style, Plenty (over the page)
   - Style, Plenty: opened a dialog
-- `107.png` dark: Settings › Make it yours › Corners, Round (over the page)
+- `111.png` dark: Settings › Make it yours › Corners, Round (over the page)
   - Corners, Round: opened a dialog
-- `108.png` dark: Settings › Make it yours › Spacing, Normal (over the page)
+- `112.png` dark: Settings › Make it yours › Spacing, Normal (over the page)
   - Spacing, Normal: opened a dialog
-- `109.png` dark: Settings › Make it yours › Names under the tabs, Always (over the page)
+- `113.png` dark: Settings › Make it yours › Names under the tabs, Always (over the page)
   - Names under the tabs, Always: opened a dialog
-- `110.png` dark: Settings › Accessibility
+- `114.png` dark: Settings › Accessibility
   - Accessibility: opened Accessibility
-- `111.png` dark: Settings › Accessibility › Text size, Normal (over the page)
+- `115.png` dark: Settings › Accessibility › Text size, Normal (over the page)
   - Text size, Normal: opened a dialog
-- `112.png` dark: Settings › Accessibility › Bold text. Heavier letters everywhere, easier to read. (switched)
+- `116.png` dark: Settings › Accessibility › Bold text. Heavier letters everywhere, easier to read. (switched)
   - Bold text. Heavier letters everywhere, easier to read.: switched on, then back
-- `113.png` dark: Settings › Accessibility › Bold text (switched)
+- `117.png` dark: Settings › Accessibility › Bold text (switched)
   - Bold text: switched on, then back
-- `114.png` dark: Settings › Accessibility › High contrast (switched)
+- `118.png` dark: Settings › Accessibility › High contrast (switched)
   - High contrast: switched on, then back
-- `115.png` dark: Settings › Accessibility › Easier reading spacing. More space between letters and lines. Can help with dyslexia. (switched)
+- `119.png` dark: Settings › Accessibility › Easier reading spacing. More space between letters and lines. Can help with dyslexia. (switched)
   - Easier reading spacing. More space between letters and lines. Can help with dyslexia.: switched on, then back
-- `116.png` dark: Settings › Accessibility › Easier reading spacing (switched)
+- `120.png` dark: Settings › Accessibility › Easier reading spacing (switched)
   - Easier reading spacing: switched on, then back
-- `117.png` dark: Settings › Accessibility › Show ticks on switches (switched)
+- `121.png` dark: Settings › Accessibility › Show ticks on switches (switched)
   - Show ticks on switches: switched on, then back
-- `118.png` dark: Settings › Accessibility › Bigger buttons. Every button, tab and row at least finger-sized. (switched)
+- `122.png` dark: Settings › Accessibility › Bigger buttons. Every button, tab and row at least finger-sized. (switched)
   - Bigger buttons. Every button, tab and row at least finger-sized.: switched on, then back
-- `119.png` dark: Settings › Accessibility › Bigger buttons (switched)
+- `123.png` dark: Settings › Accessibility › Bigger buttons (switched)
   - Bigger buttons: switched on, then back
-- `120.png` dark: Settings › Accessibility › No swiping. Nothing happens by swiping; use the buttons instead. (switched)
+- `124.png` dark: Settings › Accessibility › No swiping. Nothing happens by swiping; use the buttons instead. (switched)
   - No swiping. Nothing happens by swiping; use the buttons instead.: switched on, then back
-- `121.png` dark: Settings › Accessibility › No swiping (switched)
+- `125.png` dark: Settings › Accessibility › No swiping (switched)
   - No swiping: switched on, then back
-- `122.png` dark: Settings › Accessibility › Less motion (switched)
+- `126.png` dark: Settings › Accessibility › Less motion (switched)
   - Less motion: switched on, then back
-- `123.png` dark: Settings › Accessibility › Messages stay longer. Short messages at the bottom of the screen stay longer. (switched)
+- `127.png` dark: Settings › Accessibility › Messages stay longer. Short messages at the bottom of the screen stay longer. (switched)
   - Messages stay longer. Short messages at the bottom of the screen stay longer.: switched on, then back
-- `124.png` dark: Settings › Accessibility › Messages stay longer (switched)
+- `128.png` dark: Settings › Accessibility › Messages stay longer (switched)
   - Messages stay longer: switched on, then back
   - Phone's accessibility settings: did nothing on screen
-- `125.png` dark: Settings › Language and region
+- `129.png` dark: Settings › Language and region
   - Language and region: opened Language and region
-- `126.png` dark: Settings › Language and region › Language, English (over the page)
+- `130.png` dark: Settings › Language and region › Language, English (over the page)
   - Language, English: opened a dialog
-- `127.png` dark: Settings › Language and region › Region, As the phone: Australia (over the page)
+- `131.png` dark: Settings › Language and region › Region, As the phone: Australia (over the page)
   - Region, As the phone: Australia: opened a dialog
-- `128.png` dark: Settings › Language and region › Format
+- `132.png` dark: Settings › Language and region › Format
   - Format: opened Format
-- `129.png` dark: Settings › Language and region › Format › Units, Region default: Metric (over the page)
+- `133.png` dark: Settings › Language and region › Format › Units, Region default: Metric (over the page)
   - Units, Region default: Metric: opened a dialog
-- `130.png` dark: Settings › Language and region › Format › Temperature, Region default: Celsius (°C) (over the page)
+- `134.png` dark: Settings › Language and region › Format › Temperature, Region default: Celsius (°C) (over the page)
   - Temperature, Region default: Celsius (°C): opened a dialog
-- `131.png` dark: Settings › Language and region › Format › Currency, Region default: AUD (over the page)
+- `135.png` dark: Settings › Language and region › Format › Currency, Region default: AUD (over the page)
   - Currency, Region default: AUD: opened a dialog
-- `132.png` dark: Settings › Language and region › Format › Thousands marks, $1,234.00 (over the page)
+- `136.png` dark: Settings › Language and region › Format › Thousands marks, $1,234.00 (over the page)
   - Thousands marks, $1,234.00: opened a dialog
-- `133.png` dark: Settings › Language and region › Format › Energy, Region default: Kilojoules (kJ) (over the page)
+- `137.png` dark: Settings › Language and region › Format › Energy, Region default: Kilojoules (kJ) (over the page)
   - Energy, Region default: Kilojoules (kJ): opened a dialog
-- `134.png` dark: Settings › Language and region › Format › Date format, Region default: 18/12/2026 (over the page)
-  - Date format, Region default: 18/12/2026: opened a dialog
-- `135.png` dark: Settings › Language and region › Format › Time format, Region default: 12-hour (over the page)
+- `138.png` dark: Settings › Language and region › Format › Date format, Region default: 19/12/2026 (over the page)
+  - Date format, Region default: 19/12/2026: opened a dialog
+- `139.png` dark: Settings › Language and region › Format › Time format, Region default: 12-hour (over the page)
   - Time format, Region default: 12-hour: opened a dialog
-- `136.png` dark: Settings › Language and region › Format › First day of the week, Region default: Monday (over the page)
+- `140.png` dark: Settings › Language and region › Format › First day of the week, Region default: Monday (over the page)
   - First day of the week, Region default: Monday: opened a dialog
-- `137.png` dark: Settings › Format
+- `141.png` dark: Settings › Format
   - Format: opened Format
-- `138.png` dark: Settings › Privacy and security
+- `142.png` dark: Settings › Privacy and security
   - Privacy and security: opened Privacy and security
-- `139.png` dark: Settings › Privacy and security › App lock, Off (a list of 16)
+- `143.png` dark: Settings › Privacy and security › App lock, Off (a list of 16)
   - App lock, Off: opened a list of 16 choices
-- `140.png` dark: Settings › Privacy and security › Hide from screenshots (switched)
+- `144.png` dark: Settings › Privacy and security › Hide from screenshots (switched)
   - Hide from screenshots: switched on, then back
-- `141.png` dark: Settings › Privacy and security › Offline mode (switched)
+- `145.png` dark: Settings › Privacy and security › Offline mode (switched)
   - Offline mode: switched on, then back
-- `142.png` dark: Settings › Privacy and security › Use a proxy or Tor, Off (over the page)
+- `146.png` dark: Settings › Privacy and security › Use a proxy or Tor, Off (over the page)
   - Use a proxy or Tor, Off: opened a dialog
-- `143.png` dark: Settings › Privacy and security › What this app sent. Nothing this month
+- `147.png` dark: Settings › Privacy and security › What this app sent. Nothing this month
   - What this app sent. Nothing this month: opened What this app sent
-- `144.png` dark: Settings › Privacy and security › Share privately (switched)
+- `148.png` dark: Settings › Privacy and security › Share privately (switched)
   - Share privately: switched on, then back
-- `145.png` dark: Settings › Privacy and security › Plain file names (switched)
-  - Plain file names: switched (no change shown), then back
-- `146.png` dark: Settings › Help
+- `149.png` dark: Settings › Privacy and security › Plain file names (switched)
+  - Plain file names: switched on, then back
+- `150.png` dark: Settings › Help
   - Help: opened Help
   - Who can see where I am?: did nothing on screen
   - Does it use a lot of battery?: did nothing on screen
