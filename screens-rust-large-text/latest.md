@@ -1,21 +1,21 @@
 # screens-rust-large-text: failure
 
-- commit: 2fac9b3f10663b2df1e6bf53330575332d01944c
+- commit: 9cc433106456ded1380a1527e26b05f43af01782
 - ref: rust
-- run: https://github.com/plentysoftware/plenty-find/actions/runs/50375845909
-- time: 2026-12-18T22:45:54Z
+- run: https://github.com/plentysoftware/plenty-find/actions/runs/50407319250
+- time: 2026-12-19T00:41:02Z
 
 ## Errors
 ```
 ```
 ## End of the log
 ```
+walk: large-text: Settings › Location history
 walk: large-text: Settings › Location history › Keep location history
 walk: large-text: Settings › Location history › Keep it for a number of days, 30 days
 walk: large-text: Settings › Location history › Keep it for a number of days, 30 days › Save
-walk: large-text: Settings › Location history › Export my history. GPX, KML or CSV
-PROBLEM: large-text: Settings › Location history › Export my history. GPX, KML or CSV: the walk lost its place: the app went away (closed, or another app came in front) (picture 063.png)
-RECOVERED: large-text: back on Settings › Location history, Export my history. GPX, KML or CSV skipped, carrying on
+PROBLEM: large-text: Settings › Location history: the walk lost its place: the app went away (closed, or another app came in front) (picture 049.png)
+RECOVERED: large-text: back on Settings, Location history skipped, carrying on
 walk: large-text: Settings › Places and alerts
 walk: large-text: Settings › Places and alerts › Wait before telling, 2 minutes. Stops alerts when someone just drives past
 walk: large-text: Settings › Places and alerts › Quiet hours, 10 pm – 6 am
@@ -98,7 +98,7 @@ walk: large-text: Settings › Language and region › Format › Temperature, R
 walk: large-text: Settings › Language and region › Format › Currency, Region default: AUD
 walk: large-text: Settings › Language and region › Format › Thousands marks, $1,234.00
 walk: large-text: Settings › Language and region › Format › Energy, Region default: Kilojoules (kJ)
-walk: large-text: Settings › Language and region › Format › Date format, Region default: 18/12/2026
+walk: large-text: Settings › Language and region › Format › Date format, Region default: 19/12/2026
 walk: large-text: Settings › Language and region › Format › Time format, Region default: 12-hour
 walk: large-text: Settings › Language and region › Format › First day of the week, Region default: Monday
 walk: large-text: Settings › Format
@@ -127,7 +127,7 @@ walk: large-text: Settings › About › What's new
 walk: large-text: Settings › About › This copy isn't signed with Plenty Software's key. It may be a test copy, or it may have been changed. Get the app from the Plenty Apps repository in F-Droid to be sure.
 walk: large-text: Settings › About › Privacy
 walk: large-text: Settings › Plenty Software
-147 screenshots, 1 problems: out/report.md
+134 screenshots, 1 problems: out/report.md
 Every problem found (1, each printed as PROBLEM when found):
-  1. large-text: Settings › Location history › Export my history. GPX, KML or CSV: the walk lost its place: the app went away (closed, or another app came in front) (picture 063.png)
+  1. large-text: Settings › Location history: the walk lost its place: the app went away (closed, or another app came in front) (picture 049.png)
 ```
