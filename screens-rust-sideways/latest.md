@@ -1,34 +1,34 @@
 # screens-rust-sideways: success
 
-- commit: 9cc433106456ded1380a1527e26b05f43af01782
+- commit: 4f55bc3a0d974676c9f16456cc48abc99ea2214f
 - ref: rust
-- run: https://github.com/plentysoftware/plenty-find/actions/runs/50407319250
-- time: 2026-12-19T03:17:40Z
+- run: https://github.com/plentysoftware/plenty-find/actions/runs/50440666685
+- time: 2026-12-19T05:00:09Z
 
 ## Errors
 ```
 ```
 ## End of the log
 ```
+walk: sideways: Settings › Sharing my location › Pause sharing, Off. For a time, or until a time
+walk: sideways: Settings › Sharing my location › Show only my area. A 2 km circle instead of the exact spot, for up to 6 hours
+walk: sideways: Settings › Sharing my location › Show only my area. A 2 km circle instead of the exact spot, for up to 6 hours › 1 km
+walk: sideways: Settings › Sharing my location › Show only my area. A 2 km circle instead of the exact spot, for up to 6 hours › 2 km
+walk: sideways: Settings › Sharing my location › Show only my area. A 2 km circle instead of the exact spot, for up to 6 hours › 5 km
+walk: sideways: Settings › Sharing my location › Show only my area. A 2 km circle instead of the exact spot, for up to 6 hours › 10 km
+walk: sideways: Settings › Sharing my location › Show only my area. A 2 km circle instead of the exact spot, for up to 6 hours › 1 h
+walk: sideways: Settings › Sharing my location › Show only my area. A 2 km circle instead of the exact spot, for up to 6 hours › 3 h
+walk: sideways: Settings › Sharing my location › Show only my area. A 2 km circle instead of the exact spot, for up to 6 hours › 6 h
+walk: sideways: Settings › Sharing my location › Show only my area. A 2 km circle instead of the exact spot, for up to 6 hours › Show only my area · 2 km for 3 h
+walk: sideways: Settings › Sharing my location › Share for a while. Needs Plenty Connect: there's nobody to tell yet
+walk: sideways: Settings › Sharing my location › When driving, Every 15 sec
+walk: sideways: Settings › Sharing my location › When walking, Every minute or 100 m
 walk: sideways: Settings › Sharing my location › Slow down when the battery is low, Below 15%
 walk: sideways: Settings › Sharing my location › Share my battery level
 walk: sideways: Settings › Sharing my location › If Android keeps stopping Find
 walk: sideways: Settings › Sharing my location › Show who looked at me. And let others see when you look at them
 walk: sideways: Settings › Sharing my location › Show who looked at me
 walk: sideways: Settings › Driving and safety
-walk: sideways: Settings › Driving and safety › Notice drives. Starts when you're moving faster than 25 km/h
-walk: sideways: Settings › Driving and safety › Notice drives
-walk: sideways: Settings › Driving and safety › Show my speed on the map
-walk: sideways: Settings › Driving and safety › Keep drive details, Same as history
-walk: sideways: Settings › Driving and safety › Who sees my drives and reports
-walk: sideways: Settings › Driving and safety › Time to answer, 60 seconds
-walk: sideways: Settings › Driving and safety › Who's told, Everyone who sees you
-walk: sideways: Settings › Driving and safety › Fast driving, Over 110 km/h
-walk: sideways: Settings › Driving and safety › Hard braking and fast starts
-walk: sideways: Settings › Driving and safety › Phone in use while moving. Only when the screen is unlocked while you're driving
-walk: sideways: Settings › Driving and safety › Phone in use while moving
-walk: sideways: Settings › Driving and safety › Weekly drive summary
-walk: sideways: Settings › Driving and safety › Try Are you OK?
 walk: sideways: Settings › Location history
 walk: sideways: Settings › Location history › Keep location history
 walk: sideways: Settings › Location history › Keep it for a number of days, 30 days
@@ -129,5 +129,5 @@ walk: sideways: Settings › Help › How do I get updates?
 walk: sideways: Settings › Help › More help on the web
 walk: sideways: Settings › About
 walk: sideways: Settings › Plenty Software
-135 screenshots, 0 problems: out/report.md
+119 screenshots, 0 problems: out/report.md
 ```

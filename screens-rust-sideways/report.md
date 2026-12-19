@@ -45,8 +45,8 @@ The app's language: en-AU.
 - `020.png` sideways: Settings › Backups
   - Backups: opened Backups
   - Backup folder, Not chosen: opened another app or Android's own screen
-- `021.png` sideways: Settings › Backups › Back up now, 6 minutes ago (over the page)
-  - Back up now, 6 minutes ago: changed the page
+- `021.png` sideways: Settings › Backups › Back up now, 7 minutes ago (over the page)
+  - Back up now, 7 minutes ago: changed the page
 - `022.png` sideways: Settings › Backups › Back up now, just now (over the page)
   - Back up now, just now: changed the page
   - Bring a backup back in: opened another app or Android's own screen
@@ -83,141 +83,111 @@ The app's language: en-AU.
 - `038.png` sideways: Settings › Sharing my location › Show only my area. A 2 km circle instead of the exact spot, for up to 6 hours › 3 h (switched)
   - 3 h: switched (no change shown), then back
 - `039.png` sideways: Settings › Sharing my location › Show only my area. A 2 km circle instead of the exact spot, for up to 6 hours › 6 h (switched)
-  - 6 h: switched on, then back
+  - 6 h: switched (no change shown), then back
 - `040.png` sideways: Settings › Sharing my location › Show only my area. A 2 km circle instead of the exact spot, for up to 6 hours › Show only my area · 2 km for 3 h (over the page)
   - Show only my area · 2 km for 3 h: changed the page
-- `041.png` sideways: Settings › Sharing my location › Share for a while. Needs Plenty Connect: there's nobody to tell yet
-  - Share for a while. Needs Plenty Connect: there's nobody to tell yet: opened Share for a while
-- `042.png` sideways: Settings › Sharing my location › When driving, Every 15 sec (over the page)
-  - When driving, Every 15 sec: opened a dialog
-- `043.png` sideways: Settings › Sharing my location › When walking, Every minute or 100 m (over the page)
+  - Share for a while. Needs Plenty Connect: there's nobody to tell yet: did nothing on screen
+  - When driving, Every 15 sec: did nothing on screen
+- `041.png` sideways: Settings › Sharing my location › When walking, Every minute or 100 m (over the page)
   - When walking, Every minute or 100 m: opened a dialog
-- `044.png` sideways: Settings › Sharing my location › Slow down when the battery is low, Below 15% (over the page)
+- `042.png` sideways: Settings › Sharing my location › Slow down when the battery is low, Below 15% (over the page)
   - Slow down when the battery is low, Below 15%: opened a dialog
-- `045.png` sideways: Settings › Sharing my location › Share my battery level (switched)
+- `043.png` sideways: Settings › Sharing my location › Share my battery level (switched)
   - Share my battery level: switched on, then back
   - If Android keeps stopping Find: opened another app or Android's own screen
-- `046.png` sideways: Settings › Sharing my location › Show who looked at me. And let others see when you look at them (switched)
+- `044.png` sideways: Settings › Sharing my location › Show who looked at me. And let others see when you look at them (switched)
   - Show who looked at me. And let others see when you look at them: switched on, then back
-- `047.png` sideways: Settings › Sharing my location › Show who looked at me (switched)
+- `045.png` sideways: Settings › Sharing my location › Show who looked at me (switched)
   - Show who looked at me: switched on, then back
-- `048.png` sideways: Settings › Driving and safety
-  - Driving and safety: opened Driving and safety
-- `049.png` sideways: Settings › Driving and safety › Notice drives. Starts when you're moving faster than 25 km/h (switched)
-  - Notice drives. Starts when you're moving faster than 25 km/h: switched on, then back
-- `050.png` sideways: Settings › Driving and safety › Notice drives (switched)
-  - Notice drives: switched on, then back
-- `051.png` sideways: Settings › Driving and safety › Show my speed on the map (switched)
-  - Show my speed on the map: switched (no change shown), then back
-- `052.png` sideways: Settings › Driving and safety › Keep drive details, Same as history (over the page)
-  - Keep drive details, Same as history: opened a dialog
-- `053.png` sideways: Settings › Driving and safety › Who sees my drives and reports
-  - Who sees my drives and reports: opened Who can see me
-- `054.png` sideways: Settings › Driving and safety › Time to answer, 60 seconds (over the page)
-  - Time to answer, 60 seconds: opened a dialog
-- `055.png` sideways: Settings › Driving and safety › Who's told, Everyone who sees you (over the page)
-  - Who's told, Everyone who sees you: opened a dialog
-- `056.png` sideways: Settings › Driving and safety › Fast driving, Over 110 km/h (over the page)
-  - Fast driving, Over 110 km/h: opened a dialog
-- `057.png` sideways: Settings › Driving and safety › Hard braking and fast starts (switched)
-  - Hard braking and fast starts: switched (no change shown), then back
-- `058.png` sideways: Settings › Driving and safety › Phone in use while moving. Only when the screen is unlocked while you're driving (switched)
-  - Phone in use while moving. Only when the screen is unlocked while you're driving: switched on, then back
-- `059.png` sideways: Settings › Driving and safety › Phone in use while moving (switched)
-  - Phone in use while moving: switched on, then back
-- `060.png` sideways: Settings › Driving and safety › Weekly drive summary (switched)
-  - Weekly drive summary: switched on, then back
-  - Try Are you OK?: did nothing on screen
-  - (came back to Driving and safety, not Settings)
-  - (Back brought the walk to Settings again: carrying on)
-- `061.png` sideways: Settings › Location history
+  - Driving and safety: did nothing on screen
+- `046.png` sideways: Settings › Location history
   - Location history: opened Location history
-- `062.png` sideways: Settings › Location history › Keep location history (switched)
+- `047.png` sideways: Settings › Location history › Keep location history (switched)
   - Keep location history: switched on, then back
-- `063.png` sideways: Settings › Location history › Keep it for a number of days, 30 days
+- `048.png` sideways: Settings › Location history › Keep it for a number of days, 30 days
   - Keep it for a number of days, 30 days: opened Keep history for
-- `064.png` sideways: Settings › Location history › Keep it for a number of days, 30 days › Save (back to Location history)
+- `049.png` sideways: Settings › Location history › Keep it for a number of days, 30 days › Save (back to Location history)
   - Save: closed Keep history for, back to Location history
   - (opened Keep history for again to carry on)
-- `065.png` sideways: Settings › Places and alerts
+- `050.png` sideways: Settings › Places and alerts
   - Places and alerts: opened Places and alerts
   - Wait before telling, 2 minutes. Stops alerts when someone just drives past: did nothing on screen
-- `066.png` sideways: Settings › Places and alerts › Quiet hours, 10 pm – 6 am (over the page)
+- `051.png` sideways: Settings › Places and alerts › Quiet hours, 10 pm – 6 am (over the page)
   - Quiet hours, 10 pm – 6 am: opened a dialog
   - Low battery alerts, 15%. Needs Plenty Connect: there's nobody to tell yet: did nothing on screen
-- `067.png` sideways: Settings › Places and alerts › Someone stopped sharing. Needs Plenty Connect: there's nobody to tell yet (switched)
+- `052.png` sideways: Settings › Places and alerts › Someone stopped sharing. Needs Plenty Connect: there's nobody to tell yet (switched)
   - Someone stopped sharing. Needs Plenty Connect: there's nobody to tell yet: switched on, then back
-- `068.png` sideways: Settings › Places and alerts › Someone stopped sharing (switched)
+- `053.png` sideways: Settings › Places and alerts › Someone stopped sharing (switched)
   - Someone stopped sharing: switched on, then back
-- `069.png` sideways: Settings › Places and alerts › Someone's phone went quiet, After 2 hours. Needs Plenty Connect: there's nobody to tell yet (over the page)
+- `054.png` sideways: Settings › Places and alerts › Someone's phone went quiet, After 2 hours. Needs Plenty Connect: there's nobody to tell yet (over the page)
   - Someone's phone went quiet, After 2 hours. Needs Plenty Connect: there's nobody to tell yet: opened a dialog
-- `070.png` sideways: Settings › Places and alerts › Suggest places. Find notices where you spend time and offers to save it. Worked out on this phone (switched)
+- `055.png` sideways: Settings › Places and alerts › Suggest places. Find notices where you spend time and offers to save it. Worked out on this phone (switched)
   - Suggest places. Find notices where you spend time and offers to save it. Worked out on this phone: switched on, then back
-- `071.png` sideways: Settings › Places and alerts › Suggest places (switched)
+- `056.png` sideways: Settings › Places and alerts › Suggest places (switched)
   - Suggest places: switched on, then back
-- `072.png` sideways: Settings › Maps
+- `057.png` sideways: Settings › Maps
   - Maps: opened Maps
-- `073.png` sideways: Settings › Maps › Download copies only on Wi-Fi (switched)
+- `058.png` sideways: Settings › Maps › Download copies only on Wi-Fi (switched)
   - Download copies only on Wi-Fi: switched on, then back
-- `074.png` sideways: Settings › Maps › Ask before using mobile data (switched)
+- `059.png` sideways: Settings › Maps › Ask before using mobile data (switched)
   - Ask before using mobile data: switched on, then back
-- `075.png` sideways: Settings › Maps › Map style, Dark with the theme (over the page)
+- `060.png` sideways: Settings › Maps › Map style, Dark with the theme (over the page)
   - Map style, Dark with the theme: opened a dialog
-- `076.png` sideways: Settings › Maps › When the server can't be reached, Use OpenFreeMap (over the page)
+- `061.png` sideways: Settings › Maps › When the server can't be reached, Use OpenFreeMap (over the page)
   - When the server can't be reached, Use OpenFreeMap: opened a dialog
-- `077.png` sideways: Settings › Check-ins and help
+- `062.png` sideways: Settings › Check-ins and help
   - Check-ins and help: opened Check-ins and help
-- `078.png` sideways: Settings › Check-ins and help › Check-in messages, I'm here, On my way home, Running late, Pick me up
+- `063.png` sideways: Settings › Check-ins and help › Check-in messages, I'm here, On my way home, Running late, Pick me up
   - Check-in messages, I'm here, On my way home, Running late, Pick me up: opened Check-in messages
-- `079.png` sideways: Settings › Check-ins and help › Check-in messages, I'm here, On my way home, Running late, Pick me up › Save (back to Check-ins and help)
+- `064.png` sideways: Settings › Check-ins and help › Check-in messages, I'm here, On my way home, Running late, Pick me up › Save (back to Check-ins and help)
   - Save: closed Check-in messages, back to Check-ins and help
   - (opened Check-in messages again to carry on)
   - Your number, Not added: did nothing on screen
-- `080.png` sideways: Settings › Check-ins and help › Ask someone to check in. Needs Plenty Connect: there's nobody to tell yet (switched)
+- `065.png` sideways: Settings › Check-ins and help › Ask someone to check in. Needs Plenty Connect: there's nobody to tell yet (switched)
   - Ask someone to check in. Needs Plenty Connect: there's nobody to tell yet: switched on, then back
-- `081.png` sideways: Settings › Check-ins and help › Ask someone to check in (switched)
+- `066.png` sideways: Settings › Check-ins and help › Ask someone to check in (switched)
   - Ask someone to check in: switched on, then back
-- `082.png` sideways: Settings › Check-ins and help › Help button. Needs Plenty Connect: there's nobody to tell yet (switched)
+- `067.png` sideways: Settings › Check-ins and help › Help button. Needs Plenty Connect: there's nobody to tell yet (switched)
   - Help button. Needs Plenty Connect: there's nobody to tell yet: switched (no change shown), then back
-- `083.png` sideways: Settings › Check-ins and help › Help button (switched)
+- `068.png` sideways: Settings › Check-ins and help › Help button (switched)
   - Help button: switched (no change shown), then back
-- `084.png` sideways: Settings › Check-ins and help › Hold for, 3 seconds (over the page)
+- `069.png` sideways: Settings › Check-ins and help › Hold for, 3 seconds (over the page)
   - Hold for, 3 seconds: opened a dialog
-- `085.png` sideways: Settings › Check-ins and help › Help goes to, Everyone who sees you (over the page)
+- `070.png` sideways: Settings › Check-ins and help › Help goes to, Everyone who sees you (over the page)
   - Help goes to, Everyone who sees you: opened a dialog
-- `086.png` sideways: Settings › Check-ins and help › Live location after help, 1 h (over the page)
+- `071.png` sideways: Settings › Check-ins and help › Live location after help, 1 h (over the page)
   - Live location after help, 1 h: opened a dialog
-- `087.png` sideways: Settings › Check-ins and help › Get help
+- `072.png` sideways: Settings › Check-ins and help › Get help
   - Get help: opened Get help
-- `088.png` sideways: Settings › Check-ins and help › Medical notes for family, Off
+- `073.png` sideways: Settings › Check-ins and help › Medical notes for family, Off
   - Medical notes for family, Off: opened Medical notes for family
-- `089.png` sideways: Settings › Check-ins and help › Medical notes for family, Off › Save (back to Check-ins and help)
+- `074.png` sideways: Settings › Check-ins and help › Medical notes for family, Off › Save (back to Check-ins and help)
   - Save: closed Medical notes for family, back to Check-ins and help
   - (opened Medical notes for family again to carry on)
   - (asked whether to save the changes: left without saving)
-- `090.png` sideways: Settings › Notifications
+- `075.png` sideways: Settings › Notifications
   - Notifications: opened Notifications
   - Sharing your location, Always on: opened another app or Android's own screen
-- `091.png` sideways: Settings › Notifications › Find isn't working properly (switched)
+- `076.png` sideways: Settings › Notifications › Find isn't working properly (switched)
   - Find isn't working properly: switched on, then back
-- `092.png` sideways: Settings › Notifications › Arrivals and leaving (switched)
+- `077.png` sideways: Settings › Notifications › Arrivals and leaving (switched)
   - Arrivals and leaving: switched on, then back
-- `093.png` sideways: Settings › Notifications › Check-ins (switched)
-  - Check-ins: switched (no change shown), then back
-- `094.png` sideways: Settings › Notifications › Low battery (switched)
+- `078.png` sideways: Settings › Notifications › Check-ins (switched)
+  - Check-ins: switched on, then back
+- `079.png` sideways: Settings › Notifications › Low battery (switched)
   - Low battery: switched on, then back
-- `095.png` sideways: Settings › Notifications › Phone went quiet (switched)
+- `080.png` sideways: Settings › Notifications › Phone went quiet (switched)
   - Phone went quiet: switched on, then back
-- `096.png` sideways: Settings › Notifications › Maps for a new country (switched)
+- `081.png` sideways: Settings › Notifications › Maps for a new country (switched)
   - Maps for a new country: switched on, then back
-- `097.png` sideways: Settings › Notifications › Drive reports (switched)
-  - Drive reports: switched on, then back
-- `098.png` sideways: Settings › Notifications › Someone looked at you (switched)
-  - Someone looked at you: switched (no change shown), then back
-- `099.png` sideways: Settings › Notifications › On the lock screen, Everything (over the page)
+- `082.png` sideways: Settings › Notifications › Drive reports (switched)
+  - Drive reports: switched (no change shown), then back
+- `083.png` sideways: Settings › Notifications › Someone looked at you (switched)
+  - Someone looked at you: switched on, then back
+- `084.png` sideways: Settings › Notifications › On the lock screen, Everything (over the page)
   - On the lock screen, Everything: opened a dialog
   - Android's notification settings: opened another app or Android's own screen
-- `100.png` sideways: Settings › Permissions
+- `085.png` sideways: Settings › Permissions
   - Permissions: opened Permissions
   - Turn on location, Allowed: opened another app or Android's own screen
   - Location all the time, Not allowed: opened another app or Android's own screen
@@ -226,78 +196,77 @@ The app's language: en-AU.
   - Notifications, Allowed: did nothing on screen
   - App permissions: opened another app or Android's own screen
   - Make it yours: did nothing on screen
-- `101.png` sideways: Settings › Accessibility
+- `086.png` sideways: Settings › Accessibility
   - Accessibility: opened Accessibility
-- `102.png` sideways: Settings › Accessibility › Text size, Normal (over the page)
+- `087.png` sideways: Settings › Accessibility › Text size, Normal (over the page)
   - Text size, Normal: opened a dialog
-- `103.png` sideways: Settings › Accessibility › Bold text. Heavier letters everywhere, easier to read. (switched)
+- `088.png` sideways: Settings › Accessibility › Bold text. Heavier letters everywhere, easier to read. (switched)
   - Bold text. Heavier letters everywhere, easier to read.: switched (no change shown), then back
-- `104.png` sideways: Settings › Accessibility › Bold text (switched)
+- `089.png` sideways: Settings › Accessibility › Bold text (switched)
   - Bold text: switched (no change shown), then back
-- `105.png` sideways: Settings › Accessibility › High contrast (switched)
+- `090.png` sideways: Settings › Accessibility › High contrast (switched)
   - High contrast: switched on, then back
-- `106.png` sideways: Settings › Accessibility › Easier reading spacing. More space between letters and lines. Can help with dyslexia. (switched)
-  - Easier reading spacing. More space between letters and lines. Can help with dyslexia.: switched on, then back
-- `107.png` sideways: Settings › Accessibility › Easier reading spacing (switched)
+- `091.png` sideways: Settings › Accessibility › Easier reading spacing. More space between letters and lines. Can help with dyslexia. (switched)
+  - Easier reading spacing. More space between letters and lines. Can help with dyslexia.: switched (no change shown), then back
+- `092.png` sideways: Settings › Accessibility › Easier reading spacing (switched)
   - Easier reading spacing: switched on, then back
-- `108.png` sideways: Settings › Accessibility › Show ticks on switches (switched)
+- `093.png` sideways: Settings › Accessibility › Show ticks on switches (switched)
   - Show ticks on switches: switched on, then back
-- `109.png` sideways: Settings › Accessibility › Bigger buttons. Every button, tab and row at least finger-sized. (switched)
+- `094.png` sideways: Settings › Accessibility › Bigger buttons. Every button, tab and row at least finger-sized. (switched)
   - Bigger buttons. Every button, tab and row at least finger-sized.: switched on, then back
-- `110.png` sideways: Settings › Accessibility › Bigger buttons (switched)
+- `095.png` sideways: Settings › Accessibility › Bigger buttons (switched)
   - Bigger buttons: switched on, then back
-- `111.png` sideways: Settings › Accessibility › No swiping. Nothing happens by swiping; use the buttons instead. (switched)
+- `096.png` sideways: Settings › Accessibility › No swiping. Nothing happens by swiping; use the buttons instead. (switched)
   - No swiping. Nothing happens by swiping; use the buttons instead.: switched on, then back
-- `112.png` sideways: Settings › Accessibility › No swiping (switched)
+- `097.png` sideways: Settings › Accessibility › No swiping (switched)
   - No swiping: switched on, then back
-- `113.png` sideways: Settings › Accessibility › Less motion (switched)
+- `098.png` sideways: Settings › Accessibility › Less motion (switched)
   - Less motion: switched (no change shown), then back
-- `114.png` sideways: Settings › Accessibility › Messages stay longer. Short messages at the bottom of the screen stay longer. (switched)
+- `099.png` sideways: Settings › Accessibility › Messages stay longer. Short messages at the bottom of the screen stay longer. (switched)
   - Messages stay longer. Short messages at the bottom of the screen stay longer.: switched on, then back
-- `115.png` sideways: Settings › Accessibility › Messages stay longer (switched)
+- `100.png` sideways: Settings › Accessibility › Messages stay longer (switched)
   - Messages stay longer: switched on, then back
   - Phone's accessibility settings: did nothing on screen
-- `116.png` sideways: Settings › Language and region
+- `101.png` sideways: Settings › Language and region
   - Language and region: opened Language and region
-- `117.png` sideways: Settings › Language and region › Language, English (over the page)
+- `102.png` sideways: Settings › Language and region › Language, English (over the page)
   - Language, English: opened a dialog
-- `118.png` sideways: Settings › Language and region › Region, As the phone: Australia (over the page)
+- `103.png` sideways: Settings › Language and region › Region, As the phone: Australia (over the page)
   - Region, As the phone: Australia: opened a dialog
-- `119.png` sideways: Settings › Language and region › Format
+- `104.png` sideways: Settings › Language and region › Format
   - Format: opened Format
-- `120.png` sideways: Settings › Language and region › Format › Units, Region default: Metric (over the page)
+- `105.png` sideways: Settings › Language and region › Format › Units, Region default: Metric (over the page)
   - Units, Region default: Metric: opened a dialog
   - Temperature, Region default: Celsius (°C): did nothing on screen
-- `121.png` sideways: Settings › Language and region › Format › Currency, Region default: AUD (over the page)
+- `106.png` sideways: Settings › Language and region › Format › Currency, Region default: AUD (over the page)
   - Currency, Region default: AUD: opened a dialog
-- `122.png` sideways: Settings › Language and region › Format › Thousands marks, $1,234.00 (over the page)
+- `107.png` sideways: Settings › Language and region › Format › Thousands marks, $1,234.00 (over the page)
   - Thousands marks, $1,234.00: opened a dialog
-- `123.png` sideways: Settings › Language and region › Format › Energy, Region default: Kilojoules (kJ) (over the page)
-  - Energy, Region default: Kilojoules (kJ): opened a dialog
-- `124.png` sideways: Settings › Language and region › Format › Date format, Region default: 19/12/2026 (over the page)
+  - Energy, Region default: Kilojoules (kJ): did nothing on screen
+- `108.png` sideways: Settings › Language and region › Format › Date format, Region default: 19/12/2026 (over the page)
   - Date format, Region default: 19/12/2026: opened a dialog
   - Time format, Region default: 12-hour: did nothing on screen
-- `125.png` sideways: Settings › Language and region › Format › First day of the week, Region default: Monday (over the page)
+- `109.png` sideways: Settings › Language and region › Format › First day of the week, Region default: Monday (over the page)
   - First day of the week, Region default: Monday: opened a dialog
-- `126.png` sideways: Settings › Format
+- `110.png` sideways: Settings › Format
   - Format: opened Format
-- `127.png` sideways: Settings › Privacy and security
+- `111.png` sideways: Settings › Privacy and security
   - Privacy and security: opened Privacy and security
-- `128.png` sideways: Settings › Privacy and security › App lock, Off (a list of 12)
+- `112.png` sideways: Settings › Privacy and security › App lock, Off (a list of 12)
   - App lock, Off: opened a list of 12 choices
-- `129.png` sideways: Settings › Privacy and security › Hide from screenshots (switched)
+- `113.png` sideways: Settings › Privacy and security › Hide from screenshots (switched)
   - Hide from screenshots: switched on, then back
-- `130.png` sideways: Settings › Privacy and security › Offline mode (switched)
-  - Offline mode: switched (no change shown), then back
-- `131.png` sideways: Settings › Privacy and security › Use a proxy or Tor, Off (over the page)
+- `114.png` sideways: Settings › Privacy and security › Offline mode (switched)
+  - Offline mode: switched on, then back
+- `115.png` sideways: Settings › Privacy and security › Use a proxy or Tor, Off (over the page)
   - Use a proxy or Tor, Off: opened a dialog
-- `132.png` sideways: Settings › Privacy and security › What this app sent. Nothing this month
+- `116.png` sideways: Settings › Privacy and security › What this app sent. Nothing this month
   - What this app sent. Nothing this month: opened What this app sent
-- `133.png` sideways: Settings › Privacy and security › Share privately (switched)
+- `117.png` sideways: Settings › Privacy and security › Share privately (switched)
   - Share privately: switched on, then back
-- `134.png` sideways: Settings › Privacy and security › Plain file names (switched)
+- `118.png` sideways: Settings › Privacy and security › Plain file names (switched)
   - Plain file names: switched on, then back
-- `135.png` sideways: Settings › Help
+- `119.png` sideways: Settings › Help
   - Help: opened Help
   - Who can see where I am?: did nothing on screen
   - Does it use a lot of battery?: did nothing on screen
@@ -306,6 +275,6 @@ The app's language: en-AU.
   - Do I need a server or an account?: did nothing on screen
   - How do I keep my things safe?: did nothing on screen
   - How do I get updates?: did nothing on screen
-  - More help on the web: opened another app or Android's own screen
+  - More help on the web: did nothing on screen
   - About: did nothing on screen
   - Plenty Software: opened another app or Android's own screen
