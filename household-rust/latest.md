@@ -1,9 +1,9 @@
 # household-rust: success
 
-- commit: 9cc433106456ded1380a1527e26b05f43af01782
+- commit: 4f55bc3a0d974676c9f16456cc48abc99ea2214f
 - ref: rust
-- run: https://github.com/plentysoftware/plenty-find/actions/runs/50407319356
-- time: 2026-12-19T01:27:33Z
+- run: https://github.com/plentysoftware/plenty-find/actions/runs/50440666593
+- time: 2026-12-19T06:11:56Z
 
 ## Errors
 ```
@@ -129,5 +129,5 @@ walk: normal: Settings › About › What's new
 walk: normal: Settings › About › This copy isn't signed with Plenty Software's key. It may be a test copy, or it may have been changed. Get the app from the Plenty Apps repository in F-Droid to be sure.
 walk: normal: Settings › About › Privacy
 walk: normal: Settings › Plenty Software
-150 screenshots, 0 problems: out-reinstall/report.md
+149 screenshots, 0 problems: out-reinstall/report.md
 ```
