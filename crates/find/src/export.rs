@@ -8,7 +8,7 @@
 //! use find::history::HPoint;
 //! let t = Track { name: "Monday".into(), points: vec![HPoint(1_797_204_600_000, -35.22, 149.2, 5.0, 0.0)] };
 //! let back = read_gpx(&gpx(&[t], &[]));
-//! assert_eq!(back.tracks[0].points[0].1, -19.25);
+//! assert_eq!(back.tracks[0].points[0].1, -35.22);
 //! ```
 
 use crate::history::HPoint;
