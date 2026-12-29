@@ -2,8 +2,8 @@
 
 - commit: 7a64f8b461e729a94d64049b0fa908b1589e6a22
 - ref: main
-- run: https://github.com/plentysoftware/plenty-find/actions/runs/52546520879
-- time: 2026-12-29T16:17:11Z
+- run: https://github.com/plentysoftware/plenty-find/actions/runs/52614061844
+- time: 2026-12-29T22:24:42Z
 
 ## Errors
 ```
@@ -129,5 +129,5 @@ walk: large-text: Settings › About › What's new
 walk: large-text: Settings › About › This copy isn't signed with Plenty Software's key. It may be a test copy, or it may have been changed. Get the app from the Plenty Apps repository in F-Droid to be sure.
 walk: large-text: Settings › About › Privacy
 walk: large-text: Settings › Plenty Software
-133 screenshots, 0 problems: out/report.md
+132 screenshots, 0 problems: out/report.md
 ```
