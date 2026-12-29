@@ -1,0 +1,326 @@
+# Screens check: org.plentysoftware.find.debug
+
+## Problems
+
+None.
+
+The app's language: en-AU.
+
+## normal
+
+- `001.png` normal: first open 1
+- `002.png` normal: first open 2
+- `003.png` normal: first open 3
+- `004.png` normal: first open 4
+- `005.png` normal: first open 5
+- `006.png` normal: Join Plenty Connect
+- `007.png` normal: Join Plenty Connect › why the camera
+- `008.png` normal: Join Plenty Connect, the camera refused or none
+  - Join Plenty Connect: Scan and Paste together; backed out to Plenty Connect
+- `009.png` normal: main screen
+- `010.png` normal: the People tab
+  - People tab: pictured
+- `011.png` normal: the Places tab
+  - Places tab: pictured
+- `012.png` normal: Settings
+- `013.png` normal: Settings › Plenty Connect
+  - Plenty Connect: opened Plenty Connect
+- `014.png` normal: Settings › Plenty Connect › Join Plenty Connect
+  - Join Plenty Connect: opened Join Plenty Connect (walked on its own above), then back
+- `015.png` normal: Settings › Other ways to sync
+  - Other ways to sync: opened Other ways to sync
+- `016.png` normal: Settings › Other ways to sync › Sync with another device, Off
+  - Sync with another device, Off: opened Sync with another device
+- `017.png` normal: Settings › Other ways to sync › Sync with another device, Off › Pair a device
+  - Pair a device: opened Pair a device
+- `018.png` normal: Settings › Your data
+  - Your data: opened Your data
+  - Choose what to export: opened another app or Android's own screen
+  - Choose what to import: opened another app or Android's own screen
+- `019.png` normal: Settings › Your data › Transfer between devices
+  - Transfer between devices: opened Move your data
+  - Save to a folder: opened another app or Android's own screen
+  - Share: opened another app or Android's own screen
+- `020.png` normal: Settings › Your data › Transfer between devices › Send to a device nearby
+  - Send to a device nearby: opened Send to a device nearby
+  - From a file: opened another app or Android's own screen
+- `021.png` normal: Settings › Your data › What's stored (over the page)
+  - What's stored: opened a dialog
+- `022.png` normal: Settings › Backups
+  - Backups: opened Backups
+  - Backup folder, Not chosen: opened another app or Android's own screen
+- `023.png` normal: Settings › Backups › Back up now, 9 minutes ago (over the page)
+  - Back up now, 9 minutes ago: changed the page
+- `024.png` normal: Settings › Backups › Back up now, just now (over the page)
+  - Back up now, just now: changed the page
+  - Bring a backup back in: opened another app or Android's own screen
+- `025.png` normal: Settings › Recycle bin
+  - Recycle bin: opened Recycle bin
+- `026.png` normal: Settings › Recycle bin › Use the recycle bin (switched)
+  - Use the recycle bin: switched on, then back
+- `027.png` normal: Settings › Sharing my location
+  - Sharing my location: opened Sharing my location
+- `028.png` normal: Settings › Sharing my location › Share my location. Nothing is shared until you join Plenty Connect (switched)
+  - Share my location. Nothing is shared until you join Plenty Connect: switched on, then back
+- `029.png` normal: Settings › Sharing my location › Share my location (switched)
+  - Share my location: switched on, then back
+- `030.png` normal: Settings › Sharing my location › Who can see me
+  - Who can see me: opened Who can see me
+- `031.png` normal: Settings › Sharing my location › Who can see me › New people in Family see me. Anyone who joins later starts with everything (switched)
+  - New people in Family see me. Anyone who joins later starts with everything: switched (no change shown), then back
+- `032.png` normal: Settings › Sharing my location › Who can see me › New people in Family see me (switched)
+  - New people in Family see me: switched (no change shown), then back
+- `033.png` normal: Settings › Sharing my location › Pause sharing, Off. For a time, or until a time (over the page)
+  - Pause sharing, Off. For a time, or until a time: opened a dialog
+- `034.png` normal: Settings › Sharing my location › Show only my area. A 2 km circle instead of the exact spot, for up to 6 hours
+  - Show only my area. A 2 km circle instead of the exact spot, for up to 6 hours: opened Show only my area
+- `035.png` normal: Settings › Sharing my location › Show only my area. A 2 km circle instead of the exact spot, for up to 6 hours › 1 km (switched)
+  - 1 km: switched on, then back
+- `036.png` normal: Settings › Sharing my location › Show only my area. A 2 km circle instead of the exact spot, for up to 6 hours › 2 km (switched)
+  - 2 km: switched (no change shown), then back
+- `037.png` normal: Settings › Sharing my location › Show only my area. A 2 km circle instead of the exact spot, for up to 6 hours › 5 km (switched)
+  - 5 km: switched on, then back
+- `038.png` normal: Settings › Sharing my location › Show only my area. A 2 km circle instead of the exact spot, for up to 6 hours › 10 km (switched)
+  - 10 km: switched on, then back
+- `039.png` normal: Settings › Sharing my location › Show only my area. A 2 km circle instead of the exact spot, for up to 6 hours › 1 h (switched)
+  - 1 h: switched on, then back
+- `040.png` normal: Settings › Sharing my location › Show only my area. A 2 km circle instead of the exact spot, for up to 6 hours › 3 h (switched)
+  - 3 h: switched (no change shown), then back
+- `041.png` normal: Settings › Sharing my location › Show only my area. A 2 km circle instead of the exact spot, for up to 6 hours › 6 h (switched)
+  - 6 h: switched on, then back
+  - Show only my area · 2 km for 3 h: did nothing on screen
+- `042.png` normal: Settings › Sharing my location › Share for a while. Needs Plenty Connect: there's nobody to tell yet
+  - Share for a while. Needs Plenty Connect: there's nobody to tell yet: opened Share for a while
+- `043.png` normal: Settings › Sharing my location › When driving, Every 15 sec (over the page)
+  - When driving, Every 15 sec: opened a dialog
+- `044.png` normal: Settings › Sharing my location › When walking, Every minute or 100 m (over the page)
+  - When walking, Every minute or 100 m: opened a dialog
+- `045.png` normal: Settings › Sharing my location › Slow down when the battery is low, Below 15% (over the page)
+  - Slow down when the battery is low, Below 15%: opened a dialog
+- `046.png` normal: Settings › Sharing my location › Share my battery level (switched)
+  - Share my battery level: switched on, then back
+  - If Android keeps stopping Find: opened another app or Android's own screen
+- `047.png` normal: Settings › Sharing my location › Show who looked at me. And let others see when you look at them (switched)
+  - Show who looked at me. And let others see when you look at them: switched on, then back
+- `048.png` normal: Settings › Sharing my location › Show who looked at me (switched)
+  - Show who looked at me: switched on, then back
+- `049.png` normal: Settings › Driving and safety
+  - Driving and safety: opened Driving and safety
+- `050.png` normal: Settings › Driving and safety › Notice drives. Starts when you're moving faster than 25 km/h (switched)
+  - Notice drives. Starts when you're moving faster than 25 km/h: switched on, then back
+- `051.png` normal: Settings › Driving and safety › Notice drives (switched)
+  - Notice drives: switched on, then back
+- `052.png` normal: Settings › Driving and safety › Show my speed on the map (switched)
+  - Show my speed on the map: switched on, then back
+- `053.png` normal: Settings › Driving and safety › Keep drive details, Same as history (over the page)
+  - Keep drive details, Same as history: opened a dialog
+- `054.png` normal: Settings › Driving and safety › Who sees my drives and reports
+  - Who sees my drives and reports: opened Who can see me
+- `055.png` normal: Settings › Driving and safety › Time to answer, 60 seconds (over the page)
+  - Time to answer, 60 seconds: opened a dialog
+- `056.png` normal: Settings › Driving and safety › Who's told, Everyone who sees you (over the page)
+  - Who's told, Everyone who sees you: opened a dialog
+- `057.png` normal: Settings › Driving and safety › Fast driving, Over 110 km/h (over the page)
+  - Fast driving, Over 110 km/h: opened a dialog
+- `058.png` normal: Settings › Driving and safety › Hard braking and fast starts (switched)
+  - Hard braking and fast starts: switched on, then back
+- `059.png` normal: Settings › Driving and safety › Phone in use while moving. Only when the screen is unlocked while you're driving (switched)
+  - Phone in use while moving. Only when the screen is unlocked while you're driving: switched on, then back
+- `060.png` normal: Settings › Driving and safety › Phone in use while moving (switched)
+  - Phone in use while moving: switched on, then back
+- `061.png` normal: Settings › Driving and safety › Weekly drive summary (switched)
+  - Weekly drive summary: switched on, then back
+  - Try Are you OK?: did nothing on screen
+- `062.png` normal: Settings › Location history
+  - Location history: opened Location history
+- `063.png` normal: Settings › Location history › Keep location history (switched)
+  - Keep location history: switched on, then back
+- `064.png` normal: Settings › Location history › Keep it for a number of days, 30 days
+  - Keep it for a number of days, 30 days: opened Keep history for
+- `065.png` normal: Settings › Location history › Keep it for a number of days, 30 days › Save (back to Location history)
+  - Save: closed Keep history for, back to Location history
+  - (opened Keep history for again to carry on)
+- `066.png` normal: Settings › Places and alerts
+  - Places and alerts: opened Places and alerts
+- `067.png` normal: Settings › Places and alerts › Wait before telling, 2 minutes. Stops alerts when someone just drives past (over the page)
+  - Wait before telling, 2 minutes. Stops alerts when someone just drives past: opened a dialog
+- `068.png` normal: Settings › Places and alerts › Quiet hours, 10 pm – 6 am (over the page)
+  - Quiet hours, 10 pm – 6 am: opened a dialog
+- `069.png` normal: Settings › Places and alerts › Low battery alerts, 15%. Needs Plenty Connect: there's nobody to tell yet (over the page)
+  - Low battery alerts, 15%. Needs Plenty Connect: there's nobody to tell yet: opened a dialog
+- `070.png` normal: Settings › Places and alerts › Someone stopped sharing. Needs Plenty Connect: there's nobody to tell yet (switched)
+  - Someone stopped sharing. Needs Plenty Connect: there's nobody to tell yet: switched on, then back
+- `071.png` normal: Settings › Places and alerts › Someone stopped sharing (switched)
+  - Someone stopped sharing: switched on, then back
+- `072.png` normal: Settings › Places and alerts › Someone's phone went quiet, After 2 hours. Needs Plenty Connect: there's nobody to tell yet (over the page)
+  - Someone's phone went quiet, After 2 hours. Needs Plenty Connect: there's nobody to tell yet: opened a dialog
+- `073.png` normal: Settings › Places and alerts › Suggest places. Find notices where you spend time and offers to save it. Worked out on this phone (switched)
+  - Suggest places. Find notices where you spend time and offers to save it. Worked out on this phone: switched on, then back
+- `074.png` normal: Settings › Places and alerts › Suggest places (switched)
+  - Suggest places: switched on, then back
+  - Maps: did nothing on screen
+- `075.png` normal: Settings › Check-ins and help
+  - Check-ins and help: opened Check-ins and help
+- `076.png` normal: Settings › Check-ins and help › Check-in messages, I'm here, On my way home, Running late, Pick me up
+  - Check-in messages, I'm here, On my way home, Running late, Pick me up: opened Check-in messages
+- `077.png` normal: Settings › Check-ins and help › Check-in messages, I'm here, On my way home, Running late, Pick me up › Save (back to Check-ins and help)
+  - Save: closed Check-in messages, back to Check-ins and help
+  - (opened Check-in messages again to carry on)
+- `078.png` normal: Settings › Check-ins and help › Your number, Not added
+  - Your number, Not added: opened Your number
+- `079.png` normal: Settings › Check-ins and help › Your number, Not added › Save (back to Check-ins and help)
+  - Save: closed Your number, back to Check-ins and help
+  - (opened Your number again to carry on)
+- `080.png` normal: Settings › Check-ins and help › Ask someone to check in. Needs Plenty Connect: there's nobody to tell yet (switched)
+  - Ask someone to check in. Needs Plenty Connect: there's nobody to tell yet: switched on, then back
+- `081.png` normal: Settings › Check-ins and help › Ask someone to check in (switched)
+  - Ask someone to check in: switched on, then back
+- `082.png` normal: Settings › Check-ins and help › Help button. Needs Plenty Connect: there's nobody to tell yet (switched)
+  - Help button. Needs Plenty Connect: there's nobody to tell yet: switched (no change shown), then back
+- `083.png` normal: Settings › Check-ins and help › Help button (switched)
+  - Help button: switched (no change shown), then back
+- `084.png` normal: Settings › Check-ins and help › Hold for, 3 seconds (over the page)
+  - Hold for, 3 seconds: opened a dialog
+- `085.png` normal: Settings › Check-ins and help › Help goes to, Everyone who sees you (over the page)
+  - Help goes to, Everyone who sees you: opened a dialog
+- `086.png` normal: Settings › Check-ins and help › Live location after help, 1 h (over the page)
+  - Live location after help, 1 h: opened a dialog
+- `087.png` normal: Settings › Check-ins and help › Get help
+  - Get help: opened Get help
+- `088.png` normal: Settings › Check-ins and help › Medical notes for family, Off
+  - Medical notes for family, Off: opened Medical notes for family
+- `089.png` normal: Settings › Check-ins and help › Medical notes for family, Off › Save (back to Check-ins and help)
+  - Save: closed Medical notes for family, back to Check-ins and help
+  - (opened Medical notes for family again to carry on)
+- `090.png` normal: Settings › Notifications
+  - Notifications: opened Notifications
+  - Sharing your location, Always on: opened another app or Android's own screen
+- `091.png` normal: Settings › Notifications › Find isn't working properly (switched)
+  - Find isn't working properly: switched on, then back
+- `092.png` normal: Settings › Notifications › Arrivals and leaving (switched)
+  - Arrivals and leaving: switched on, then back
+- `093.png` normal: Settings › Notifications › Check-ins (switched)
+  - Check-ins: switched on, then back
+- `094.png` normal: Settings › Notifications › Low battery (switched)
+  - Low battery: switched (no change shown), then back
+- `095.png` normal: Settings › Notifications › Phone went quiet (switched)
+  - Phone went quiet: switched on, then back
+- `096.png` normal: Settings › Notifications › Maps for a new country (switched)
+  - Maps for a new country: switched on, then back
+- `097.png` normal: Settings › Notifications › Drive reports (switched)
+  - Drive reports: switched on, then back
+- `098.png` normal: Settings › Notifications › Someone looked at you (switched)
+  - Someone looked at you: switched (no change shown), then back
+- `099.png` normal: Settings › Notifications › On the lock screen, Everything (over the page)
+  - On the lock screen, Everything: opened a dialog
+  - Android's notification settings: opened another app or Android's own screen
+- `100.png` normal: Settings › Permissions
+  - Permissions: opened Permissions
+  - Turn on location, Allowed: opened another app or Android's own screen
+  - Location all the time, Not allowed: opened another app or Android's own screen
+  - Precise location, Allowed: did nothing on screen
+  - Battery optimisation, Not allowed: opened another app or Android's own screen
+  - Notifications, Allowed: did nothing on screen
+  - App permissions: opened another app or Android's own screen
+- `101.png` normal: Settings › Make it yours
+  - Make it yours: opened Make it yours
+- `102.png` normal: Settings › Make it yours › Theme, True black (over the page)
+  - Theme, True black: opened a dialog
+  - App colour: did nothing on screen
+- `103.png` normal: Settings › Make it yours › Accent (a list of 10)
+  - Accent: opened a list of 10 choices
+- `104.png` normal: Settings › Make it yours › Same colours in every Plenty app (switched)
+  - Same colours in every Plenty app: switched on, then back
+- `105.png` normal: Settings › Make it yours › Style, Plenty (over the page)
+  - Style, Plenty: opened a dialog
+- `106.png` normal: Settings › Make it yours › Corners, Round (over the page)
+  - Corners, Round: opened a dialog
+- `107.png` normal: Settings › Make it yours › Spacing, Normal (over the page)
+  - Spacing, Normal: opened a dialog
+- `108.png` normal: Settings › Make it yours › Names under the tabs, Always (over the page)
+  - Names under the tabs, Always: opened a dialog
+- `109.png` normal: Settings › Accessibility
+  - Accessibility: opened Accessibility
+- `110.png` normal: Settings › Accessibility › Text size, Normal (over the page)
+  - Text size, Normal: opened a dialog
+- `111.png` normal: Settings › Accessibility › Bold text. Heavier letters everywhere, easier to read. (switched)
+  - Bold text. Heavier letters everywhere, easier to read.: switched on, then back
+- `112.png` normal: Settings › Accessibility › Bold text (switched)
+  - Bold text: switched on, then back
+- `113.png` normal: Settings › Accessibility › High contrast (switched)
+  - High contrast: switched on, then back
+- `114.png` normal: Settings › Accessibility › Easier reading spacing. More space between letters and lines. Can help with dyslexia. (switched)
+  - Easier reading spacing. More space between letters and lines. Can help with dyslexia.: switched on, then back
+- `115.png` normal: Settings › Accessibility › Easier reading spacing (switched)
+  - Easier reading spacing: switched on, then back
+- `116.png` normal: Settings › Accessibility › Show ticks on switches (switched)
+  - Show ticks on switches: switched on, then back
+- `117.png` normal: Settings › Accessibility › Bigger buttons. Every button, tab and row at least finger-sized. (switched)
+  - Bigger buttons. Every button, tab and row at least finger-sized.: switched on, then back
+- `118.png` normal: Settings › Accessibility › Bigger buttons (switched)
+  - Bigger buttons: switched on, then back
+- `119.png` normal: Settings › Accessibility › No swiping. Nothing happens by swiping; use the buttons instead. (switched)
+  - No swiping. Nothing happens by swiping; use the buttons instead.: switched on, then back
+- `120.png` normal: Settings › Accessibility › No swiping (switched)
+  - No swiping: switched on, then back
+- `121.png` normal: Settings › Accessibility › Less motion (switched)
+  - Less motion: switched on, then back
+- `122.png` normal: Settings › Accessibility › Messages stay longer. Short messages at the bottom of the screen stay longer. (switched)
+  - Messages stay longer. Short messages at the bottom of the screen stay longer.: switched on, then back
+- `123.png` normal: Settings › Accessibility › Messages stay longer (switched)
+  - Messages stay longer: switched on, then back
+  - Phone's accessibility settings: did nothing on screen
+- `124.png` normal: Settings › Language and region
+  - Language and region: opened Language and region
+- `125.png` normal: Settings › Language and region › Language, English (over the page)
+  - Language, English: opened a dialog
+- `126.png` normal: Settings › Language and region › Region, As the phone: Australia (over the page)
+  - Region, As the phone: Australia: opened a dialog
+- `127.png` normal: Settings › Language and region › Format
+  - Format: opened Format
+- `128.png` normal: Settings › Language and region › Format › Units, Region default: Metric (over the page)
+  - Units, Region default: Metric: opened a dialog
+- `129.png` normal: Settings › Language and region › Format › Temperature, Region default: Celsius (°C) (over the page)
+  - Temperature, Region default: Celsius (°C): opened a dialog
+- `130.png` normal: Settings › Language and region › Format › Currency, Region default: AUD (over the page)
+  - Currency, Region default: AUD: opened a dialog
+- `131.png` normal: Settings › Language and region › Format › Thousands marks, $1,234.00 (over the page)
+  - Thousands marks, $1,234.00: opened a dialog
+- `132.png` normal: Settings › Language and region › Format › Energy, Region default: Kilojoules (kJ) (over the page)
+  - Energy, Region default: Kilojoules (kJ): opened a dialog
+- `133.png` normal: Settings › Language and region › Format › Date format, Region default: 29/12/2026 (over the page)
+  - Date format, Region default: 29/12/2026: opened a dialog
+- `134.png` normal: Settings › Language and region › Format › Time format, Region default: 12-hour (over the page)
+  - Time format, Region default: 12-hour: opened a dialog
+- `135.png` normal: Settings › Language and region › Format › First day of the week, Region default: Monday (over the page)
+  - First day of the week, Region default: Monday: opened a dialog
+- `136.png` normal: Settings › Format
+  - Format: opened Format
+- `137.png` normal: Settings › Privacy and security
+  - Privacy and security: opened Privacy and security
+- `138.png` normal: Settings › Privacy and security › App lock, Off (a list of 16)
+  - App lock, Off: opened a list of 16 choices
+- `139.png` normal: Settings › Privacy and security › Hide from screenshots (switched)
+  - Hide from screenshots: switched on, then back
+- `140.png` normal: Settings › Privacy and security › Offline mode (switched)
+  - Offline mode: switched on, then back
+- `141.png` normal: Settings › Privacy and security › Use a proxy or Tor, Off (over the page)
+  - Use a proxy or Tor, Off: opened a dialog
+- `142.png` normal: Settings › Privacy and security › What this app sent. Nothing this month
+  - What this app sent. Nothing this month: opened What this app sent
+- `143.png` normal: Settings › Privacy and security › Share privately (switched)
+  - Share privately: switched on, then back
+- `144.png` normal: Settings › Privacy and security › Plain file names (switched)
+  - Plain file names: switched (no change shown), then back
+- `145.png` normal: Settings › Help
+  - Help: opened Help
+  - Who can see where I am?: did nothing on screen
+  - Does it use a lot of battery?: did nothing on screen
+  - Where does my location go?: did nothing on screen
+  - Is it really free? What's the catch?: did nothing on screen
+  - Do I need a server or an account?: did nothing on screen
+  - How do I keep my things safe?: did nothing on screen
+  - How do I get updates?: did nothing on screen
+  - More help on the web: opened another app or Android's own screen
+  - About: did nothing on screen
+  - Plenty Software: opened another app or Android's own screen
