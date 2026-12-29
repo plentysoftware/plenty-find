@@ -2,14 +2,24 @@
 
 - commit: 7a64f8b461e729a94d64049b0fa908b1589e6a22
 - ref: main
-- run: https://github.com/plentysoftware/plenty-find/actions/runs/52546520879
-- time: 2026-12-29T16:14:24Z
+- run: https://github.com/plentysoftware/plenty-find/actions/runs/52614061844
+- time: 2026-12-29T22:12:12Z
 
 ## Errors
 ```
 ```
 ## End of the log
 ```
+walk: dark: Settings › Driving and safety
+walk: dark: Settings › Driving and safety › Notice drives. Starts when you're moving faster than 25 km/h
+walk: dark: Settings › Driving and safety › Notice drives
+walk: dark: Settings › Driving and safety › Show my speed on the map
+walk: dark: Settings › Driving and safety › Keep drive details, Same as history
+walk: dark: Settings › Driving and safety › Who sees my drives and reports
+walk: dark: Settings › Driving and safety › Time to answer, 60 seconds
+walk: dark: Settings › Driving and safety › Who's told, Everyone who sees you
+walk: dark: Settings › Driving and safety › Fast driving, Over 110 km/h
+walk: dark: Settings › Driving and safety › Hard braking and fast starts
 walk: dark: Settings › Driving and safety › Phone in use while moving. Only when the screen is unlocked while you're driving
 walk: dark: Settings › Driving and safety › Phone in use while moving
 walk: dark: Settings › Driving and safety › Weekly drive summary
@@ -28,10 +38,6 @@ walk: dark: Settings › Places and alerts › Someone's phone went quiet, After
 walk: dark: Settings › Places and alerts › Suggest places. Find notices where you spend time and offers to save it. Worked out on this phone
 walk: dark: Settings › Places and alerts › Suggest places
 walk: dark: Settings › Maps
-walk: dark: Settings › Maps › Download copies only on Wi-Fi
-walk: dark: Settings › Maps › Ask before using mobile data
-walk: dark: Settings › Maps › Map style, Dark with the theme
-walk: dark: Settings › Maps › When the server can't be reached, Use OpenFreeMap
 walk: dark: Settings › Check-ins and help
 walk: dark: Settings › Check-ins and help › Check-in messages, I'm here, On my way home, Running late, Pick me up
 walk: dark: Settings › Check-ins and help › Check-in messages, I'm here, On my way home, Running late, Pick me up › Save
@@ -122,12 +128,6 @@ walk: dark: Settings › Help › How do I keep my things safe?
 walk: dark: Settings › Help › How do I get updates?
 walk: dark: Settings › Help › More help on the web
 walk: dark: Settings › About
-walk: dark: Settings › About › App version, 0.22.0
-walk: dark: Settings › About › Core version, 0.33.0
-walk: dark: Settings › About › Made by, Plenty Software
-walk: dark: Settings › About › What's new
-walk: dark: Settings › About › This copy isn't signed with Plenty Software's key. It may be a test copy, or it may have been changed. Get the app from the Plenty Apps repository in F-Droid to be sure.
-walk: dark: Settings › About › Privacy
 walk: dark: Settings › Plenty Software
-151 screenshots, 0 problems: out/report.md
+144 screenshots, 0 problems: out/report.md
 ```
