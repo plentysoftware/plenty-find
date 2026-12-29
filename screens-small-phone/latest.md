@@ -2,20 +2,14 @@
 
 - commit: 7a64f8b461e729a94d64049b0fa908b1589e6a22
 - ref: main
-- run: https://github.com/plentysoftware/plenty-find/actions/runs/52546520879
-- time: 2026-12-29T16:06:42Z
+- run: https://github.com/plentysoftware/plenty-find/actions/runs/52614061844
+- time: 2026-12-29T22:19:23Z
 
 ## Errors
 ```
 ```
 ## End of the log
 ```
-walk: small-phone: Settings › Driving and safety › Keep drive details, Same as history
-walk: small-phone: Settings › Driving and safety › Who sees my drives and reports
-walk: small-phone: Settings › Driving and safety › Time to answer, 60 seconds
-walk: small-phone: Settings › Driving and safety › Who's told, Everyone who sees you
-walk: small-phone: Settings › Driving and safety › Fast driving, Over 110 km/h
-walk: small-phone: Settings › Driving and safety › Hard braking and fast starts
 walk: small-phone: Settings › Driving and safety › Phone in use while moving. Only when the screen is unlocked while you're driving
 walk: small-phone: Settings › Driving and safety › Phone in use while moving
 walk: small-phone: Settings › Driving and safety › Weekly drive summary
@@ -128,6 +122,12 @@ walk: small-phone: Settings › Help › How do I keep my things safe?
 walk: small-phone: Settings › Help › How do I get updates?
 walk: small-phone: Settings › Help › More help on the web
 walk: small-phone: Settings › About
+walk: small-phone: Settings › About › App version, 0.22.0
+walk: small-phone: Settings › About › Core version, 0.33.0
+walk: small-phone: Settings › About › Made by, Plenty Software
+walk: small-phone: Settings › About › What's new
+walk: small-phone: Settings › About › This copy isn't signed with Plenty Software's key. It may be a test copy, or it may have been changed. Get the app from the Plenty Apps repository in F-Droid to be sure.
+walk: small-phone: Settings › About › Privacy
 walk: small-phone: Settings › Plenty Software
-149 screenshots, 0 problems: out/report.md
+151 screenshots, 0 problems: out/report.md
 ```
