@@ -1,84 +1,15 @@
-# household: cancelled
+# household: success
 
 - commit: 7a64f8b461e729a94d64049b0fa908b1589e6a22
 - ref: main
-- run: https://github.com/plentysoftware/plenty-find/actions/runs/52546520819
-- time: 2026-12-29T16:46:46Z
+- run: https://github.com/plentysoftware/plenty-find/actions/runs/52614067834
+- time: 2026-12-29T23:21:48Z
 
 ## Errors
 ```
 ```
 ## End of the log
 ```
-walk: normal: Settings › About
-walk: normal: Settings › About › App version, 0.22.0
-walk: normal: Settings › About › Core version, 0.33.0
-walk: normal: Settings › About › Made by, Plenty Software
-walk: normal: Settings › About › What's new
-walk: normal: Settings › About › This copy isn't signed with Plenty Software's key. It may be a test copy, or it may have been changed. Get the app from the Plenty Apps repository in F-Droid to be sure.
-walk: normal: Settings › About › Privacy
-walk: normal: Settings › Plenty Software
-150 screenshots, 0 problems: out/report.md
-made-up person seeded and screenshots allowed (files/rust: 2 files)
-walk: normal: Settings › Plenty Connect
-walk: normal: Settings › Plenty Connect › Sync now
-walk: normal: Settings › Plenty Connect › Sync in the background, Every 15 minutes
-walk: normal: Settings › Plenty Connect › Encrypted link, On
-walk: normal: Settings › Other ways to sync
-walk: normal: Settings › Other ways to sync › Sync with another device, Off
-walk: normal: Settings › Other ways to sync › Sync with another device, Off › Pair a device
-walk: normal: Settings › Your data
-walk: normal: Settings › Your data › Choose what to export
-walk: normal: Settings › Your data › Choose what to import
-walk: normal: Settings › Your data › Transfer between devices
-walk: normal: Settings › Your data › Transfer between devices › Save to a folder
-walk: normal: Settings › Your data › Transfer between devices › Share
-walk: normal: Settings › Your data › Transfer between devices › Send to a device nearby
-walk: normal: Settings › Your data › Transfer between devices › From a file
-walk: normal: Settings › Your data › What's stored
-walk: normal: Settings › Backups
-walk: normal: Settings › Backups › Backup folder, Not chosen
-walk: normal: Settings › Backups › Back up now, 8 minutes ago
-walk: normal: Settings › Backups › Back up now, just now
-walk: normal: Settings › Backups › Bring a backup back in
-walk: normal: Settings › Recycle bin
-walk: normal: Settings › Recycle bin › Use the recycle bin
-walk: normal: Settings › Recycle bin › Home. 4:08 pm
-walk: normal: Settings › Recycle bin › Bring it back: Home
-walk: normal: Settings › Recycle bin › School. 4:08 pm
-walk: normal: Settings › Recycle bin › Bring it back: School
-walk: normal: Settings › Sharing my location
-walk: normal: Settings › Sharing my location › Share my location
-walk: normal: Settings › Sharing my location › Who can see me
-walk: normal: Settings › Sharing my location › Who can see me › New people in Family see me. Anyone who joins later starts with everything
-walk: normal: Settings › Sharing my location › Who can see me › New people in Family see me
-walk: normal: Settings › Sharing my location › Who can see me › Alex, Everything
-walk: normal: Settings › Sharing my location › Pause sharing, Off. For a time, or until a time
-walk: normal: Settings › Sharing my location › Show only my area. A 2 km circle instead of the exact spot, for up to 6 hours
-walk: normal: Settings › Sharing my location › Show only my area. A 2 km circle instead of the exact spot, for up to 6 hours › 1 km
-walk: normal: Settings › Sharing my location › Show only my area. A 2 km circle instead of the exact spot, for up to 6 hours › 2 km
-walk: normal: Settings › Sharing my location › Show only my area. A 2 km circle instead of the exact spot, for up to 6 hours › 5 km
-walk: normal: Settings › Sharing my location › Show only my area. A 2 km circle instead of the exact spot, for up to 6 hours › 10 km
-walk: normal: Settings › Sharing my location › Show only my area. A 2 km circle instead of the exact spot, for up to 6 hours › 1 h
-walk: normal: Settings › Sharing my location › Show only my area. A 2 km circle instead of the exact spot, for up to 6 hours › 3 h
-walk: normal: Settings › Sharing my location › Show only my area. A 2 km circle instead of the exact spot, for up to 6 hours › 6 h
-walk: normal: Settings › Sharing my location › Show only my area. A 2 km circle instead of the exact spot, for up to 6 hours › Show only my area · 2 km for 3 h
-walk: normal: Settings › Sharing my location › Share for a while
-walk: normal: Settings › Sharing my location › Share for a while › For 1 hour
-walk: normal: Settings › Sharing my location › Share for a while › For 4 hours
-walk: normal: Settings › Sharing my location › Share for a while › For a day
-walk: normal: Settings › Sharing my location › When driving, Every 15 sec
-walk: normal: Settings › Sharing my location › When walking, Every minute or 100 m
-walk: normal: Settings › Sharing my location › Slow down when the battery is low, Below 15%
-walk: normal: Settings › Sharing my location › Share my battery level
-walk: normal: Settings › Sharing my location › If Android keeps stopping Find
-walk: normal: Settings › Sharing my location › Show who looked at me. And let others see when you look at them
-walk: normal: Settings › Sharing my location › Show who looked at me
-walk: normal: Settings › Driving and safety
-walk: normal: Settings › Driving and safety › Notice drives. Starts when you're moving faster than 25 km/h
-walk: normal: Settings › Driving and safety › Notice drives
-walk: normal: Settings › Driving and safety › Show my speed on the map
-walk: normal: Settings › Driving and safety › Keep drive details, Same as history
 walk: normal: Settings › Driving and safety › Who sees my drives and reports
 walk: normal: Settings › Driving and safety › Time to answer, 60 seconds
 walk: normal: Settings › Driving and safety › Who's told, Everyone who sees you
@@ -130,4 +61,73 @@ walk: normal: Settings › Notifications › Check-ins
 walk: normal: Settings › Notifications › Low battery
 walk: normal: Settings › Notifications › Phone went quiet
 walk: normal: Settings › Notifications › Maps for a new country
+walk: normal: Settings › Notifications › Drive reports
+walk: normal: Settings › Notifications › Someone looked at you
+walk: normal: Settings › Notifications › On the lock screen, Everything
+walk: normal: Settings › Notifications › Android's notification settings
+walk: normal: Settings › Permissions
+walk: normal: Settings › Permissions › Turn on location, Allowed
+walk: normal: Settings › Permissions › Location all the time, Not allowed
+walk: normal: Settings › Permissions › Precise location, Allowed
+walk: normal: Settings › Permissions › Battery optimisation, Not allowed
+walk: normal: Settings › Permissions › Notifications, Allowed
+walk: normal: Settings › Permissions › App permissions
+walk: normal: Settings › Make it yours
+walk: normal: Settings › Make it yours › Theme, True black
+walk: normal: Settings › Make it yours › App colour
+walk: normal: Settings › Make it yours › Accent
+walk: normal: Settings › Make it yours › Same colours in every Plenty app
+walk: normal: Settings › Make it yours › Style, Plenty
+walk: normal: Settings › Make it yours › Corners, Round
+walk: normal: Settings › Make it yours › Spacing, Normal
+walk: normal: Settings › Make it yours › Names under the tabs, Always
+walk: normal: Settings › Accessibility
+walk: normal: Settings › Accessibility › Text size, Normal
+walk: normal: Settings › Accessibility › Bold text. Heavier letters everywhere, easier to read.
+walk: normal: Settings › Accessibility › Bold text
+walk: normal: Settings › Accessibility › High contrast
+walk: normal: Settings › Accessibility › Easier reading spacing. More space between letters and lines. Can help with dyslexia.
+walk: normal: Settings › Accessibility › Easier reading spacing
+walk: normal: Settings › Accessibility › Show ticks on switches
+walk: normal: Settings › Accessibility › Bigger buttons. Every button, tab and row at least finger-sized.
+walk: normal: Settings › Accessibility › Bigger buttons
+walk: normal: Settings › Accessibility › No swiping. Nothing happens by swiping; use the buttons instead.
+walk: normal: Settings › Accessibility › No swiping
+walk: normal: Settings › Accessibility › Less motion
+walk: normal: Settings › Accessibility › Messages stay longer. Short messages at the bottom of the screen stay longer.
+walk: normal: Settings › Accessibility › Messages stay longer
+walk: normal: Settings › Accessibility › Phone's accessibility settings
+walk: normal: Settings › Language and region
+walk: normal: Settings › Language and region › Language, English
+walk: normal: Settings › Language and region › Region, As the phone: Australia
+walk: normal: Settings › Language and region › Format
+walk: normal: Settings › Language and region › Format › Units, Region default: Metric
+walk: normal: Settings › Language and region › Format › Temperature, Region default: Celsius (°C)
+walk: normal: Settings › Language and region › Format › Currency, Region default: AUD
+walk: normal: Settings › Language and region › Format › Thousands marks, $1,234.00
+walk: normal: Settings › Language and region › Format › Energy, Region default: Kilojoules (kJ)
+walk: normal: Settings › Language and region › Format › Date format, Region default: 29/12/2026
+walk: normal: Settings › Language and region › Format › Time format, Region default: 12-hour
+walk: normal: Settings › Language and region › Format › First day of the week, Region default: Monday
+walk: normal: Settings › Format
+walk: normal: Settings › Privacy and security
+walk: normal: Settings › Privacy and security › App lock, Off
+walk: normal: Settings › Privacy and security › Hide from screenshots
+walk: normal: Settings › Privacy and security › Offline mode
+walk: normal: Settings › Privacy and security › Use a proxy or Tor, Off
+walk: normal: Settings › Privacy and security › What this app sent. Nothing this month
+walk: normal: Settings › Privacy and security › Share privately
+walk: normal: Settings › Privacy and security › Plain file names
+walk: normal: Settings › Help
+walk: normal: Settings › Help › Who can see where I am?
+walk: normal: Settings › Help › Does it use a lot of battery?
+walk: normal: Settings › Help › Where does my location go?
+walk: normal: Settings › Help › Is it really free? What's the catch?
+walk: normal: Settings › Help › Do I need a server or an account?
+walk: normal: Settings › Help › How do I keep my things safe?
+walk: normal: Settings › Help › How do I get updates?
+walk: normal: Settings › Help › More help on the web
+walk: normal: Settings › About
+walk: normal: Settings › Plenty Software
+150 screenshots, 0 problems: out-reinstall/report.md
 ```
