@@ -49,8 +49,8 @@ The app's language: en-AU.
 - `022.png` normal: Settings › Backups
   - Backups: opened Backups
   - Backup folder, Not chosen: opened another app or Android's own screen
-- `023.png` normal: Settings › Backups › Back up now, 9 minutes ago (over the page)
-  - Back up now, 9 minutes ago: changed the page
+- `023.png` normal: Settings › Backups › Back up now, 8 minutes ago (over the page)
+  - Back up now, 8 minutes ago: changed the page
 - `024.png` normal: Settings › Backups › Back up now, just now (over the page)
   - Back up now, just now: changed the page
   - Bring a backup back in: opened another app or Android's own screen
@@ -129,7 +129,7 @@ The app's language: en-AU.
 - `060.png` normal: Settings › Driving and safety › Phone in use while moving (switched)
   - Phone in use while moving: switched on, then back
 - `061.png` normal: Settings › Driving and safety › Weekly drive summary (switched)
-  - Weekly drive summary: switched on, then back
+  - Weekly drive summary: switched (no change shown), then back
   - Try Are you OK?: did nothing on screen
 - `062.png` normal: Settings › Location history
   - Location history: opened Location history
@@ -322,5 +322,12 @@ The app's language: en-AU.
   - How do I keep my things safe?: did nothing on screen
   - How do I get updates?: did nothing on screen
   - More help on the web: opened another app or Android's own screen
-  - About: did nothing on screen
+- `146.png` normal: Settings › About
+  - About: opened About
+  - App version, 0.22.0: did nothing on screen
+  - Core version, 0.33.0: did nothing on screen
+  - Made by, Plenty Software: opened another app or Android's own screen
+  - What's new: did nothing on screen
+  - This copy isn't signed with Plenty Software's key. It may be a test copy, or it may have been changed. Get the app from the Plenty Apps repository in F-Droid to be sure.: did nothing on screen
+  - Privacy: opened another app or Android's own screen
   - Plenty Software: opened another app or Android's own screen

@@ -2,20 +2,14 @@
 
 - commit: 7a64f8b461e729a94d64049b0fa908b1589e6a22
 - ref: main
-- run: https://github.com/plentysoftware/plenty-find/actions/runs/52546520879
-- time: 2026-12-29T16:10:53Z
+- run: https://github.com/plentysoftware/plenty-find/actions/runs/52614061844
+- time: 2026-12-29T22:14:20Z
 
 ## Errors
 ```
 ```
 ## End of the log
 ```
-walk: normal: Settings › Driving and safety
-walk: normal: Settings › Driving and safety › Notice drives. Starts when you're moving faster than 25 km/h
-walk: normal: Settings › Driving and safety › Notice drives
-walk: normal: Settings › Driving and safety › Show my speed on the map
-walk: normal: Settings › Driving and safety › Keep drive details, Same as history
-walk: normal: Settings › Driving and safety › Who sees my drives and reports
 walk: normal: Settings › Driving and safety › Time to answer, 60 seconds
 walk: normal: Settings › Driving and safety › Who's told, Everyone who sees you
 walk: normal: Settings › Driving and safety › Fast driving, Over 110 km/h
@@ -128,6 +122,12 @@ walk: normal: Settings › Help › How do I keep my things safe?
 walk: normal: Settings › Help › How do I get updates?
 walk: normal: Settings › Help › More help on the web
 walk: normal: Settings › About
+walk: normal: Settings › About › App version, 0.22.0
+walk: normal: Settings › About › Core version, 0.33.0
+walk: normal: Settings › About › Made by, Plenty Software
+walk: normal: Settings › About › What's new
+walk: normal: Settings › About › This copy isn't signed with Plenty Software's key. It may be a test copy, or it may have been changed. Get the app from the Plenty Apps repository in F-Droid to be sure.
+walk: normal: Settings › About › Privacy
 walk: normal: Settings › Plenty Software
-145 screenshots, 0 problems: out/report.md
+146 screenshots, 0 problems: out/report.md
 ```
